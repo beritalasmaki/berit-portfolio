@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<style>
+  * { overflow-wrap: normal; word-break: normal; hyphens: none; box-sizing: border-box; }
+  body { margin: 0; background: #F2F0ED; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #0B5FD5; text-decoration: none; }
+  a:hover { color: #084AA8; }
+</style>
+</helmet>
+<div style="width: 1440px; margin: 0 auto; background: #FFFFFF; color: #1A1A1A; font-size: 13px; line-height: 1.4;">
+
+  <div style="display: flex; align-items: center; height: 56px; background: #2E2A28; padding: 0 24px; gap: 32px;">
+    <div style="font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: #FFFFFF; white-space: nowrap;">{{ wordmark }}</div>
+    <div style="flex: 0 0 440px; display: flex; align-items: center; gap: 10px; height: 32px; background: #3C3735; border: 1px solid #4A4441; border-radius: 2px; padding: 0 12px;" style-focus="border-color: #0B5FD5; box-shadow: 0 0 0 2px rgba(11,95,213,0.35);" tabIndex="0">
+      <div style="flex: 1; color: #A7A19D; font-size: 12.5px; white-space: nowrap;">Search for locations or customers</div>
+      <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #CFC9C5; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">search</span>
+    </div>
+    <div style="flex: 1;"></div>
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <div style="display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 12px; border-radius: 2px; background: #3C3735; white-space: nowrap; cursor: pointer;" style-hover="background: #4A4441;">
+        <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">grid_view</span>
+        <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #FFFFFF;">OVERVIEW</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 12px; border-radius: 2px; white-space: nowrap; cursor: pointer;" style-hover="background: #3C3735;">
+        <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #CFC9C5; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">star</span>
+        <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #CFC9C5;">FAVORITES</div>
+      </div>
+      <div style="width: 1px; height: 22px; background: #4A4441; margin: 0 10px;"></div>
+      <div style="display: flex; align-items: center; gap: 4px;">
+        <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 2px; cursor: pointer;" style-hover="background: #3C3735;">
+          <span style="font-family: 'Material Symbols Outlined'; font-size: 20px; line-height: 1; color: #E8E4E1; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 20px; width: 20px; height: 20px;">notifications</span>
+          <div style="position: absolute; top: -1px; right: -3px; min-width: 15px; height: 13px; background: #D8354A; color: #FFFFFF; font-size: 8.5px; font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; padding: 0 3px; border-radius: 7px; border: 1.5px solid #2E2A28;">21</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 6px; border-radius: 2px; white-space: nowrap; cursor: pointer;" style-hover="background: #3C3735;">
+          <span style="font-family: 'Material Symbols Outlined'; font-size: 20px; line-height: 1; color: #E8E4E1; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 20px; width: 20px; height: 20px;">account_circle</span>
+          <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #A7A19D; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">expand_more</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: stretch; min-height: 880px;">
+
+    <div style="flex: 0 0 208px; background: #2E2A28; display: flex; flex-direction: column; padding-bottom: 24px;">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 18px 18px 20px;">
+        <div style="width: 26px; height: 26px; border-radius: 50%; background: #C46A86; flex: 0 0 26px;"></div>
+        <div style="min-width: 0;">
+          <div style="font-size: 12px; color: #FFFFFF; white-space: nowrap;">Customer</div>
+          <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.13em; color: #9C9591; white-space: nowrap;">TOWN</div>
+        </div>
+      </div>
+      <sc-for list="{{ nav }}" as="item" hint-placeholder-count="8">
+        <div onClick="{{ item.go }}" style="display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 18px; background: {{ item.bg }}; cursor: pointer; transition: background 120ms ease;" style-hover="background: {{ item.hoverBg }};">
+          <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: {{ item.ink }}; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">{{ item.icon }}</span>
+          <div style="flex: 1; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: {{ item.ink }}; white-space: nowrap;">{{ item.label }}</div>
+          <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: {{ item.ink }}; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">{{ item.chev }}</span>
+        </div>
+      </sc-for>
+      <div style="flex: 1;"></div>
+      <div style="height: 1px; background: #4A4441; margin: 0 18px 12px;"></div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 0 18px; height: 36px; cursor: pointer;" style-hover="background: #3C3735;">
+        <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #9C9591; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">keyboard_double_arrow_left</span>
+        <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #9C9591; white-space: nowrap;">HIDE SECTION</div>
+      </div>
+    </div>
+
+    <div style="flex: 1; min-width: 0; background: #EFEDEA;">
+
+      
+
+      
+
+      <div style="padding: 18px 22px 30px;">
+      <div style="background: #FFFFFF; border-radius: 4px; box-shadow: 0 1px 2px rgba(26,24,23,0.05), 0 6px 20px rgba(26,24,23,0.06); padding: 26px 28px 32px;">
+
+        <div style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 22px; border-bottom: 1px solid #E1DDD9; padding-left: 0px; padding-right: 0px">
+        <div style="font-size: 11.5px; color: #6B6663; white-space: nowrap; cursor: pointer;" style-hover="color: #0B5FD5;">Customer</div>
+        <span style="font-family: 'Material Symbols Outlined'; font-size: 16px; line-height: 1; color: #A8A3A0; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 16px; width: 16px; height: 16px;">chevron_right</span>
+        <div style="font-size: 11.5px; font-weight: 600; color: #1A1A1A; white-space: nowrap;">Datapoints</div>
+      </div><div style="display: flex; align-items: flex-start; gap: 20px;">
+          <div style="flex: 1; min-width: 0; margin-top: 12px">
+            <div style="font-size: 26px; font-weight: 700; letter-spacing: -0.015em; white-space: nowrap;">Datapoints</div>
+            <div style="font-size: 13px; color: #3D3936; margin-top: 6px;">Select datapoints to enable data analytic tools.</div>
+          </div>
+          <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 12px">
+            <div style="font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap;">10:55</div>
+            <div style="font-size: 10.5px; color: #6B6663; white-space: nowrap;">UTC+2</div>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px; margin-top: 24px;">
+          <div style="display: flex; align-items: center; gap: 10px; height: 28px; padding: 0 12px; background: #E6EEF8; border-radius: 2px; white-space: nowrap;">
+            <span style="font-family: 'Material Symbols Outlined'; font-size: 16px; line-height: 1; color: #0B5FD5; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 16px; width: 16px; height: 16px;">check_circle</span>
+            <div style="font-size: 11px; font-weight: 600; letter-spacing: 0.13em; color: #0B5FD5;">{{ selCount }} SELECTED</div>
+          </div>
+          <div style="flex: 1;"></div>
+          <div style="font-size: 11.5px; color: #6B6663; font-variant-numeric: tabular-nums; white-space: nowrap;">248 datapoints</div>
+          <div style="width: 1px; height: 14px; background: #E1DDD9;"></div>
+          <div style="display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 20px; justify-content: center; border: 1px solid #D5D0CB; border-radius: 2px; white-space: nowrap; cursor: pointer; transition: background 120ms ease;" style-hover="background: #F4F2F0; border-color: #8C8783;" style-active="background: #EBE8E5;" style-focus="box-shadow: 0 0 0 2px rgba(11,95,213,0.30);" tabIndex="0">
+            <div style="font-size: 11px; color: #3D3936; white-space: nowrap;">Rows: 25</div>
+            <span style="font-family: 'Material Symbols Outlined'; font-size: 16px; line-height: 1; color: #3D3936; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 16px; width: 16px; height: 16px;">expand_more</span>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: stretch; gap: 0; margin-top: 8px;">
+          <div style="flex: 0 0 250px; display: flex; align-items: center; gap: 10px; height: 38px; border-bottom: 1px solid #1A1A1A; padding: 0 4px;" style-focus="border-color: #0B5FD5; box-shadow: 0 2px 0 -1px #0B5FD5;" tabIndex="0">
+            <div style="flex: 1; font-size: 12.5px; color: #8C8783; white-space: nowrap;">Search datapoints</div>
+            <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #3D3936; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">search</span>
+          </div>
+          <div style="flex: 1; display: flex; align-items: center; justify-content: flex-end; gap: 0;">
+            <sc-for list="{{ actions }}" as="a" hint-placeholder-count="4">
+              <div onClick="{{ a.fire }}" style="display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 20px; justify-content: center; border-left: {{ a.divider }}; white-space: nowrap; cursor: pointer; transition: background 120ms ease; opacity: {{ a.op }};" style-hover="background: #F4F2F0;" style-active="background: #EBE8E5;">
+                <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #3D3936; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">{{ a.icon }}</span>
+                <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; white-space: nowrap;">{{ a.label }}</div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="position: sticky; top: 0; z-index: 5; display: flex; align-items: center; height: 40px; background: #EFEDEA; border-bottom: 1px solid #E1DDD9; margin-top: 16px; padding: 0 16px;">
+          <div style="flex: 0 0 38px;">
+            <div style="width: 15px; height: 15px; border: 1.5px solid #1A1A1A; border-radius: 2px; background: #FFFFFF;"></div>
+          </div>
+          <div style="flex: 1; min-width: 220px; display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #0B5FD5; white-space: nowrap;">TITLE</div>
+            <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #0B5FD5; font-variation-settings: 'wght' 300, 'opsz' 24, 'FILL' 1; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">arrow_drop_down</span>
+          </div>
+          <div style="flex: 0 0 118px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #3D3936; white-space: nowrap;">LAST 24H</div>
+          <div style="flex: 0 0 84px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #3D3936; white-space: nowrap;">LATEST</div>
+          <div style="flex: 0 0 118px; display: flex; align-items: center; gap: 6px;">
+            <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #3D3936; white-space: nowrap;">TIME</div>
+            <span style="font-family: 'Material Symbols Outlined'; font-size: 16px; line-height: 1; color: #1A1A1A; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 16px; width: 16px; height: 16px;">expand_more</span>
+          </div>
+          <div style="flex: 0 0 132px; display: flex; align-items: center; gap: 6px;">
+            <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #3D3936; white-space: nowrap;">TYPE</div>
+            <span style="font-family: 'Material Symbols Outlined'; font-size: 16px; line-height: 1; color: #1A1A1A; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 16px; width: 16px; height: 16px;">expand_more</span>
+          </div>
+          <div style="flex: 0 0 74px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #3D3936; line-height: 1.3;">PROD.<br>UNIT</div>
+          <div style="flex: 0 0 84px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #3D3936; white-space: nowrap;">TECHNICAL</div>
+          <div style="flex: 0 0 104px; display: flex; align-items: center; gap: 6px;">
+            <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #3D3936; white-space: nowrap;">SOURCE</div>
+            <span style="font-family: 'Material Symbols Outlined'; font-size: 16px; line-height: 1; color: #1A1A1A; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 16px; width: 16px; height: 16px;">expand_more</span>
+          </div>
+          <div style="flex: 0 0 44px; display: flex; justify-content: center;">
+            <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #1A1A1A; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">notifications_none</span>
+          </div>
+          <div style="flex: 0 0 44px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #3D3936; text-align: center; white-space: nowrap;">FAV</div>
+          <div style="flex: 0 0 40px; display: flex; justify-content: center;">
+            <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #1A1A1A; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">add_circle</span>
+          </div>
+        </div>
+
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
+          <div onClick="{{ r.toggle }}" style="display: flex; align-items: center; height: 48px; padding: 0 16px; background: {{ r.bg }}; border-bottom: 1px solid #E7E4E0; cursor: pointer;" style-hover="background: {{ r.hoverBg }};">
+            <div style="flex: 0 0 38px;">
+              <div style="width: 15px; height: 15px; display: flex; align-items: center; justify-content: center; border: 1.5px solid {{ r.boxBorder }}; border-radius: 2px; background: {{ r.boxFill }};">
+                <span style="font-family: 'Material Symbols Outlined'; font-size: 16px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 16px; width: 16px; height: 16px;">{{ r.check }}</span>
+              </div>
+            </div>
+            <div style="flex: 1; min-width: 220px; display: flex; align-items: center; gap: 10px;">
+              <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #8C8783; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">show_chart</span>
+              <div style="font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ r.title }}</div>
+            </div>
+            <div style="flex: 0 0 118px; padding-right: 16px;">
+              <svg viewBox="0 0 110 26" preserveAspectRatio="none" style="display: block; width: 100%; height: 26px;">
+                <polygon points="{{ r.area }}" fill="#DDEAD3"></polygon>
+                <polyline points="{{ r.spark }}" fill="none" stroke="#4C7A3A" stroke-width="1"></polyline>
+                <polyline points="{{ r.spark2 }}" fill="none" stroke="#D8853A" stroke-width="1"></polyline>
+              </svg>
+            </div>
+            <div style="flex: 0 0 84px; font-size: 11.5px; color: #1A1A1A; font-variant-numeric: tabular-nums; white-space: nowrap;">{{ r.latest }}</div>
+            <div style="flex: 0 0 118px; font-size: 11px; color: #6B6663; font-variant-numeric: tabular-nums; white-space: nowrap;">12/08/2020 8:00 AM</div>
+            <div style="flex: 0 0 132px; font-size: 11.5px; color: #3D3936; white-space: nowrap;">{{ r.type }}</div>
+            <div style="flex: 0 0 74px; font-size: 11.5px; color: #3D3936; white-space: nowrap;">{{ r.unit }}</div>
+            <div style="flex: 0 0 84px; font-size: 11.5px; color: #3D3936; white-space: nowrap;">{{ r.technical }}</div>
+            <div style="flex: 0 0 104px; font-size: 11.5px; color: #3D3936; white-space: nowrap;"><span style="background-color: rgb(255, 255, 255);">Connection SD</span></div>
+            <div style="flex: 0 0 44px; display: flex; justify-content: center;">
+              <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: {{ r.bellInk }}; font-variation-settings: 'wght' 300, 'opsz' 24, 'FILL' {{ r.bellFill }}; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">notifications</span>
+            </div>
+            <div style="flex: 0 0 44px; display: flex; justify-content: center;">
+              <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: {{ r.starInk }}; font-variation-settings: 'wght' 300, 'opsz' 24, 'FILL' {{ r.starFill }}; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">star</span>
+            </div>
+            <div style="flex: 0 0 40px; display: flex; justify-content: center;">
+              <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #3D3936; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">more_vert</span>
+            </div>
+          </div>
+        </sc-for>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+<sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: rgba(26,24,23,0.55); display: flex; align-items: center; justify-content: center; z-index: 50;">
+  <div style="width: 900px; background: #FFFFFF; border-radius: 4px; box-shadow: 0 20px 60px rgba(0,0,0,0.35); display: flex; flex-direction: column; color: #1A1A1A;">
+    <div style="padding: 26px 32px 18px; display: flex; justify-content: space-between;">
+      <div><div style="font-size: 28px; font-weight: 600; letter-spacing: -0.01em;">Make a calculation</div><div style="font-size: 14px; color: #3D3936; margin-top: 4px;">Dosing calculation · Sludge dewatering</div></div>
+      <div onClick="{{ close }}" style="font-size: 22px; cursor: pointer; color: #3D3936; line-height: 1;">×</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 32px 20px; border-bottom: 1px solid #E1DDD9;">
+      <sc-for list="{{ stepper }}" as="s" hint-placeholder-count="5">
+        <div style="display: flex; align-items: center; gap: 10px; flex: 1;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid {{ s.ring }}; background: {{ s.fill }}; box-shadow: {{ s.halo }}; color: {{ s.numInk }}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: 0 0 28px;">{{ s.num }}</div>
+          <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; color: {{ s.ink }}; white-space: nowrap;">{{ s.n }}</div>
+          <sc-if value="{{ s.showLine }}" hint-placeholder-val="{{ true }}"><div style="flex: 1; height: 2px; background: {{ s.line }};"></div></sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <div style="padding: 24px 32px; height: 360px; overflow: hidden;">
+      <sc-if value="{{ step0 }}" hint-placeholder-val="{{ true }}">
+        <div>
+          <div style="font-size: 19px; font-weight: 700; margin-bottom: 14px;">What do you want to calculate?</div>
+          <div style="font-size: 13px; color: #3D3936; margin-bottom: 6px;">Site</div>
+          <div style="border: 1px solid #B6B1AD; border-radius: 3px; height: 38px; display: flex; align-items: center; padding: 0 12px; font-size: 15px;">Customer Town · Wastewater treatment plant</div>
+          <div style="display: flex; gap: 24px; margin: 14px 0 18px;">
+            <div style="flex: 1;"><div style="font-size: 13px; color: #3D3936; margin-bottom: 6px;">Process area</div><div style="border: 1px solid #B6B1AD; border-radius: 3px; height: 38px; display: flex; align-items: center; padding: 0 12px; font-size: 15px;">Sludge dewatering</div></div>
+            <div style="flex: 1;"><div style="font-size: 13px; color: #3D3936; margin-bottom: 6px;">Dosing unit</div><div style="border: 1px solid #B6B1AD; border-radius: 3px; height: 38px; display: flex; align-items: center; padding: 0 12px; font-size: 15px;">Polymer dosing unit PD-2</div></div>
+          </div>
+          <div style="border: 1px solid #0B5FD5; background: #F3F7FD; border-radius: 3px; padding: 14px 16px; margin-bottom: 10px; display: flex; gap: 14px;"><div style="width: 18px; height: 18px; border-radius: 50%; border: 5px solid #0B5FD5; flex: 0 0 18px; box-sizing: border-box;"></div><div><div style="font-size: 15px; font-weight: 700;">Dosing</div><div style="font-size: 13px; color: #3D3936;">Recommended chemical dose for the selected unit</div></div></div>
+          <div style="border: 1px solid #DAD6D2; border-radius: 3px; padding: 14px 16px; display: flex; gap: 14px;"><div style="width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #8C8783; flex: 0 0 18px; box-sizing: border-box;"></div><div><div style="font-size: 15px; font-weight: 700;">Consumption</div><div style="font-size: 13px; color: #3D3936;">Chemical consumption and forecast for a period</div></div></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ step1 }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font-size: 19px; font-weight: 700; margin-bottom: 8px;">Selected data</div>
+          <div style="font-size: 14px; color: #3D3936; margin-bottom: 16px;">These datapoints come from the Datapoints table. The calculation uses the last 7 days.</div>
+          <sc-for list="{{ dataRows }}" as="d" hint-placeholder-count="3">
+            <div style="display: flex; justify-content: space-between; padding: 11px 14px; border: 1px solid #E1DDD9; border-radius: 3px; margin-bottom: 8px; font-size: 14px;"><div style="font-weight: 600;">{{ d.t }}</div><div style="color: #6B6663;">{{ d.v }} · last 7 days</div></div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font-size: 19px; font-weight: 700; margin-bottom: 8px;">Check the input values</div>
+          <div style="font-size: 14px; color: #3D3936; margin-bottom: 14px;">Values are filled in from the selected data. Change them if you know better.</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px;">
+            <sc-for list="{{ inputs }}" as="f" hint-placeholder-count="6">
+              <div><div style="font-size: 13px; color: #3D3936; margin-bottom: 5px;">{{ f.l }}</div><div style="border: 1px solid #B6B1AD; border-radius: 3px; height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 15px;"><div>{{ f.v }}</div><div style="font-size: 12.5px; color: #6B6663;">{{ f.u }}</div></div><div style="font-size: 11px; color: #6B6663; margin-top: 3px; min-height: 14px;">{{ f.n }}</div></div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ step3 }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font-size: 19px; font-weight: 700; margin-bottom: 8px;">Choose a formula</div>
+          <div style="font-size: 14px; color: #3D3936; margin-bottom: 16px;">The standard steps cover the usual cases. Write your own formula when the exceptions need it.</div>
+          <div onClick="{{ pickStd }}" style="border: 1px solid {{ stdBorder }}; background: {{ stdBg }}; border-radius: 3px; padding: 14px 16px; margin-bottom: 10px; display: flex; gap: 14px; cursor: pointer;"><div style="width: 18px; height: 18px; border-radius: 50%; border: {{ stdRing }}; flex: 0 0 18px; box-sizing: border-box;"></div><div><div style="font-size: 15px; font-weight: 700;">Standard formula</div><div style="font-size: 13px; color: #3D3936;">Polymer need = feed flow × hours × dry solids × target dose</div></div></div>
+          <div onClick="{{ pickCust }}" style="border: 1px solid {{ custBorder }}; background: {{ custBg }}; border-radius: 3px; padding: 14px 16px; display: flex; gap: 14px; cursor: pointer;"><div style="width: 18px; height: 18px; border-radius: 50%; border: {{ custRing }}; flex: 0 0 18px; box-sizing: border-box;"></div><div><div style="font-size: 15px; font-weight: 700;">Custom formula</div><div style="font-size: 13px; color: #3D3936;">Write your own formula for the exception</div></div></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ step4 }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font-size: 19px; font-weight: 700; margin-bottom: 14px;">Results</div>
+          <div style="display: flex; gap: 16px; margin-bottom: 14px;">
+            <div style="flex: 1; background: #E6EEF8; padding: 16px; text-align: center;"><div style="font-size: 10.5px; letter-spacing: 0.1em; font-weight: 700; color: #3D3936;">POLYMER NEED</div><div style="font-size: 42px; font-weight: 300; margin: 4px 0 2px;">211</div><div style="font-size: 10.5px; letter-spacing: 0.08em; color: #3D3936;">KG/DAY</div></div>
+            <div style="flex: 1; background: #E6EEF8; padding: 16px; text-align: center;"><div style="font-size: 10.5px; letter-spacing: 0.1em; font-weight: 700; color: #3D3936;">RECOMMENDED DOSE</div><div style="font-size: 42px; font-weight: 300; margin: 4px 0 2px;">8.0</div><div style="font-size: 10.5px; letter-spacing: 0.08em; color: #3D3936;">KG/T DS</div></div>
+            <div style="flex: 1; background: #E6EEF8; padding: 16px; text-align: center;"><div style="font-size: 10.5px; letter-spacing: 0.1em; font-weight: 700; color: #3D3936;">CHANGE TO CURRENT</div><div style="font-size: 42px; font-weight: 300; margin: 4px 0 2px;">−6 %</div><div style="font-size: 10.5px; letter-spacing: 0.08em; color: #3D3936;">VS. LAST 7 DAYS</div></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E1DDD9; font-size: 14px;"><div>Formula</div><div style="font-weight: 700;">{{ formulaName }}</div></div>
+          <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E1DDD9; font-size: 14px;"><div>Data</div><div style="font-weight: 700;">Last 7 days · {{ dataCount }}</div></div>
+          <div style="display: flex; justify-content: space-between; padding: 9px 0; font-size: 14px;"><div>Dosing unit</div><div style="font-weight: 700;">Polymer dosing unit PD-2</div></div>
+        </div>
+      </sc-if>
+    </div>
+    <div style="border-top: 1px solid #E1DDD9; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center;">
+      <div onClick="{{ back }}" style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #3D3936; cursor: pointer; padding: 14px 6px;">{{ backLabel }}</div>
+      <div style="display: flex; gap: 12px;">
+        <sc-if value="{{ showDraft }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; border: 1px solid #1A1A1A; padding: 14px 22px; border-radius: 2px;">SAVE AS DRAFT</div></sc-if>
+        <div onClick="{{ next }}" style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; background: #0B5FD5; color: #FFFFFF; padding: 14px 24px; border-radius: 2px; cursor: pointer;" style-hover="background: #084AA8;">{{ nextLabel }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div style="position: fixed; right: 28px; bottom: 28px; background: #1A1A1A; color: #FFFFFF; padding: 14px 20px; border-radius: 4px; font-size: 13px; z-index: 60;">Saved to report</div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:940},&quot;wordmark&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Logo&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#0B5FD5&quot;,&quot;options&quot;:[&quot;#0B5FD5&quot;,&quot;#1565C0&quot;,&quot;#0F766E&quot;,&quot;#B4451F&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { sel: {}, modal: false, step: 0, formula: "Standard", toast: false };
+  toggle(i) { const sel = { ...this.state.sel }; if (sel[i]) delete sel[i]; else sel[i] = true; this.setState({ sel }); }
+  renderVals() {
+    const accent = this.props.accentColor ?? "#0B5FD5";
+    const navItems = [["DASHBOARDS","dashboard"],["REPORTS","description"],["DATAPOINTS","monitoring"],["TANKS","propane_tank"],["UNIT HEALTH","cardiology"],["EVENTS","calendar_month"],["SITE DETAILS","factory"],["DATA ANALYSIS","insights"]];
+    const nav = navItems.map(([label, icon]) => ({
+      label, icon,
+      bg: label === "DATAPOINTS" ? accent : "transparent",
+      ink: label === "DATAPOINTS" ? "#FFFFFF" : "#CFC9C5",
+      chev: label === "DATA ANALYSIS" ? "chevron_right" : "",
+      hoverBg: label === "DATAPOINTS" ? accent : "#0B5FD5",
+      go: label === "DASHBOARDS" ? () => { location.href = "Main.dc.html"; } : () => {}
+    }));
+
+    const selCount = Object.keys(this.state.sel).length;
+    const actions = [
+      ["QUICK TRENDING", "insights"],
+      ["SEND TO ANALYSIS", "science"],
+      ["ENTER VALUES", "edit_note"],
+      ["DELETE SELECTED", "delete"]
+    ].map(([label, icon], i) => ({ label, icon, divider: "1px solid #D5D0CB", op: (label === "QUICK TRENDING" || label === "ENTER VALUES" || selCount > 0) ? 1 : 0.4,
+      fire: label === "SEND TO ANALYSIS" ? () => { if (selCount > 0) this.setState({ modal: true, step: 0 }); } : () => {} }));
+
+    const data = [
+      ["Primary sludge pump I/O", "0.42 mg/l", "Online measurement", "MP-1", "Yes", false, true, false],
+      ["Poly Flowmeter", "0.97 DS%", "Lab measurement", "PM2", "No", true, true, true],
+      ["Centrifuge 2 torque", "0.65 Nm", "Online measurement", "MP-6", "No", false, false, false],
+      ["Centrifuge 1 torque", "0.76 Nm", "Online measurement", "PM2", "No", false, true, false],
+      ["Conductivity", "0.83 \u00B5S/cm", "Online measurement", "MCA", "No", false, true, true],
+      ["Sludge Estimate", "4.6 m3", "Calculated", "BM2", "No", false, true, false],
+      ["DS Cake solid 1h Avg", "12.7%", "Online measurement", "PK6", "No", false, true, false],
+      ["Primary sludge pump I/O", "0.13 l/h", "Online measurement", "BM2", "No", false, false, true],
+      ["Poly dosing pump", "0.17 l/h", "Manual", "MP-6", "No", false, false, false],
+      ["Sludge Estimate", "0.53 m3/h", "Calculated", "PM1", "No", false, false, false]
+    ];
+
+    const seeds = [17, 41, 29, 53, 11, 37, 23, 47, 31, 19];
+    const rows = data.map(([title, latest, type, unit, technical, _sel, bellOn, starOn], i) => {
+      const selected = !!this.state.sel[i];
+      const seed = seeds[i];
+      const pts = [];
+      const pts2 = [];
+      for (let x = 0; x <= 22; x++) {
+        const t = x * seed;
+        const y1 = 6 + ((t * 7) % 13);
+        const y2 = 11 + ((t * 5) % 12);
+        pts.push((x * 5) + "," + y1.toFixed(1));
+        pts2.push((x * 5) + "," + y2.toFixed(1));
+      }
+      return {
+        title, latest, type, unit, technical,
+        spark: pts.join(" "),
+        spark2: pts2.join(" "),
+        area: "0,26 " + pts2.join(" ") + " 110,26",
+        toggle: () => this.toggle(i),
+        bg: selected ? "#E6EEF8" : "#FFFFFF",
+        hoverBg: selected ? "#DCE8F6" : "#F7F5F3",
+        boxBorder: selected ? accent : "#8C8783",
+        boxFill: selected ? accent : "#FFFFFF",
+        check: selected ? "check" : "",
+        bellInk: bellOn ? accent : "#8C8783",
+        bellFill: bellOn ? 1 : 0,
+        starInk: starOn ? accent : "#8C8783",
+        starFill: starOn ? 1 : 0
+      };
+    });
+
+    const s = this.state.step;
+    const names = ["TARGET", "DATA", "INPUT VALUES", "FORMULA", "RESULTS"];
+    const stepper = names.map((n, i) => ({ n, num: i < s ? "check" : String(i + 1), cls: i < s ? "done" : i === s ? "cur" : "", ink: i <= s ? (i === s ? accent : "#1A1A1A") : "#8C8783", ring: i < s ? accent : (i === s ? accent : "#B6B1AD"), fill: i < s ? accent : "#FFFFFF", numInk: i < s ? "#FFFFFF" : (i === s ? accent : "#8C8783"), halo: i === s ? "0 0 0 4px #DCE8F6" : "none", line: i < s ? accent : "#DAD6D2", showLine: i < 4 }));
+    const sel = Object.keys(this.state.sel).map(k => data[k]);
+    const dataRows = sel.map(r => ({ t: r[0], v: r[1] }));
+    const inputs = [["Average feed flow","42.6","m³/h","From data · 7-day average"],["Dry solids in feed","3.1","%","From data · 7-day average"],["Polymer concentration","0.25","%","Product setting"],["Target dose","8.0","kg/t DS","Entered manually"],["Operating hours","20","h/day",""],["Product density","1.0","kg/l",""]].map(([l,v,u,n]) => ({ l, v, u, n }));
+    const std = this.state.formula === "Standard";
+    return { wordmark: this.props.wordmark ?? "Logo", nav, actions, rows, selCount, modalOpen: this.state.modal, step0: s === 0, step1: s === 1, step2: s === 2, step3: s === 3, step4: s === 4, stepper, dataRows, inputs, stdRing: std ? "5px solid #0B5FD5" : "1.5px solid #8C8783", custRing: std ? "1.5px solid #8C8783" : "5px solid #0B5FD5", toast: this.state.toast,
+      stdBorder: std ? accent : "#DAD6D2", stdBg: std ? "#F3F7FD" : "#FFFFFF", custBorder: std ? "#DAD6D2" : accent, custBg: std ? "#FFFFFF" : "#F3F7FD",
+      pickStd: () => this.setState({ formula: "Standard" }), pickCust: () => this.setState({ formula: "Custom" }),
+      backLabel: s === 0 ? "CANCEL" : "BACK", nextLabel: s === 4 ? "SAVE TO REPORT" : "NEXT", showDraft: s === 4, formulaName: std ? "Standard formula" : "Custom formula", dataCount: selCount + " of 312 datapoints",
+      back: () => { if (s === 0) this.setState({ modal: false }); else this.setState({ step: s - 1 }); },
+      next: () => { if (s < 4) this.setState({ step: s + 1 }); else { this.setState({ modal: false, toast: true }); setTimeout(() => this.setState({ toast: false }), 2400); } },
+      close: () => this.setState({ modal: false }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit dashboard – auto-save on</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  * { overflow-wrap: normal; word-break: normal; hyphens: none; box-sizing: border-box; }
+  body { margin: 0; background: #F2F0ED; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  input::placeholder { color: #A7A19D; opacity: 1; }
+  input:focus { outline: none; }
+</style>
+</helmet>
+<div style="width: 100%; max-width: 1440px; margin: 0 auto; background: #FFFFFF; color: #1A1A1A; font-size: 13px; line-height: 1.4;">
+  <div style="display: flex; align-items: center; height: 56px; background: #2E2A28; padding: 0 24px; gap: 32px;">
+    <div style="font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: #FFFFFF; white-space: nowrap;">Logo</div>
+    <div style="flex: 0 0 440px; display: flex; align-items: center; gap: 10px; height: 32px; background: #3C3735; border: 1px solid #4A4441; border-radius: 2px; padding: 0 12px;">
+      <input type="search" placeholder="Search for locations or customers" aria-label="Search for locations or customers" style="flex: 1; min-width: 0; height: 28px; background: transparent; border: 0; color: #FFFFFF; font: inherit; font-size: 12.5px;">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#CFC9C5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #CFC9C5;"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+    </div>
+    <div style="flex: 1;"></div>
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <div style="display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 12px; border-radius: 2px; white-space: nowrap; cursor: pointer;" style-hover="background: #3C3735;">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #FFFFFF;"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>
+        <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #CFC9C5;">OVERVIEW</div>
+      </div><div style="display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 12px; border-radius: 2px; white-space: nowrap; cursor: pointer;" style-hover="background: #3C3735;">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#CFC9C5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #CFC9C5;"><path d="M12 3.5l2.6 5.5 5.9.7-4.4 4 1.2 5.8L12 16.6 6.7 19.5l1.2-5.8-4.4-4 5.9-.7z"/></svg>
+        <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #CFC9C5;">FAVORITES</div>
+      </div>
+      <div style="width: 1px; height: 22px; background: #4A4441; margin: 0 10px;"></div>
+      <div style="display: flex; align-items: center; gap: 4px;">
+        <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 2px; cursor: pointer;" style-hover="background: #3C3735;">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E8E4E1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 20px; color: #E8E4E1;"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></svg>
+          <div style="position: absolute; top: -1px; right: -3px; min-width: 15px; height: 13px; background: #D8354A; color: #FFFFFF; font-size: 8.5px; font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; padding: 0 3px; border-radius: 7px; border: 1.5px solid #2E2A28;">21</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 6px; border-radius: 2px; white-space: nowrap; cursor: pointer;" style-hover="background: #3C3735;">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#E8E4E1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 20px; color: #E8E4E1;"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.5c1.3-2.2 3.2-3.2 5.5-3.2s4.2 1 5.5 3.2"/></svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#A7A19D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #A7A19D;"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="display: flex; align-items: stretch; min-height: 940px;">
+    <div style="flex: 0 0 208px; background: #2E2A28; display: flex; flex-direction: column; padding-bottom: 24px;">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 18px 18px 20px;">
+        <div style="width: 26px; height: 26px; border-radius: 50%; background: #C46A86; flex: 0 0 26px;"></div>
+        <div style="min-width: 0;">
+          <div style="font-size: 12px; color: #FFFFFF; white-space: nowrap;">Customer</div>
+          <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.13em; color: #9C9591; white-space: nowrap;">TOWN</div>
+        </div>
+      </div>
+        <div style="display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 18px; background: {{ accent }}; cursor: pointer;">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #FFFFFF;"><rect x="4" y="4" width="7" height="9"/><rect x="13" y="4" width="7" height="5"/><rect x="13" y="11" width="7" height="9"/><rect x="4" y="15" width="7" height="5"/></svg>
+          <div style="flex: 1; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #FFFFFF; white-space: nowrap;">DASHBOARDS</div>
+          <span style="display: block; flex: 0 0 18px; width: 18px; height: 18px;"></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 18px; background: transparent; cursor: pointer; transition: background 120ms ease;" style-hover="background: #0B5FD5;">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#CFC9C5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #CFC9C5;"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
+          <div style="flex: 1; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #CFC9C5; white-space: nowrap;">REPORTS</div>
+          <span style="display: block; flex: 0 0 18px; width: 18px; height: 18px;"></span>
+        </div>
+        <div onClick="{{ goDatapoints }}" style="display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 18px; background: transparent; cursor: pointer; transition: background 120ms ease;" style-hover="background: #0B5FD5;">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#CFC9C5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #CFC9C5;"><path d="M3 20h18"/><path d="M3.5 15l5-5 4 3 7.5-8"/></svg>
+          <div style="flex: 1; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #CFC9C5; white-space: nowrap;">DATAPOINTS</div>
+          <span style="display: block; flex: 0 0 18px; width: 18px; height: 18px;"></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 18px; background: transparent; cursor: pointer;">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#CFC9C5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #CFC9C5;"><rect x="6" y="8" width="12" height="13" rx="4"/><path d="M9 8V5h6v3M10 3h4"/></svg>
+          <div style="flex: 1; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #CFC9C5; white-space: nowrap;">TANKS</div>
+          <span style="display: block; flex: 0 0 18px; width: 18px; height: 18px;"></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 18px; background: transparent; cursor: pointer; transition: background 120ms ease;" style-hover="background: #0B5FD5;">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#CFC9C5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #CFC9C5;"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+          <div style="flex: 1; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #CFC9C5; white-space: nowrap;">UNIT HEALTH</div>
+          <span style="display: block; flex: 0 0 18px; width: 18px; height: 18px;"></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 18px; background: transparent; cursor: pointer; transition: background 120ms ease;" style-hover="background: #0B5FD5;">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#CFC9C5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #CFC9C5;"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>
+          <div style="flex: 1; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #CFC9C5; white-space: nowrap;">EVENTS</div>
+          <span style="display: block; flex: 0 0 18px; width: 18px; height: 18px;"></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 18px; background: transparent; cursor: pointer; transition: background 120ms ease;" style-hover="background: #0B5FD5;">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#CFC9C5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #CFC9C5;"><path d="M3 20V10l6 4v-4l6 4V6h3v14z"/></svg>
+          <div style="flex: 1; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #CFC9C5; white-space: nowrap;">SITE DETAILS</div>
+          <span style="display: block; flex: 0 0 18px; width: 18px; height: 18px;"></span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 18px; background: transparent; cursor: pointer; transition: background 120ms ease;" style-hover="background: #0B5FD5;">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#CFC9C5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #CFC9C5;"><path d="M4 20h16"/><path d="M4.5 16l4.5-6 4 3.5L19.5 5"/></svg>
+          <div style="flex: 1; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #CFC9C5; white-space: nowrap;">DATA ANALYSIS</div>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#CFC9C5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #CFC9C5;"><path d="M9 6l6 6-6 6"/></svg>
+        </div>
+      <div style="flex: 1;"></div>
+      <div style="height: 1px; background: #4A4441; margin: 0 18px 12px;"></div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 0 18px; height: 36px; cursor: pointer;" style-hover="background: #3C3735;">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#9C9591" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #9C9591;"><path d="M12 6l-6 6 6 6M18 6l-6 6 6 6"/></svg>
+        <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #9C9591; white-space: nowrap;">HIDE SECTION</div>
+      </div>
+    </div>
+    <div style="flex: 1; min-width: 0; background: #EFEDEA; display: flex; flex-direction: column;">
+      <div style="display: flex; align-items: flex-end; height: 42px; padding-left: 18px;">
+        <div style="display: flex; align-items: center; height: 34px; padding: 0 20px; justify-content: center; font-size: 12.5px; color: #4A4441; white-space: nowrap;">Dashboards</div>
+        <div style="display: flex; align-items: center; gap: 18px; height: 34px; padding: 0 14px 0 20px; background: #FFFFFF; border-top: 2px solid #0B5FD5;">
+          <div style="font-size: 12.5px; font-weight: 700; color: #0B5FD5; white-space: nowrap;">Sludge dewatering</div>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#4A4441" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #4A4441;"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </div>
+      </div>
+      <div style="flex: 1; display: flex; align-items: stretch; background: #FFFFFF;">
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column;">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 22px 28px 18px;">
+            <div style="font-size: 19px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap;">Sludge dewatering</div>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#6B6663" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #6B6663;"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3.5 19c.5-3 2.7-4.5 5.5-4.5s5 1.5 5.5 4.5M15.5 14.8c2.3-.3 4.4.9 5 3.7"/></svg>
+            <div style="flex: 1;"></div>
+          </div>
+            <div style="display: flex; align-items: center; justify-content: flex-start; padding: 8px 28px; background: #FAF9F7; border-top: 1px solid #E4E1DD; border-bottom: 1px solid #E4E1DD; margin-bottom: 20px;">
+              <div style="display: flex; align-items: center; gap: 6px; height: 36px;">
+                <div style="display: flex; align-items: center; gap: 2px;">
+                  <button type="button" aria-label="Undo" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 2px; transition: background 120ms ease; cursor: {{ undoCursor }};" style-hover="background: #EAE7E3;" style-focus="box-shadow: 0 0 0 2px rgba(11,95,213,0.40);" title="{{ undoTitle }}" onClick="{{ doUndo }}">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="{{ undoInk }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 19px;"><path d="M8 8h7a5 5 0 0 1 0 10H9"/><path d="M11 4L7 8l4 4"/></svg>
+                  </button>
+                  <button type="button" aria-label="Redo" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 2px; transition: background 120ms ease; cursor: {{ redoCursor }};" style-hover="background: #EAE7E3;" style-focus="box-shadow: 0 0 0 2px rgba(11,95,213,0.40);" title="{{ redoTitle }}" onClick="{{ doRedo }}">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="{{ redoInk }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 19px;"><path d="M16 8H9a5 5 0 0 0 0 10h6"/><path d="M13 4l4 4-4 4"/></svg>
+                  </button>
+                  <div style="position: relative;">
+                    <a href="Edit-History.dc.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; justify-content: center; gap: 7px; height: 30px; padding: 0 10px; border-radius: 2px; cursor: pointer; white-space: nowrap; transition: background 120ms ease; background: transparent;" style-hover="background: #EAE7E3;" style-focus="box-shadow: 0 0 0 2px rgba(11,95,213,0.40);">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 19px; color: #3D3936;"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4M12 8v4l3 2"/></svg>
+                      <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.11em; color: #3D3936;">VERSION HISTORY</div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <div style="flex: 1; position: relative; margin: 0 28px 28px; background: #FBFAF9; border: 1px dashed #D7D3CF;" onDragOver="{{ allowDrop }}" onDrop="{{ dropOnCanvas }}">
+<sc-if value="{{ anyMenu }}" hint-placeholder-val="{{ false }}"><button type="button" aria-label="Close menu" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; position: absolute; inset: 0; z-index: 15; cursor: default;"></button></sc-if>
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 176px; gap: 16px; padding: 20px;">
+              <sc-if value="{{ show_kpi }}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; background: #FFFFFF; border: 1px solid #D5D0CB; border-radius: 4px; box-shadow: 0 1px 2px rgba(26,24,23,0.05); display: flex; flex-direction: column; width: 270px; height: 175px">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 4px;">
+                  <div style="font-size: 10px; color: #6B6663; white-space: nowrap;">KPI Box</div>
+                  <button type="button" aria-label="Widget settings" aria-haspopup="menu" aria-expanded="{{ menu_kpi }}" onClick="{{ toggle_kpi }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -4px -4px -4px 0; border-radius: 2px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 16px; color: #3D3936;"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5"/></svg></button>
+                </div>
+                <div style="flex: 1; padding: 2px 14px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+                  <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.13em; color: #3D3936; line-height: 1.6; text-align: left; width: 145px; height: 22px">CONSUMPTION POUNDS</div>
+                  <div style="display: flex; align-items: baseline; gap: 4px; margin-top: 12px;">
+                    <div style="font-size: 34px; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: left;">33.4</div>
+                    <div style="font-size: 12px; color: #3D3936; text-align: left;">lb</div>
+                  </div>
+                  <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.13em; color: #6B6663; margin-top: 10px; white-space: nowrap;">TOTAL</div>
+                </div>
+              <sc-if value="{{ menu_kpi }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 6px; top: 30px; width: 200px; background: #FFFFFF; border: 1px solid #E4E1DD; border-radius: 4px; box-shadow: 0 2px 6px rgba(26,24,23,0.08), 0 6px 16px rgba(26,24,23,0.10); padding: 6px 0; z-index: 20; text-align: left;">
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Data streams</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Data display style</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Widget customization</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><rect x="8" y="8" width="11" height="12" rx="1.5"/><path d="M5 16V5a1 1 0 0 1 1-1h9"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Duplicate widget</div></button>
+<button type="button" onClick="{{ remove_kpi }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Remove widget</div></button>
+</div>
+</sc-if>
+</div>
+</sc-if><sc-if value="{{ show_trend }}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; grid-column: span 2; background: #FFFFFF; border: 1px solid #D5D0CB; border-radius: 4px; box-shadow: 0 1px 2px rgba(26,24,23,0.05); display: flex; flex-direction: column;">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 2px;">
+                  <div style="font-size: 10px; color: #6B6663; white-space: nowrap;">Trend plot</div>
+                  <button type="button" aria-label="Widget settings" aria-haspopup="menu" aria-expanded="{{ menu_trend }}" onClick="{{ toggle_trend }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -4px -4px -4px 0; border-radius: 2px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 16px; color: #3D3936;"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5"/></svg></button>
+                </div>
+                <div style="padding: 0 12px 2px; display: flex; align-items: center; gap: 16px;">
+                  <div style="display: flex; align-items: center; gap: 6px; font-size: 10px; color: #3D3936; white-space: nowrap;"><div style="width: 10px; height: 2px; background: #D8354A;"></div>Polymer dose</div>
+                  <div style="display: flex; align-items: center; gap: 6px; font-size: 10px; color: #3D3936; white-space: nowrap;"><div style="width: 10px; height: 2px; background: #3E7BC4;"></div>Cake solids</div>
+                </div>
+                <div style="flex: 1; min-height: 0; position: relative; margin: 4px 12px 10px;">
+                  <svg viewBox="0 0 340 108" preserveAspectRatio="none" style="display: block; position: absolute; inset: 0; width: 100%; height: 100%;">
+                      <line x1="26" y1="26" x2="336" y2="26" stroke="#EDEAE7" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      <line x1="26" y1="44" x2="336" y2="44" stroke="#EDEAE7" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      <line x1="26" y1="62" x2="336" y2="62" stroke="#EDEAE7" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      <line x1="26" y1="80" x2="336" y2="80" stroke="#EDEAE7" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    <line x1="26" y1="96" x2="336" y2="96" stroke="#D7D3CF" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    <line x1="26" y1="8" x2="26" y2="96" stroke="#D7D3CF" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    <polyline points="26,72 60,54 94,62 128,34 162,46 196,26 230,50 264,32 298,44 336,22" fill="none" stroke="#D8354A" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"></polyline>
+                    <polyline points="26,84 60,80 94,72 128,76 162,64 196,68 230,58 264,62 298,52 336,56" fill="none" stroke="#3E7BC4" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"></polyline>
+                  </svg>
+                </div>
+              <sc-if value="{{ menu_trend }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 6px; top: 30px; width: 200px; background: #FFFFFF; border: 1px solid #E4E1DD; border-radius: 4px; box-shadow: 0 2px 6px rgba(26,24,23,0.08), 0 6px 16px rgba(26,24,23,0.10); padding: 6px 0; z-index: 20; text-align: left;">
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Data streams</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Data display style</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Widget customization</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><rect x="8" y="8" width="11" height="12" rx="1.5"/><path d="M5 16V5a1 1 0 0 1 1-1h9"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Duplicate widget</div></button>
+<button type="button" onClick="{{ remove_trend }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Remove widget</div></button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+              <sc-if value="{{ show_gauge1 }}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; background: #FFFFFF; border: 1px solid #D5D0CB; border-radius: 4px; box-shadow: 0 1px 2px rgba(26,24,23,0.05); display: flex; flex-direction: column;">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 2px;">
+                  <div style="font-size: 10px; color: #6B6663; white-space: nowrap;">Gauge</div>
+                  <button type="button" aria-label="Widget settings" aria-haspopup="menu" aria-expanded="{{ menu_gauge1 }}" onClick="{{ toggle_gauge1 }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -4px -4px -4px 0; border-radius: 2px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 16px; color: #3D3936;"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5"/></svg></button>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 12px;">
+                  <svg viewBox="0 0 150 88" style="display: block; width: 132px; height: 78px;">
+                    <path d="M 22 76 A 53 53 0 0 1 128 76" fill="none" stroke="#EDEAE7" stroke-width="11" stroke-linecap="round"></path>
+                    <path d="M 22 76 A 53 53 0 0 1 96 26" fill="none" stroke="#3E7BC4" stroke-width="11" stroke-linecap="round"></path>
+                    <circle cx="75" cy="76" r="4" fill="#3D3936"></circle>
+                    <line x1="75" y1="76" x2="103" y2="40" stroke="#3D3936" stroke-width="2.4" stroke-linecap="round"></line>
+                  </svg>
+                  <div style="display: flex; align-items: baseline; gap: 3px; margin-top: -6px;">
+                    <div style="font-size: 20px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;">72</div>
+                    <div style="font-size: 11px; color: #6B6663;">%</div>
+                  </div>
+                  <div style="font-size: 9.5px; font-weight: 600; letter-spacing: 0.13em; color: #6B6663; margin-top: 4px; white-space: nowrap;">CENTRIFUGE LOAD</div>
+                </div>
+              <sc-if value="{{ menu_gauge1 }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 6px; top: 30px; width: 200px; background: #FFFFFF; border: 1px solid #E4E1DD; border-radius: 4px; box-shadow: 0 2px 6px rgba(26,24,23,0.08), 0 6px 16px rgba(26,24,23,0.10); padding: 6px 0; z-index: 20; text-align: left;">
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Data streams</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Data display style</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Widget customization</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><rect x="8" y="8" width="11" height="12" rx="1.5"/><path d="M5 16V5a1 1 0 0 1 1-1h9"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Duplicate widget</div></button>
+<button type="button" onClick="{{ remove_gauge1 }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Remove widget</div></button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+              <sc-if value="{{ show_gauge2 }}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; background: #FFFFFF; border: 1px solid #D5D0CB; border-radius: 4px; box-shadow: 0 1px 2px rgba(26,24,23,0.05); display: flex; flex-direction: column;">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 2px;">
+                  <div style="font-size: 10px; color: #6B6663; white-space: nowrap;">Gauge</div>
+                  <button type="button" aria-label="Widget settings" aria-haspopup="menu" aria-expanded="{{ menu_gauge2 }}" onClick="{{ toggle_gauge2 }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -4px -4px -4px 0; border-radius: 2px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 16px; color: #3D3936;"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5"/></svg></button>
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 12px;">
+                  <svg viewBox="0 0 150 88" style="display: block; width: 132px; height: 78px;">
+                    <path d="M 22 76 A 53 53 0 0 1 128 76" fill="none" stroke="#EDEAE7" stroke-width="11" stroke-linecap="round"></path>
+                    <path d="M 22 76 A 53 53 0 0 1 40 34" fill="none" stroke="#D8354A" stroke-width="11" stroke-linecap="round"></path>
+                    <circle cx="75" cy="76" r="4" fill="#3D3936"></circle>
+                    <line x1="75" y1="76" x2="52" y2="46" stroke="#3D3936" stroke-width="2.4" stroke-linecap="round"></line>
+                  </svg>
+                  <div style="display: flex; align-items: baseline; gap: 3px; margin-top: -6px;">
+                    <div style="font-size: 20px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;">18</div>
+                    <div style="font-size: 11px; color: #6B6663;">%</div>
+                  </div>
+                  <div style="font-size: 9.5px; font-weight: 600; letter-spacing: 0.13em; color: #6B6663; margin-top: 4px; white-space: nowrap;">POLYMER TANK</div>
+                </div>
+              <sc-if value="{{ menu_gauge2 }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 6px; top: 30px; width: 200px; background: #FFFFFF; border: 1px solid #E4E1DD; border-radius: 4px; box-shadow: 0 2px 6px rgba(26,24,23,0.08), 0 6px 16px rgba(26,24,23,0.10); padding: 6px 0; z-index: 20; text-align: left;">
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Data streams</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Data display style</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Widget customization</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><rect x="8" y="8" width="11" height="12" rx="1.5"/><path d="M5 16V5a1 1 0 0 1 1-1h9"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Duplicate widget</div></button>
+<button type="button" onClick="{{ remove_gauge2 }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Remove widget</div></button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+              <sc-if value="{{ show_line }}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; grid-column: span 2; background: #FFFFFF; border: 1px solid #D5D0CB; border-radius: 4px; box-shadow: 0 1px 2px rgba(26,24,23,0.05); display: flex; flex-direction: column;">
+                <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 2px;">
+                  <div style="font-size: 10px; color: #6B6663; white-space: nowrap;">Line chart</div>
+                  <button type="button" aria-label="Widget settings" aria-haspopup="menu" aria-expanded="{{ menu_line }}" onClick="{{ toggle_line }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -4px -4px -4px 0; border-radius: 2px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 16px; color: #3D3936;"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5"/></svg></button>
+                </div>
+                <div style="padding: 0 12px 2px; font-size: 10px; color: #6B6663; white-space: nowrap;">Feed flow · last 24 h</div>
+                <div style="flex: 1; min-height: 0; position: relative; margin: 4px 12px 10px;">
+                  <svg viewBox="0 0 340 112" preserveAspectRatio="none" style="display: block; position: absolute; inset: 0; width: 100%; height: 100%;">
+                      <line x1="26" y1="26" x2="336" y2="26" stroke="#EDEAE7" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      <line x1="26" y1="44" x2="336" y2="44" stroke="#EDEAE7" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      <line x1="26" y1="62" x2="336" y2="62" stroke="#EDEAE7" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                      <line x1="26" y1="80" x2="336" y2="80" stroke="#EDEAE7" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    <line x1="26" y1="98" x2="336" y2="98" stroke="#D7D3CF" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    <line x1="26" y1="8" x2="26" y2="98" stroke="#D7D3CF" stroke-width="1" vector-effect="non-scaling-stroke"></line>
+                    <polygon points="26,66 82,48 138,58 194,30 250,42 306,24 336,34 336,98 26,98" fill="#E9F1FA"></polygon>
+                    <polyline points="26,66 82,48 138,58 194,30 250,42 306,24 336,34" fill="none" stroke="#0B5FD5" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></polyline>
+                  </svg>
+                </div>
+              <sc-if value="{{ menu_line }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 6px; top: 30px; width: 200px; background: #FFFFFF; border: 1px solid #E4E1DD; border-radius: 4px; box-shadow: 0 2px 6px rgba(26,24,23,0.08), 0 6px 16px rgba(26,24,23,0.10); padding: 6px 0; z-index: 20; text-align: left;">
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Data streams</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Data display style</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Widget customization</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><rect x="8" y="8" width="11" height="12" rx="1.5"/><path d="M5 16V5a1 1 0 0 1 1-1h9"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Duplicate widget</div></button>
+<button type="button" onClick="{{ remove_line }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Remove widget</div></button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+              <sc-for list="{{ addedWidgets }}" as="w" hint-placeholder-count="4">
+<sc-if value="{{ w.isWidget }}" hint-placeholder-val="{{ false }}">
+<div onDragOver="{{ w.over }}" onDrop="{{ w.drop }}" style="grid-column: span 2; background: #FFFFFF; border: 1px solid #D5D0CB; border-radius: 4px; box-shadow: 0 1px 2px rgba(26,24,23,0.05); display: flex; flex-direction: column; min-height: 0; position: relative;">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 2px;">
+<div style="font-size: 10px; color: #6B6663; white-space: nowrap;">{{ w.title }}</div>
+<button type="button" aria-label="Widget settings" aria-haspopup="menu" aria-expanded="{{ w.menuOpen }}" onClick="{{ w.toggleMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin: -4px -4px -4px 0; border-radius: 2px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 16px; color: #3D3936;"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5"/></svg></button></div>
+<sc-if value="{{ w.empty }}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; margin: 4px 12px 12px; border: 1.5px dashed {{ w.zoneBorder }}; border-radius: 4px; background: {{ w.zoneBg }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 12px;">
+<div style="font-size: 13px; font-weight: 700; color: #1A1A1A; white-space: nowrap;">Choose datapoints</div>
+<div style="font-size: 11px; color: #3D3936; text-align: center;">Drag datapoints here from the Datapoints tab</div>
+</div>
+</sc-if>
+<sc-if value="{{ w.filled }}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; min-height: 0; display: flex; gap: 14px; padding: 2px 12px 10px;">
+<sc-if value="{{ w.isTrend }}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 55%; min-width: 0; position: relative;"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true" style="display: block; position: absolute; inset: 0; width: 100%; height: 100%;"><line x1="8" y1="25" x2="196" y2="25" stroke="#EDEAE7" stroke-width="1" vector-effect="non-scaling-stroke"></line><line x1="8" y1="50" x2="196" y2="50" stroke="#EDEAE7" stroke-width="1" vector-effect="non-scaling-stroke"></line><line x1="8" y1="75" x2="196" y2="75" stroke="#EDEAE7" stroke-width="1" vector-effect="non-scaling-stroke"></line><line x1="8" y1="96" x2="196" y2="96" stroke="#D7D3CF" stroke-width="1" vector-effect="non-scaling-stroke"></line><line x1="8" y1="4" x2="8" y2="96" stroke="#D7D3CF" stroke-width="1" vector-effect="non-scaling-stroke"></line><sc-for list="{{ w.lines }}" as="l" hint-placeholder-count="2"><polyline points="{{ l.points }}" fill="none" stroke="{{ l.color }}" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"></polyline></sc-for></svg></div></sc-if>
+<sc-if value="{{ w.isCorr }}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 55%; min-width: 0; display: flex; align-items: center;"><svg viewBox="0 0 138 58" aria-hidden="true" style="display: block; width: 100%; max-height: 100%;"><line x1="8" y1="29" x2="132" y2="29" stroke="#D7D3CF" stroke-width="0.8"></line><line x1="10" y1="19.625" x2="10" y2="38.375" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="17" y1="24.625" x2="17" y2="33.375" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="24" y1="17.125" x2="24" y2="40.875" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="31" y1="26.5" x2="31" y2="31.5" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="38" y1="20.875" x2="38" y2="37.125" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="45" y1="15.25" x2="45" y2="42.75" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="52" y1="25.25" x2="52" y2="32.75" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="59" y1="18.375" x2="59" y2="39.625" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="66" y1="22.75" x2="66" y2="35.25" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="73" y1="16.5" x2="73" y2="41.5" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="80" y1="25.875" x2="80" y2="32.125" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="87" y1="20.25" x2="87" y2="37.75" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="94" y1="17.75" x2="94" y2="40.25" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="101" y1="24" x2="101" y2="34" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="108" y1="15.875" x2="108" y2="42.125" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="115" y1="22.125" x2="115" y2="35.875" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="122" y1="19" x2="122" y2="39" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line><line x1="129" y1="23.375" x2="129" y2="34.625" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line></svg></div></sc-if>
+<sc-if value="{{ w.isStats }}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 55%; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px;"><div style="display: flex; align-items: center; gap: 8px;"><div style="height: 4px; border-radius: 2px; background: #DCE2E9; width: 34%;"></div><div style="flex: 1;"></div><div style="height: 4px; border-radius: 2px; background: #9CC0E8; width: 26%;"></div></div><div style="display: flex; align-items: center; gap: 8px;"><div style="height: 4px; border-radius: 2px; background: #DCE2E9; width: 26%;"></div><div style="flex: 1;"></div><div style="height: 4px; border-radius: 2px; background: #9CC0E8; width: 38%;"></div></div><div style="display: flex; align-items: center; gap: 8px;"><div style="height: 4px; border-radius: 2px; background: #DCE2E9; width: 40%;"></div><div style="flex: 1;"></div><div style="height: 4px; border-radius: 2px; background: #9CC0E8; width: 20%;"></div></div><div style="display: flex; align-items: center; gap: 8px;"><div style="height: 4px; border-radius: 2px; background: #DCE2E9; width: 30%;"></div><div style="flex: 1;"></div><div style="height: 4px; border-radius: 2px; background: #9CC0E8; width: 32%;"></div></div></div></sc-if>
+<div style="flex: 1 1 45%; min-width: 0; display: flex; flex-direction: column; gap: 3px; justify-content: center;">
+<sc-for list="{{ w.chips }}" as="c" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 7px; height: 22px;">
+<div style="width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; border: 1.5px solid {{ c.color }};"></div>
+<div style="flex: 1; min-width: 0; font-size: 10.5px; color: #1A1A1A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ c.title }}</div>
+<div style="font-size: 10px; color: #6B6663; font-variant-numeric: tabular-nums; white-space: nowrap;">{{ c.latest }}</div>
+<button type="button" aria-label="Remove datapoint" onClick="{{ c.remove }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex: 0 0 16px; cursor: pointer;"><svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#6B6663" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 12px; color: #6B6663;"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+</sc-for>
+<sc-if value="{{ w.canAddMore }}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; justify-content: center; height: 22px; margin-top: 2px; border: 1.5px dashed {{ w.zoneBorder }}; border-radius: 3px; background: {{ w.zoneBg }}; font-size: 10px; color: #3D3936; white-space: nowrap;">Drop more datapoints here</div></sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ w.menuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 6px; top: 30px; width: 200px; background: #FFFFFF; border: 1px solid #E4E1DD; border-radius: 4px; box-shadow: 0 2px 6px rgba(26,24,23,0.08), 0 6px 16px rgba(26,24,23,0.10); padding: 6px 0; z-index: 20; text-align: left;">
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Data streams</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Data display style</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Widget customization</div></button>
+<button type="button" onClick="{{ closeMenu }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><rect x="8" y="8" width="11" height="12" rx="1.5"/><path d="M5 16V5a1 1 0 0 1 1-1h9"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Duplicate widget</div></button>
+<button type="button" onClick="{{ w.remove }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 12px; width: 100%; height: 32px; padding: 0 14px; cursor: pointer;" style-hover="background: #F4F2F0;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #3D3936;"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg><div style="font-size: 12px; color: #1A1A1A; white-space: nowrap;">Remove widget</div></button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ w.isGhost }}" hint-placeholder-val="{{ true }}">
+<div onDragOver="{{ w.over }}" onDrop="{{ w.drop }}" style="grid-column: span 2; border: 1.5px dashed {{ w.ghostBorder }}; border-radius: 4px; background: {{ w.ghostBg }}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0B5FD5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 22px; color: #0B5FD5;"><path d="M12 5v14M5 12h14"/></svg>
+<div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #0B5FD5; white-space: nowrap;">DROP WIDGET HERE</div>
+</div>
+</sc-if>
+</sc-for>
+            </div>
+            <div style="position: absolute; right: 26px; bottom: 26px; display: flex; align-items: center; gap: 10px; color: #A8A3A0;">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1A1A1A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #1A1A1A;"><g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></g></svg>
+              <div style="font-size: 11.5px; white-space: nowrap;">Drop widgets anywhere on the grid</div>
+            </div>
+          </div>
+        </div>
+        <div style="flex: 0 0 372px; width: 372px; min-width: 0; border-left: 1px solid #D5D0CB; display: flex; flex-direction: column; background: #FFFFFF;">
+          <div style="padding: 18px 20px 12px;">
+            <div style="font-size: 17px; font-weight: 700; white-space: nowrap;">Edit dashboard</div>
+            <div style="display: flex; align-items: center; gap: 8px; height: 44px; margin-top: 12px; padding: 0 6px 0 10px; background: #FAF9F7; border: 1px solid #E4E1DD; border-radius: 4px; min-width: 0;">
+            <button type="button" aria-label="Auto-save" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;">
+              <div style="position: relative; width: 30px; height: 17px; border-radius: 9px; flex: 0 0 30px; transition: background 140ms ease; background: {{ trackBg }};">
+                <div style="position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(26,24,23,0.28); transition: transform 140ms ease; transform: {{ knobShift }};"></div>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 1px;">
+                <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.11em; white-space: nowrap; color: {{ autoSaveInk }};">AUTO-SAVE: {{ autoSaveState }}</div>
+                <sc-if value="{{ autoSave }}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; align-items: center; gap: 6px; height: 12px;">
+                    <sc-if value="{{ notFlash }}" hint-placeholder-val="{{ true }}">
+                      <div style="font-size: 10px; color: #8C8783; white-space: nowrap;">Last saved 12:04 pm</div>
+                    </sc-if>
+                    <sc-if value="{{ savedFlash }}" hint-placeholder-val="{{ false }}">
+                      <div style="display: flex; align-items: center; gap: 3px; white-space: nowrap;">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#3B7D3B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 12px; color: #3B7D3B;"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6.5"/></svg>
+                        <div style="font-size: 10px; font-weight: 600; color: #3B7D3B;">Saved just now</div>
+                      </div>
+                    </sc-if>
+                  </div>
+                </sc-if>
+              </div>
+            </button>
+              <sc-if value="{{ autoSave }}" hint-placeholder-val="{{ true }}">
+              <a href="View.dc.html" style="text-decoration: none; color: inherit; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 6px; height: 30px; padding: 0 9px; background: #FFFFFF; border: 1px solid #D5D0CB; border-radius: 2px; white-space: nowrap; cursor: pointer;" style-hover="background: #F4F2F0;" style-focus="box-shadow: 0 0 0 2px rgba(11,95,213,0.40);">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 16px; color: #3D3936;"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.06em; color: #3D3936;">BACK TO VIEW MODE</div>
+              </a>
+              </sc-if>
+              <sc-if value="{{ manualSave }}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; align-items: center; gap: 4px;">
+                  <div style="display: flex; align-items: center; justify-content: center; height: 30px; padding: 0 12px; border-radius: 2px; font-size: 10px; font-weight: 600; letter-spacing: 0.11em; color: #3D3936; white-space: nowrap; cursor: pointer;" style-hover="background: #F4F2F0; color: #1A1A1A;" style-active="background: #EBE8E5;">CANCEL</div>
+                  <div style="display: flex; align-items: center; justify-content: center; height: 30px; padding: 0 14px; background: #1A1A1A; color: #FFFFFF; border-radius: 2px; font-size: 10px; font-weight: 600; letter-spacing: 0.11em; white-space: nowrap; cursor: pointer; transition: background 120ms ease;" style-hover="background: #302B29;" style-active="background: #423C39;" style-focus="box-shadow: 0 0 0 2px rgba(11,95,213,0.40);">SAVE</div>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+          <div style="display: flex; align-items: stretch; border-bottom: 1px solid #D5D0CB; padding: 0 20px;">
+<sc-for list="{{ panelTabs }}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{ t.pick }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; height: 34px; padding: 0 14px 0 0; margin-right: 18px; border-bottom: {{ t.rule }}; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: {{ t.ink }}; white-space: nowrap; cursor: pointer;">{{ t.label }}</button>
+</sc-for>
+</div>
+          <sc-if value="{{ tabWidgets }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 20px 20px 0;">
+            <div style="font-size: 16px; font-weight: 700;">Widgets</div>
+            <div style="font-size: 12.5px; color: #3D3936; margin-top: 8px;">Drag and drop widgets to the dashboard.</div>
+            <div style="display: flex; align-items: center; gap: 24px; margin-top: 14px;"><button type="button" onClick="{{ setList }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: inline-flex; align-items: center; gap: 9px; height: 30px; padding: 0 10px; margin-left: -10px; border-radius: 2px; background: {{ listBg }}; white-space: nowrap; cursor: pointer;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="{{ listInk }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px;"><rect x="4" y="5" width="16" height="4" rx="1"/><rect x="4" y="10" width="16" height="4" rx="1"/><rect x="4" y="15" width="16" height="4" rx="1"/></svg><div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: {{ listInk }};">LIST VIEW</div></button><button type="button" onClick="{{ setCard }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: inline-flex; align-items: center; gap: 9px; height: 30px; padding: 0 10px; border-radius: 2px; background: {{ cardBg }}; white-space: nowrap; cursor: pointer;"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="{{ cardInk }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px;"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg><div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: {{ cardInk }};">CARD VIEW</div></button></div>
+            <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #3D3936; margin-top: 22px; white-space: nowrap;">WIDGETS (12)</div>
+          </div>
+          <sc-if value="{{ cardView }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 14px 20px 24px;">
+            <button type="button" draggable="true" aria-label="Add Cross-correlation widget" onDragStart="{{ dragStart_corr }}" onClick="{{ add_corr }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; width: 100%; cursor: grab; border: 1px solid #E4E1DD; border-radius: 4px; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 9px; background: #FFFFFF; transition: box-shadow 120ms ease, border-color 120ms ease;" style-hover="border-color: #0B5FD5; box-shadow: 0 2px 8px rgba(26,24,23,0.10);">
+              <div style="background: #FCFCFB; border-radius: 2px; padding: 6px 6px 4px;">
+                <svg viewBox="0 0 138 58" style="display: block; width: 100%; height: 58px;">
+                  <line x1="8" y1="29" x2="132" y2="29" stroke="#D7D3CF" stroke-width="0.8"></line>
+                    <line x1="10" y1="19.625" x2="10" y2="38.375" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="17" y1="24.625" x2="17" y2="33.375" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="24" y1="17.125" x2="24" y2="40.875" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="31" y1="26.5" x2="31" y2="31.5" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="38" y1="20.875" x2="38" y2="37.125" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="45" y1="15.25" x2="45" y2="42.75" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="52" y1="25.25" x2="52" y2="32.75" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="59" y1="18.375" x2="59" y2="39.625" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="66" y1="22.75" x2="66" y2="35.25" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="73" y1="16.5" x2="73" y2="41.5" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="80" y1="25.875" x2="80" y2="32.125" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="87" y1="20.25" x2="87" y2="37.75" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="94" y1="17.75" x2="94" y2="40.25" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="101" y1="24" x2="101" y2="34" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="108" y1="15.875" x2="108" y2="42.125" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="115" y1="22.125" x2="115" y2="35.875" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="122" y1="19" x2="122" y2="39" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                    <line x1="129" y1="23.375" x2="129" y2="34.625" stroke="#3D3936" stroke-width="2.2" stroke-linecap="round"></line>
+                </svg>
+              </div>
+              <div style="font-size: 10.5px; color: #3D3936; text-align: center; white-space: nowrap;">Cross-correlation</div>
+            </button>
+            <button type="button" draggable="true" aria-label="Add Trend plot widget" onDragStart="{{ dragStart_trend }}" onClick="{{ add_trend }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; width: 100%; cursor: grab; border: 1px solid #E4E1DD; border-radius: 4px; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 9px; background: #FFFFFF; transition: box-shadow 120ms ease, border-color 120ms ease;" style-hover="border-color: #0B5FD5; box-shadow: 0 2px 8px rgba(26,24,23,0.10);">
+              <div style="background: #FCFCFB; border-radius: 2px; padding: 6px 6px 4px;">
+                <svg viewBox="0 0 138 58" style="display: block; width: 100%; height: 58px;">
+                  <line x1="12" y1="18" x2="132" y2="18" stroke="#EDEAE7" stroke-width="0.8"></line>
+                  <line x1="12" y1="34" x2="132" y2="34" stroke="#EDEAE7" stroke-width="0.8"></line>
+                  <line x1="12" y1="50" x2="132" y2="50" stroke="#D7D3CF" stroke-width="0.8"></line>
+                  <line x1="12" y1="6" x2="12" y2="50" stroke="#D7D3CF" stroke-width="0.8"></line>
+                  <polyline points="12,40 30,26 46,34 62,14 80,30 96,18 112,34 132,20" fill="none" stroke="#D8354A" stroke-width="1.6" stroke-linejoin="round"></polyline>
+                </svg>
+              </div>
+              <div style="font-size: 10.5px; color: #3D3936; text-align: center; white-space: nowrap;">Trend plot</div>
+            </button>
+            <div style="border: 1px solid #E4E1DD; border-radius: 4px; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 9px; background: #FFFFFF; cursor: grab; transition: box-shadow 120ms ease, border-color 120ms ease;" style-hover="border-color: #0B5FD5; box-shadow: 0 2px 8px rgba(26,24,23,0.10);">
+              <div style="background: #FCFCFB; border-radius: 2px; padding: 6px 6px 4px;">
+                <svg viewBox="0 0 138 58" style="display: block; width: 100%; height: 58px;">
+                  <line x1="8" y1="52" x2="132" y2="52" stroke="#D7D3CF" stroke-width="0.8"></line>
+                  <line x1="14" y1="14" x2="76" y2="14" stroke="#3E7BC4" stroke-width="1"></line>
+                  <rect x="32" y="9" width="24" height="10" rx="1.5" fill="#DCEAF8" stroke="#3E7BC4" stroke-width="1"></rect>
+                  <line x1="43" y1="9" x2="43" y2="19" stroke="#0B5FD5" stroke-width="1.4"></line>
+                  <line x1="30" y1="32" x2="118" y2="32" stroke="#3E7BC4" stroke-width="1"></line>
+                  <rect x="56" y="27" width="30" height="10" rx="1.5" fill="#DCEAF8" stroke="#3E7BC4" stroke-width="1"></rect>
+                  <line x1="72" y1="27" x2="72" y2="37" stroke="#0B5FD5" stroke-width="1.4"></line>
+                  <line x1="20" y1="46" x2="96" y2="46" stroke="#3E7BC4" stroke-width="1"></line>
+                  <rect x="42" y="41" width="22" height="10" rx="1.5" fill="#DCEAF8" stroke="#3E7BC4" stroke-width="1"></rect>
+                  <line x1="54" y1="41" x2="54" y2="51" stroke="#0B5FD5" stroke-width="1.4"></line>
+                </svg>
+              </div>
+              <div style="font-size: 10.5px; color: #3D3936; text-align: center; white-space: nowrap;">Box plot</div>
+            </div>
+            <button type="button" draggable="true" aria-label="Add Indicator widget" onDragStart="{{ dragStart_indicator }}" onClick="{{ add_indicator }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; width: 100%; cursor: grab; border: 1px solid #E4E1DD; border-radius: 4px; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 9px; background: #FFFFFF; transition: box-shadow 120ms ease, border-color 120ms ease;" style-hover="border-color: #0B5FD5; box-shadow: 0 2px 8px rgba(26,24,23,0.10);">
+              <div style="background: #FCFCFB; border-radius: 2px; padding: 8px 8px 6px; display: flex; flex-direction: column; justify-content: center; gap: 9px; height: 58px;">
+                  <div style="display: flex; align-items: center; gap: 7px;">
+                    <div style="width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; border: 1.5px solid #D8354A;"></div>
+                    <div style="flex: 1; height: 2px; background: #D8354A;"></div>
+                    <div style="width: 16px; height: 4px; border-radius: 1px; background: #EDEAE7; flex: 0 0 16px;"></div>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 7px;">
+                    <div style="width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; border: 1.5px solid #3E7BC4;"></div>
+                    <div style="flex: 1; height: 2px; background: #3E7BC4;"></div>
+                    <div style="width: 16px; height: 4px; border-radius: 1px; background: #EDEAE7; flex: 0 0 16px;"></div>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 7px;">
+                    <div style="width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; border: 1.5px solid #4C9A4C;"></div>
+                    <div style="flex: 1; height: 2px; background: #4C9A4C;"></div>
+                    <div style="width: 16px; height: 4px; border-radius: 1px; background: #EDEAE7; flex: 0 0 16px;"></div>
+                  </div>
+              </div>
+              <div style="font-size: 10.5px; color: #3D3936; text-align: center; white-space: nowrap;">Indicator</div>
+            </button>
+            <div style="border: 1px solid #E4E1DD; border-radius: 4px; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 9px; background: #FFFFFF; cursor: grab; transition: box-shadow 120ms ease, border-color 120ms ease;" style-hover="border-color: #0B5FD5; box-shadow: 0 2px 8px rgba(26,24,23,0.10);">
+              <div style="height: 58px; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 12px repeat(4, 1fr); gap: 1px; background: #E4E1DD; border-radius: 2px; overflow: hidden;">
+                  <div style="background: #F0F3F7;"></div>
+                  <div style="background: #F0F3F7;"></div>
+                  <div style="background: #F0F3F7;"></div>
+                  <div style="background: #F0F3F7;"></div>
+                  <div style="background: #F0F3F7;"></div>
+                  <div style="background: #EFF5FC;"></div>
+                  <div style="background: #FAFCFE;"></div>
+                  <div style="background: #FFFFFF;"></div>
+                  <div style="background: #EFF5FC;"></div>
+                  <div style="background: #FAFCFE;"></div>
+                  <div style="background: #FAFCFE;"></div>
+                  <div style="background: #FFFFFF;"></div>
+                  <div style="background: #EFF5FC;"></div>
+                  <div style="background: #FAFCFE;"></div>
+                  <div style="background: #FFFFFF;"></div>
+                  <div style="background: #FFFFFF;"></div>
+                  <div style="background: #EFF5FC;"></div>
+                  <div style="background: #FAFCFE;"></div>
+                  <div style="background: #FFFFFF;"></div>
+                  <div style="background: #EFF5FC;"></div>
+                  <div style="background: #EFF5FC;"></div>
+                  <div style="background: #FAFCFE;"></div>
+                  <div style="background: #FFFFFF;"></div>
+                  <div style="background: #EFF5FC;"></div>
+                  <div style="background: #FAFCFE;"></div>
+              </div>
+              <div style="font-size: 10.5px; color: #3D3936; text-align: center; white-space: nowrap;">Datapoint table</div>
+            </div>
+            <div style="border: 1px solid #E4E1DD; border-radius: 4px; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 9px; background: #FFFFFF; cursor: grab; transition: box-shadow 120ms ease, border-color 120ms ease;" style-hover="border-color: #0B5FD5; box-shadow: 0 2px 8px rgba(26,24,23,0.10);">
+              <div style="height: 58px; background: #FCFCFB; border-radius: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;">
+                <div style="font-size: 9px; font-weight: 600; letter-spacing: 0.13em; color: #8C8783; white-space: nowrap;">LABEL</div>
+                <div style="font-size: 19px; letter-spacing: -0.02em; color: #1A1A1A; font-variant-numeric: tabular-nums;">33.4</div>
+                <div style="width: 34px; height: 2px; background: #D8354A;"></div>
+              </div>
+              <div style="font-size: 10.5px; color: #3D3936; text-align: center; white-space: nowrap;">KPI Box</div>
+            </div>
+            <div style="border: 1px solid #E4E1DD; border-radius: 4px; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 9px; background: #FFFFFF; cursor: grab; transition: box-shadow 120ms ease, border-color 120ms ease;" style-hover="border-color: #0B5FD5; box-shadow: 0 2px 8px rgba(26,24,23,0.10);">
+              <div style="background: #FCFCFB; border-radius: 2px; padding: 6px 6px 4px;">
+                <svg viewBox="0 0 138 58" style="display: block; width: 100%; height: 58px;">
+                  <line x1="10" y1="52" x2="132" y2="52" stroke="#D7D3CF" stroke-width="0.8"></line>
+                  <path d="M 10 52 C 34 52 34 12 62 12 C 90 12 90 52 132 52 Z" fill="#F6DDE2" stroke="#D8354A" stroke-width="1.4"></path>
+                  <line x1="62" y1="12" x2="62" y2="52" stroke="#D8354A" stroke-width="0.9" stroke-dasharray="2 2"></line>
+                </svg>
+              </div>
+              <div style="font-size: 10.5px; color: #3D3936; text-align: center; white-space: nowrap;">Distribution</div>
+            </div>
+            <div style="border: 1px solid #E4E1DD; border-radius: 4px; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 9px; background: #FFFFFF; cursor: grab; transition: box-shadow 120ms ease, border-color 120ms ease;" style-hover="border-color: #0B5FD5; box-shadow: 0 2px 8px rgba(26,24,23,0.10);">
+              <div style="height: 58px; background: #FCFCFB; border-radius: 2px; display: flex; align-items: center; justify-content: center; gap: 12px;">
+                <div style="width: 15px; height: 15px; border-radius: 50%; background: #4C9A4C;"></div>
+                <div style="width: 15px; height: 15px; border-radius: 50%; background: #F0E3C2; border: 1px solid #E0D3B2;"></div>
+                <div style="width: 15px; height: 15px; border-radius: 50%; background: #F3DDE1; border: 1px solid #EBCBD2;"></div>
+              </div>
+              <div style="font-size: 10.5px; color: #3D3936; text-align: center; white-space: nowrap;">Traffic light</div>
+            </div>
+            <div style="border: 1px solid #E4E1DD; border-radius: 4px; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 9px; background: #FFFFFF; cursor: grab; transition: box-shadow 120ms ease, border-color 120ms ease;" style-hover="border-color: #0B5FD5; box-shadow: 0 2px 8px rgba(26,24,23,0.10);">
+              <div style="background: #FCFCFB; border-radius: 2px; padding: 6px 6px 4px;">
+                <svg viewBox="0 0 138 58" style="display: block; width: 100%; height: 58px;">
+                  <path d="M 26 48 A 43 43 0 0 1 112 48" fill="none" stroke="#EDEAE7" stroke-width="8" stroke-linecap="round"></path>
+                  <path d="M 26 48 A 43 43 0 0 1 84 8" fill="none" stroke="#3E7BC4" stroke-width="8" stroke-linecap="round"></path>
+                  <circle cx="69" cy="48" r="3" fill="#3D3936"></circle>
+                  <line x1="69" y1="48" x2="92" y2="24" stroke="#3D3936" stroke-width="2" stroke-linecap="round"></line>
+                </svg>
+              </div>
+              <div style="font-size: 10.5px; color: #3D3936; text-align: center; white-space: nowrap;">Gauge</div>
+            </div>
+            <button type="button" draggable="true" aria-label="Add Statistics (KPI) widget" onDragStart="{{ dragStart_stats }}" onClick="{{ add_stats }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; width: 100%; cursor: grab; border: 1px solid #E4E1DD; border-radius: 4px; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 9px; background: #FFFFFF; transition: box-shadow 120ms ease, border-color 120ms ease;" style-hover="border-color: #0B5FD5; box-shadow: 0 2px 8px rgba(26,24,23,0.10);">
+              <div style="height: 58px; background: #FCFCFB; border-radius: 2px; display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 0 10px;">
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="height: 3px; border-radius: 2px; background: #DCE2E9; width: 34%;"></div>
+                    <div style="flex: 1;"></div>
+                    <div style="height: 3px; border-radius: 2px; background: #9CC0E8; width: 26%;"></div>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="height: 3px; border-radius: 2px; background: #DCE2E9; width: 26%;"></div>
+                    <div style="flex: 1;"></div>
+                    <div style="height: 3px; border-radius: 2px; background: #9CC0E8; width: 38%;"></div>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="height: 3px; border-radius: 2px; background: #DCE2E9; width: 40%;"></div>
+                    <div style="flex: 1;"></div>
+                    <div style="height: 3px; border-radius: 2px; background: #9CC0E8; width: 20%;"></div>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <div style="height: 3px; border-radius: 2px; background: #DCE2E9; width: 30%;"></div>
+                    <div style="flex: 1;"></div>
+                    <div style="height: 3px; border-radius: 2px; background: #9CC0E8; width: 32%;"></div>
+                  </div>
+              </div>
+              <div style="font-size: 10.5px; color: #3D3936; text-align: center; white-space: nowrap;">Statistics (KPI)</div>
+            </button>
+            <div style="border: 1px solid #E4E1DD; border-radius: 4px; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 9px; background: #FFFFFF; cursor: grab; transition: box-shadow 120ms ease, border-color 120ms ease;" style-hover="border-color: #0B5FD5; box-shadow: 0 2px 8px rgba(26,24,23,0.10);">
+              <div style="background: #FCFCFB; border-radius: 2px; padding: 6px 6px 4px;">
+                <svg viewBox="0 0 138 58" style="display: block; width: 100%; height: 58px;">
+                  <line x1="14" y1="50" x2="132" y2="50" stroke="#D7D3CF" stroke-width="0.8"></line>
+                  <line x1="14" y1="6" x2="14" y2="50" stroke="#D7D3CF" stroke-width="0.8"></line>
+                  <line x1="18" y1="44" x2="128" y2="14" stroke="#C9DCF2" stroke-width="1.2" stroke-dasharray="3 3"></line>
+                    <circle cx="22" cy="40" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="27.4" cy="49.5" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="32.8" cy="46" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="38.2" cy="42.5" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="43.6" cy="39" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="49" cy="35.5" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="54.4" cy="32" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="59.8" cy="41.5" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="65.2" cy="38" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="70.6" cy="34.5" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="76" cy="31" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="81.4" cy="27.5" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="86.8" cy="24" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="92.2" cy="20.5" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="97.6" cy="30" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="103" cy="26.5" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="108.4" cy="23" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="113.8" cy="19.5" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="119.2" cy="16" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                    <circle cx="124.6" cy="12.5" r="2.3" fill="#3E7BC4" fill-opacity="0.65"></circle>
+                </svg>
+              </div>
+              <div style="font-size: 10.5px; color: #3D3936; text-align: center; white-space: nowrap;">Scatter plot</div>
+            </div>
+            <div style="border: 1px solid #E4E1DD; border-radius: 4px; padding: 10px 10px 8px; display: flex; flex-direction: column; gap: 9px; background: #FFFFFF; cursor: grab; transition: box-shadow 120ms ease, border-color 120ms ease;" style-hover="border-color: #0B5FD5; box-shadow: 0 2px 8px rgba(26,24,23,0.10);">
+              <div style="background: #FCFCFB; border-radius: 2px; padding: 6px 6px 4px;">
+                <svg viewBox="0 0 138 58" style="display: block; width: 100%; height: 58px;">
+                  <line x1="14" y1="20" x2="132" y2="20" stroke="#EDEAE7" stroke-width="0.8"></line>
+                  <line x1="14" y1="35" x2="132" y2="35" stroke="#EDEAE7" stroke-width="0.8"></line>
+                  <line x1="14" y1="50" x2="132" y2="50" stroke="#D7D3CF" stroke-width="0.8"></line>
+                    <rect x="18" y="24" width="12" height="26" rx="1" fill="#3E7BC4" fill-opacity="0.75"></rect>
+                    <rect x="34" y="36" width="12" height="14" rx="1" fill="#3E7BC4" fill-opacity="0.75"></rect>
+                    <rect x="50" y="16" width="12" height="34" rx="1" fill="#3E7BC4" fill-opacity="0.75"></rect>
+                    <rect x="66" y="30" width="12" height="20" rx="1" fill="#3E7BC4" fill-opacity="0.75"></rect>
+                    <rect x="82" y="8" width="12" height="42" rx="1" fill="#3E7BC4" fill-opacity="0.75"></rect>
+                    <rect x="98" y="20" width="12" height="30" rx="1" fill="#3E7BC4" fill-opacity="0.75"></rect>
+                    <rect x="114" y="32" width="12" height="18" rx="1" fill="#3E7BC4" fill-opacity="0.75"></rect>
+                </svg>
+              </div>
+              <div style="font-size: 10.5px; color: #3D3936; text-align: center; white-space: nowrap;">Bar chart</div>
+            </div>
+          </div>
+</sc-if>
+<sc-if value="{{ listView }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 20px 24px;">
+<sc-for list="{{ widgetList }}" as="w" hint-placeholder-count="12">
+<sc-if value="{{ w.supported }}" hint-placeholder-val="{{ true }}"><button type="button" draggable="true" onDragStart="{{ w.drag }}" onClick="{{ w.add }}" aria-label="Add {{ w.name }} widget" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 10px; width: 100%; height: 40px; padding: 0 14px; border: 0; border-radius: 2px; background: {{ accent }}; cursor: grab; transition: box-shadow 120ms ease;" style-hover="box-shadow: 0 2px 8px rgba(26,24,23,0.30);"><div style="flex: 1; font-size: 12px; color: #FFFFFF; white-space: nowrap;">{{ w.name }}</div></button></sc-if>
+<sc-if value="{{ w.plain }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 10px; width: 100%; height: 40px; padding: 0 14px; border: 0; border-radius: 2px; background: {{ accent }};"><div style="flex: 1; font-size: 12px; color: #FFFFFF; white-space: nowrap;">{{ w.name }}</div></div></sc-if>
+</sc-for>
+</div>
+</sc-if>
+</sc-if>
+<sc-if value="{{ tabDatapoints }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 20px 20px 0;">
+<div style="font-size: 16px; font-weight: 700;">Datapoints</div>
+<div style="font-size: 12.5px; color: #3D3936; margin-top: 8px;">Drag datapoints to a widget on the dashboard.</div>
+<div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #3D3936; margin-top: 22px; white-space: nowrap;">DATAPOINTS (10)</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 20px 24px;">
+<sc-for list="{{ datapoints }}" as="d" hint-placeholder-count="10">
+<button type="button" draggable="true" onDragStart="{{ d.drag }}" onDragEnd="{{ clearOver }}" onClick="{{ d.add }}" aria-label="{{ d.title }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 6px 12px; border: 1px solid #E4E1DD; border-radius: 4px; background: #FFFFFF; cursor: grab; transition: box-shadow 120ms ease, border-color 120ms ease;" style-hover="border-color: #0B5FD5; box-shadow: 0 2px 8px rgba(26,24,23,0.10);">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#6B6663" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 18px; color: #6B6663;"><g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></g></svg>
+<div style="flex: 1; min-width: 0;">
+<div style="font-size: 12px; color: #1A1A1A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ d.title }}</div>
+<div style="font-size: 10px; color: #6B6663; margin-top: 1px; white-space: nowrap;">{{ d.type }} · {{ d.unit }}</div>
+</div>
+<div style="font-size: 11.5px; color: #3D3936; font-variant-numeric: tabular-nums; white-space: nowrap;">{{ d.latest }}</div>
+</button>
+</sc-for>
+</div>
+</sc-if>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1120},"accentColor":{"editor":"color","default":"#0B5FD5","options":["#0B5FD5","#1565C0","#0F766E","#B4451F"],"tsType":"string"}}'>
+class Component extends DCLogic {
+  state = { cursor: 0, savedFlash: false, autoSave: true, viewMode: "card", tab: "widgets", widgets: [], overId: null, nextId: 1, menuKey: null, hidden: {} };
+
+  history = [
+    { label: "Added Line chart", meta: "12:04 pm · You" },
+    { label: "Added Polymer tank gauge", meta: "11:52 am · You" },
+    { label: "Added Centrifuge load gauge", meta: "11:47 am · You" },
+    { label: "Added Trend plot", meta: "11:31 am · You" },
+    { label: "Added KPI Box", meta: "11:18 am · M. Laine" }
+  ];
+
+  datapoints = [
+    { title: "Primary sludge pump I/O", latest: "0.42 mg/l", type: "Online measurement", unit: "MP-1" },
+    { title: "Poly Flowmeter", latest: "0.97 DS%", type: "Lab measurement", unit: "PM2" },
+    { title: "Centrifuge 2 torque", latest: "0.65 Nm", type: "Online measurement", unit: "MP-6" },
+    { title: "Centrifuge 1 torque", latest: "0.76 Nm", type: "Online measurement", unit: "PM2" },
+    { title: "Conductivity", latest: "0.83 µS/cm", type: "Online measurement", unit: "MCA" },
+    { title: "Sludge Estimate", latest: "4.6 m3", type: "Calculated", unit: "BM2" },
+    { title: "DS Cake solid 1h Avg", latest: "12.7%", type: "Online measurement", unit: "PK6" },
+    { title: "Primary sludge pump I/O", latest: "0.13 l/h", type: "Online measurement", unit: "BM2" },
+    { title: "Poly dosing pump", latest: "0.17 l/h", type: "Manual", unit: "MP-6" },
+    { title: "Sludge Estimate", latest: "0.53 m3/h", type: "Calculated", unit: "PM1" }
+  ];
+
+  widgetTitles = { trend: "Trend plot", corr: "Cross-correlation", indicator: "Indicator", stats: "Statistics (KPI)" };
+  drag = null;
+
+  flash() {
+    this.setState({ savedFlash: true });
+    clearTimeout(this._flash);
+    this._flash = setTimeout(() => this.setState({ savedFlash: false }), 1800);
+  }
+
+  step(dir) {
+    const next = this.state.cursor + dir;
+    if (next < 0 || next > this.history.length - 1) return;
+    this.setState({ cursor: next });
+    this.flash();
+  }
+
+  restore(i) {
+    this.setState({ cursor: i });
+    this.flash();
+  }
+
+  startDrag(e, info) {
+    this.drag = info;
+    if (e && e.dataTransfer) {
+      e.dataTransfer.effectAllowed = "copy";
+      try { e.dataTransfer.setData("text/plain", "dashboard-builder"); } catch (err) {}
+    }
+  }
+
+  addWidget(type, slot) {
+    const used = this.state.widgets.map(w => w.slot);
+    let sl = slot;
+    if (sl === undefined || used.indexOf(sl) >= 0) sl = [0, 1, 2, 3].filter(i => used.indexOf(i) < 0)[0];
+    if (sl === undefined) { this.setState({ overId: null }); return; }
+    const id = this.state.nextId;
+    this.setState(s => ({ widgets: s.widgets.concat([{ id, type, dps: [], slot: sl }]), nextId: s.nextId + 1, overId: null }));
+    this.flash();
+  }
+
+  addDp(widgetId, dpIndex) {
+    this.setState(s => ({
+      overId: null,
+      widgets: s.widgets.map(w => (w.id !== widgetId || w.dps.indexOf(dpIndex) >= 0 || w.dps.length >= 4) ? w : { ...w, dps: w.dps.concat([dpIndex]) })
+    }));
+    this.flash();
+  }
+
+  componentWillUnmount() { clearTimeout(this._flash); }
+
+  renderVals() {
+    const cursor = this.state.cursor;
+    const accent = this.props.accentColor ?? "#0B5FD5";
+    const canUndo = cursor < this.history.length - 1;
+    const canRedo = cursor > 0;
+    const tab = this.state.tab;
+    const colors = ["#D8354A", "#3E7BC4", "#4C9A4C", "#C98A1B"];
+    const widgets = this.state.widgets;
+    const vals = {
+      accent,
+      savedFlash: this.state.savedFlash,
+      notFlash: !this.state.savedFlash,
+      undoInk: canUndo ? "#3D3936" : "#C4BFBB",
+      redoInk: canRedo ? "#3D3936" : "#C4BFBB",
+      undoCursor: canUndo ? "pointer" : "not-allowed",
+      redoCursor: canRedo ? "pointer" : "not-allowed",
+      undoTitle: canUndo ? "Undo — back to “" + this.history[cursor + 1].label + "”" : "Nothing to undo",
+      redoTitle: canRedo ? "Redo — forward to “" + this.history[cursor - 1].label + "”" : "Nothing to redo",
+      doUndo: () => this.step(1),
+      doRedo: () => this.step(-1),
+      autoSave: this.state.autoSave,
+      manualSave: !this.state.autoSave,
+      autoSaveState: this.state.autoSave ? "ON" : "OFF",
+      trackBg: this.state.autoSave ? accent : "#C9C4BF",
+      knobShift: this.state.autoSave ? "translateX(14px)" : "translateX(0)",
+      autoSaveInk: this.state.autoSave ? "#1A1A1A" : "#6B6663",
+      toggleAutoSave: () => this.setState(s => ({ autoSave: !s.autoSave })),
+      cardView: this.state.viewMode === "card",
+      listView: this.state.viewMode === "list",
+      listBg: this.state.viewMode === "list" ? "#E6EEF8" : "transparent",
+      listInk: this.state.viewMode === "list" ? accent : "#3D3936",
+      cardBg: this.state.viewMode === "card" ? "#E6EEF8" : "transparent",
+      cardInk: this.state.viewMode === "card" ? accent : "#3D3936",
+      setList: () => this.setState({ viewMode: "list" }),
+      setCard: () => this.setState({ viewMode: "card" }),
+      widgetList: [["Cross-correlation", "corr"], ["Trend plot", "trend"], ["Box plot", null], ["Indicator", "indicator"], ["Datapoint table", null], ["KPI Box", null],
+        ["Distribution", null], ["Traffic light", null], ["Gauge", null], ["Statistics (KPI)", "stats"], ["Scatter plot", null], ["Bar chart", null]].map(([name, type]) => ({
+        name, supported: !!type, plain: !type,
+        drag: (e) => type && this.startDrag(e, { kind: "widget", type }),
+        add: () => type && this.addWidget(type)
+      })),
+      anyMenu: this.state.menuKey !== null,
+      closeMenu: () => this.setState({ menuKey: null }),
+      tabWidgets: tab === "widgets",
+      tabDatapoints: tab === "datapoints",
+      panelTabs: [["widgets", "WIDGETS"], ["datapoints", "DATAPOINTS"], ["filters", "FILTERS"]].map(([key, label]) => ({
+        label,
+        ink: tab === key ? accent : "#3D3936",
+        rule: tab === key ? "2px solid " + accent : "2px solid transparent",
+        pick: () => this.setState({ tab: key })
+      })),
+      allowDrop: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+      clearOver: () => { this.drag = null; if (this.state.overId !== null) this.setState({ overId: null }); },
+      dropOnCanvas: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        if (this.drag && this.drag.kind === "widget") this.addWidget(this.drag.type);
+        this.drag = null;
+        if (this.state.overId !== null) this.setState({ overId: null });
+      },
+      dragStart_trend: (e) => this.startDrag(e, { kind: "widget", type: "trend" }),
+      dragStart_corr: (e) => this.startDrag(e, { kind: "widget", type: "corr" }),
+      dragStart_indicator: (e) => this.startDrag(e, { kind: "widget", type: "indicator" }),
+      dragStart_stats: (e) => this.startDrag(e, { kind: "widget", type: "stats" }),
+      add_trend: () => this.addWidget("trend"),
+      goDatapoints: () => { location.href = "Datapoints.dc.html"; },
+      add_corr: () => this.addWidget("corr"),
+      add_indicator: () => this.addWidget("indicator"),
+      add_stats: () => this.addWidget("stats"),
+      datapoints: this.datapoints.map((d, i) => ({
+        ...d,
+        drag: (e) => this.startDrag(e, { kind: "dp", dp: i }),
+        add: () => { if (widgets.length) this.addDp(widgets[widgets.length - 1].id, i); }
+      })),
+      addedWidgets: [0, 1, 2, 3].map(slot => {
+        const w = widgets.filter(x => x.slot === slot)[0];
+        if (!w) {
+          const gOver = this.state.overId === "slot" + slot;
+          return {
+            isGhost: true, isWidget: false,
+            ghostBorder: gOver ? accent : "#BFD0E6",
+            ghostBg: gOver ? "#E6EEF8" : "transparent",
+            over: (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.state.overId !== "slot" + slot) this.setState({ overId: "slot" + slot }); },
+            drop: (e) => {
+              if (e && e.preventDefault) e.preventDefault();
+              if (e && e.stopPropagation) e.stopPropagation();
+              if (this.drag && this.drag.kind === "widget") this.addWidget(this.drag.type, slot);
+              this.drag = null;
+              this.setState({ overId: null });
+            },
+            title: "", empty: false, filled: false, isTrend: false, isCorr: false, isStats: false, canAddMore: false,
+            zoneBorder: "#A9BFDC", zoneBg: "#F1F6FC", menuOpen: false, toggleMenu: () => {}, remove: () => {}, chips: [], lines: []
+          };
+        }
+        const over = this.state.overId === w.id;
+        return {
+          isWidget: true, isGhost: false, ghostBorder: "", ghostBg: "",
+          title: this.widgetTitles[w.type],
+          empty: w.dps.length === 0,
+          filled: w.dps.length > 0,
+          isTrend: w.type === "trend",
+          isCorr: w.type === "corr",
+          isStats: w.type === "stats",
+          canAddMore: w.dps.length < 4,
+          zoneBorder: over ? accent : "#A9BFDC",
+          zoneBg: over ? "#E6EEF8" : "#F1F6FC",
+          over: (e) => {
+            if (e && e.preventDefault) e.preventDefault();
+            if (this.state.overId !== w.id) this.setState({ overId: w.id });
+          },
+          drop: (e) => {
+            if (e && e.preventDefault) e.preventDefault();
+            if (this.drag && (this.drag.kind === "dp" || this.drag.kind === "widget")) {
+              if (e && e.stopPropagation) e.stopPropagation();
+              if (this.drag.kind === "dp") this.addDp(w.id, this.drag.dp);
+            }
+            this.drag = null;
+          },
+          menuOpen: this.state.menuKey === "w" + w.id,
+          toggleMenu: () => this.setState(s => ({ menuKey: s.menuKey === "w" + w.id ? null : "w" + w.id })),
+          remove: () => { this.setState(s => ({ widgets: s.widgets.filter(x => x.id !== w.id), menuKey: null })); this.flash(); },
+          chips: w.dps.map((di, j) => ({
+            title: this.datapoints[di].title,
+            latest: this.datapoints[di].latest,
+            color: colors[j % colors.length],
+            remove: () => this.setState(s => ({ widgets: s.widgets.map(x => x.id === w.id ? { ...x, dps: x.dps.filter(k => k !== di) } : x) }))
+          })),
+          lines: w.dps.map((di, j) => {
+            const pts = [];
+            for (let i = 0; i <= 10; i++) {
+              const y = 50 + 28 * Math.sin(i * 0.7 + di * 1.3 + j) * (0.6 + 0.1 * j);
+              pts.push((8 + i * 18.8).toFixed(1) + "," + y.toFixed(1));
+            }
+            return { points: pts.join(" "), color: colors[j % colors.length] };
+          })
+        };
+      })
+    };
+    ["kpi", "trend", "gauge1", "gauge2", "line"].forEach(k => {
+      vals["show_" + k] = !this.state.hidden[k];
+      vals["menu_" + k] = this.state.menuKey === k;
+      vals["toggle_" + k] = () => this.setState(s => ({ menuKey: s.menuKey === k ? null : k }));
+      vals["remove_" + k] = () => { this.setState(s => ({ hidden: { ...s.hidden, [k]: true }, menuKey: null })); this.flash(); };
+    });
+    this.history.forEach((v, i) => {
+      vals["vDot" + i] = i === cursor ? accent : "#D5D0CB";
+      vals["vAction" + i] = i === cursor ? "CURRENT" : "RESTORE";
+      vals["vActionInk" + i] = i === cursor ? accent : "#8C8783";
+      vals["vRestore" + i] = () => this.restore(i);
+    });
+    return vals;
+  }
+}
+</script>
+</body>
+</html>
