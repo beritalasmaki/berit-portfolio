@@ -16,6 +16,8 @@
   a { color: #0B5FD5; text-decoration: none; }
   a:hover { color: #084AA8; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes flyIn { 0% { opacity: 0; transform: translate(260px, 90px) rotate(6deg) scale(.8); } 55% { opacity: 1; transform: translate(-14px, -8px) rotate(-2deg) scale(1.03); } 100% { opacity: 1; transform: none; } }
+  @keyframes flyOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate(260px, 60px) scale(.85); } }
   @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
   @keyframes modalOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(14px) scale(.97); } }
   @keyframes modalIn { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
@@ -297,12 +299,53 @@
   </div>
 </div>
 </sc-if>
-
+<sc-if value="{{ reportOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: rgba(26,24,23,0.45); display: flex; align-items: center; justify-content: center; z-index: 80; animation: fadeIn 200ms ease both;">
+  <div style="width: 600px; background: #FFFFFF; border-radius: 4px; box-shadow: 0 24px 70px rgba(0,0,0,0.4); color: #1A1A1A; animation: modalIn 340ms cubic-bezier(.2,.9,.3,1.15) both;">
+    <div style="padding: 24px 28px 14px; display: flex; justify-content: space-between; align-items: flex-start;">
+      <div><div style="font-size: 24px; font-weight: 600; letter-spacing: -0.01em;">Add to report</div><div style="font-size: 14px; color: #3D3936; margin-top: 4px;">Polymer dosing PD-2 · 211 kg/day</div></div>
+      <div onClick="{{ closeReport }}" style="cursor: pointer; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 50%;" style-hover="background: #EFEDEA;"><span style="font-family: 'Material Symbols Outlined'; font-size: 22px; line-height: 1; color: #3D3936; font-variation-settings: 'wght' 400, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 22px; width: 22px; height: 22px;">close</span></div>
+    </div>
+    <div style="display: flex; gap: 26px; padding: 0 28px; border-bottom: 1px solid #E1DDD9;">
+      <div onClick="{{ modeExisting }}" style="padding: 12px 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: {{ tabExInk }}; border-bottom: 2px solid {{ tabExLine }}; margin-bottom: -1px; cursor: pointer;">EXISTING REPORT</div>
+      <div onClick="{{ modeNew }}" style="padding: 12px 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: {{ tabNewInk }}; border-bottom: 2px solid {{ tabNewLine }}; margin-bottom: -1px; cursor: pointer;">NEW REPORT</div>
+    </div>
+    <div style="padding: 20px 28px; height: 300px; overflow: hidden;">
+      <sc-if value="{{ modeEx }}" hint-placeholder-val="{{ true }}">
+        <div style="animation: stepIn 320ms cubic-bezier(.2,.8,.3,1) both;">
+          <div style="font-size: 14px; color: #3D3936; margin-bottom: 12px;">Choose the report where the calculation is added.</div>
+          <sc-for list="{{ reports }}" as="r" hint-placeholder-count="3">
+            <div onClick="{{ r.pick }}" style="display: flex; align-items: center; gap: 14px; border: 1px solid {{ r.border }}; background: {{ r.bg }}; border-radius: 3px; padding: 12px 16px; margin-bottom: 8px; cursor: pointer;" style-hover="border-color: #0B5FD5;">
+              <div style="width: 18px; height: 18px; border-radius: 50%; border: {{ r.ring }}; flex: 0 0 18px; box-sizing: border-box; transition: border 160ms ease;"></div>
+              <div style="flex: 1;"><div style="font-size: 15px; font-weight: 700;">{{ r.name }}</div><div style="font-size: 12px; color: #6B6663; margin-top: 2px;">{{ r.meta }}</div></div>
+              <span style="font-family: 'Material Symbols Outlined'; font-size: 20px; line-height: 1; color: #8C8783; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 20px; width: 20px; height: 20px;">description</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ modeNw }}" hint-placeholder-val="{{ false }}">
+        <div style="animation: stepIn 320ms cubic-bezier(.2,.8,.3,1) both;">
+          <div style="font-size: 14px; color: #3D3936; margin-bottom: 14px;">The calculation is added as the first item of the new report.</div>
+          <div style="font-size: 13px; color: #3D3936; margin-bottom: 6px;">Report name</div>
+          <input value="{{ newName }}" onInput="{{ setName }}" placeholder="e.g. Weekly dewatering report" style="width: 100%; height: 40px; border: 1px solid #0B5FD5; border-radius: 3px; padding: 0 12px; font: inherit; font-size: 15px; outline: none; box-shadow: 0 0 0 3px #DCE8F6; box-sizing: border-box;" />
+          <div style="font-size: 13px; color: #3D3936; margin: 16px 0 6px;">Site</div>
+          <div style="border: 1px solid #B6B1AD; border-radius: 3px; height: 40px; display: flex; align-items: center; padding: 0 12px; font-size: 15px;">Customer Town · Wastewater treatment plant</div>
+        </div>
+      </sc-if>
+    </div>
+    <div style="border-top: 1px solid #E1DDD9; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center;">
+      <div onClick="{{ closeReport }}" style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #3D3936; cursor: pointer; padding: 13px 14px 13px 10px; border-radius: 2px;" style-hover="background: #EFEDEA;"><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #3D3936; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">close</span><div>CANCEL</div></div>
+      <div onClick="{{ confirmReport }}" style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; background: #0B5FD5; color: #FFFFFF; padding: 13px 20px 13px 22px; border-radius: 2px; cursor: pointer; opacity: {{ confirmOp }}; transition: opacity 200ms ease;" style-hover="filter: brightness(0.9);"><div>{{ confirmLabel }}</div><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">check</span></div>
+    </div>
+  </div>
+</div>
+</sc-if>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div style="position: fixed; right: 28px; bottom: 28px; background: #1E7B3A; color: #FFFFFF; padding: 14px 22px 14px 16px; border-radius: 4px; font-size: 14px; font-weight: 600; z-index: 90; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(30,123,58,0.35); animation: {{ toastAnim }};"><div style="display: flex; animation: checkPop 600ms 380ms cubic-bezier(.3,1.5,.5,1) both;"><span style="font-family: 'Material Symbols Outlined'; font-size: 24px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 24px; width: 24px; height: 24px;">check_circle</span></div><div>Calculation added to report</div></div></sc-if>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:940},&quot;wordmark&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Logo&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#0B5FD5&quot;,&quot;options&quot;:[&quot;#0B5FD5&quot;,&quot;#1565C0&quot;,&quot;#0F766E&quot;,&quot;#B4451F&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
-  state = { sel: {}, modal: false, step: 0, formula: "Standard", toast: false };
+  state = { sel: {}, modal: false, step: 0, formula: "Standard", toast: false, toastOut: false, report: false, reportMode: "existing", reportPick: -1, newName: "" };
   toggle(i) { const sel = { ...this.state.sel }; if (sel[i]) delete sel[i]; else sel[i] = true; this.setState({ sel }); }
   renderVals() {
     const accent = this.props.accentColor ?? "#0B5FD5";
@@ -379,10 +422,21 @@ class Component extends DCLogic {
     return { wordmark: this.props.wordmark ?? "Logo", nav, actions, rows, selCount, modalOpen: this.state.modal, step0: s === 0, step1: s === 1, step2: s === 2, step3: s === 3, step4: s === 4, stepper, dataRows, inputs, stdRing: std ? "5px solid #0B5FD5" : "1.5px solid #8C8783", custRing: std ? "1.5px solid #8C8783" : "5px solid #0B5FD5", overlayAnim: this.state.leaving ? "fadeOut 420ms ease both" : "fadeIn 220ms ease both", dialogAnim: this.state.leaving ? "modalOut 420ms ease both" : "modalIn 360ms cubic-bezier(.2,.9,.3,1.15) both",
       stdBorder: std ? accent : "#DAD6D2", stdBg: std ? "#F3F7FD" : "#FFFFFF", custBorder: std ? "#DAD6D2" : accent, custBg: std ? "#FFFFFF" : "#F3F7FD",
       pickStd: () => this.setState({ formula: "Standard" }), pickCust: () => this.setState({ formula: "Custom" }),
-      backLabel: s === 0 ? "CANCEL" : "BACK", backIcon: s === 0 ? "close" : "arrow_back", nextLabel: s === 4 ? "DONE" : "NEXT", nextIcon: s === 4 ? "check" : "arrow_forward", nextBg: s === 4 ? "#1E7B3A" : "#0B5FD5", showDraft: s === 4, formulaName: std ? "Standard formula" : "Custom formula", dataCount: selCount + " of 312 datapoints",
+      backLabel: s === 0 ? "CANCEL" : "BACK", backIcon: s === 0 ? "close" : "arrow_back", nextLabel: s === 4 ? "ADD TO REPORT" : "NEXT", nextIcon: s === 4 ? "post_add" : "arrow_forward", nextBg: "#0B5FD5", showDraft: s === 4, formulaName: std ? "Standard formula" : "Custom formula", dataCount: selCount + " of 312 datapoints",
       back: () => { if (s === 0) this.setState({ modal: false }); else this.setState({ step: s - 1 }); },
-      next: () => { if (s < 4) this.setState({ step: s + 1 }); else { this.setState({ leaving: true }); setTimeout(() => { location.href = "DataAnalysis.dc.html?new=1"; }, 520); } },
-      close: () => this.setState({ modal: false }) };
+      next: () => { if (s < 4) this.setState({ step: s + 1 }); else { this.setState({ report: true, reportMode: "existing", reportPick: -1, newName: "" }); } },
+      close: () => this.setState({ modal: false }),
+      toast: this.state.toast, reportOpen: this.state.report, modeEx: this.state.reportMode === "existing", modeNw: this.state.reportMode === "new",
+      tabExInk: this.state.reportMode === "existing" ? "#0B5FD5" : "#6B6663", tabExLine: this.state.reportMode === "existing" ? "#0B5FD5" : "transparent",
+      tabNewInk: this.state.reportMode === "new" ? "#0B5FD5" : "#6B6663", tabNewLine: this.state.reportMode === "new" ? "#0B5FD5" : "transparent",
+      modeExisting: () => this.setState({ reportMode: "existing" }), modeNew: () => this.setState({ reportMode: "new" }),
+      reports: [["Weekly dewatering report","Updated 2 days ago \u00B7 6 items"],["Monthly process summary","Updated last week \u00B7 14 items"],["Polymer consumption review","Draft \u00B7 3 items"]].map(([name, meta], i) => ({ name, meta, pick: () => this.setState({ reportPick: i }), border: this.state.reportPick === i ? "#0B5FD5" : "#DAD6D2", bg: this.state.reportPick === i ? "#F3F7FD" : "#FFFFFF", ring: this.state.reportPick === i ? "5px solid #0B5FD5" : "1.5px solid #8C8783" })),
+      newName: this.state.newName, setName: (e) => this.setState({ newName: e.target.value }),
+      confirmLabel: this.state.reportMode === "new" ? "CREATE AND ADD" : "ADD TO REPORT",
+      confirmOp: (this.state.reportMode === "new" ? this.state.newName.trim().length > 0 : this.state.reportPick >= 0) ? 1 : 0.4,
+      closeReport: () => this.setState({ report: false }),
+      confirmReport: () => { const ok = this.state.reportMode === "new" ? this.state.newName.trim().length > 0 : this.state.reportPick >= 0; if (!ok) return; this.setState({ report: false, modal: false, toast: true, toastOut: false }); setTimeout(() => this.setState({ toastOut: true }), 2600); setTimeout(() => this.setState({ toast: false }), 3000); },
+      toastAnim: this.state.toastOut ? "flyOut 400ms ease both" : "flyIn 760ms cubic-bezier(.2,.9,.3,1) both" };
   }
 }
 </script>

@@ -9,6 +9,8 @@
 <x-dc>
 <helmet>
 <style>
+  @keyframes popIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  @keyframes rowFlash { from { background: #DCE8F6; } to { background: transparent; } }
   * { overflow-wrap: normal; word-break: normal; hyphens: none; box-sizing: border-box; }
   body { margin: 0; background: #F2F0ED; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   input::placeholder { color: #A7A19D; opacity: 1; }
@@ -125,10 +127,22 @@
                     <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="{{ redoInk }}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 19px;"><path d="M16 8H9a5 5 0 0 0 0 10h6"/><path d="M13 4l4 4-4 4"/></svg>
                   </button>
                   <div style="position: relative;">
-                    <a href="Edit-History.dc.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; justify-content: center; gap: 7px; height: 30px; padding: 0 10px; border-radius: 2px; cursor: pointer; white-space: nowrap; transition: background 120ms ease; background: transparent;" style-hover="background: #EAE7E3;" style-focus="box-shadow: 0 0 0 2px rgba(11,95,213,0.40);">
+                    <div onClick="{{ toggleVh }}" aria-label="Version history" style="text-decoration: none; color: inherit; display: flex; align-items: center; justify-content: center; gap: 7px; height: 30px; padding: 0 10px; border-radius: 2px; cursor: pointer; white-space: nowrap; transition: background 120ms ease; background: transparent;" style-hover="background: #EAE7E3;" style-focus="box-shadow: 0 0 0 2px rgba(11,95,213,0.40);">
                       <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#3D3936" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; flex: 0 0 19px; color: #3D3936;"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4M12 8v4l3 2"/></svg>
                       <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.11em; color: #3D3936;">VERSION HISTORY</div>
-                    </a>
+                    </div>
+                    <sc-if value="{{ vhOpen }}" hint-placeholder-val="{{ false }}">
+                    <div style="position: absolute; top: 38px; left: 0; width: 360px; background: #FFFFFF; border: 1px solid #E4E1DD; border-radius: 4px; box-shadow: 0 12px 34px rgba(26,24,23,0.22); z-index: 40; padding: 6px 0 8px; animation: popIn 220ms cubic-bezier(.2,.8,.3,1) both;">
+                      <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #6B6663; padding: 14px 18px 10px;">AUTOSAVED VERSIONS</div>
+                      <sc-for list="{{ vhRows }}" as="v" hint-placeholder-count="5">
+                        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 18px; background: {{ v.bg }}; animation: {{ v.anim }};">
+                          <div style="width: 8px; height: 8px; border-radius: 50%; background: {{ v.dot }}; flex: 0 0 8px;"></div>
+                          <div style="flex: 1; min-width: 0;"><div style="font-size: 13.5px; color: #1A1A1A;">{{ v.label }}</div><div style="font-size: 11.5px; color: #8C8783; margin-top: 2px;">{{ v.meta }}</div></div>
+                          <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; color: {{ v.ink }};">{{ v.action }}</div>
+                        </div>
+                      </sc-for>
+                    </div>
+                    </sc-if>
                   </div>
                 </div>
               </div>
@@ -342,7 +356,7 @@
           <div style="padding: 18px 20px 12px;">
             <div style="font-size: 17px; font-weight: 700; white-space: nowrap;">Edit dashboard</div>
             <div style="display: flex; align-items: center; gap: 8px; height: 44px; margin-top: 12px; padding: 0 6px 0 10px; background: #FAF9F7; border: 1px solid #E4E1DD; border-radius: 4px; min-width: 0;">
-            <button type="button" aria-label="Auto-save" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;">
+            <button type="button" aria-label="Auto-save" onClick="{{ toggleAutoSave }}" style="appearance: none; border: 0; background: transparent; margin: 0; font: inherit; color: inherit; text-align: inherit; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;">
               <div style="position: relative; width: 30px; height: 17px; border-radius: 9px; flex: 0 0 30px; transition: background 140ms ease; background: {{ trackBg }};">
                 <div style="position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 2px rgba(26,24,23,0.28); transition: transform 140ms ease; transform: {{ knobShift }};"></div>
               </div>
@@ -351,7 +365,7 @@
                 <sc-if value="{{ autoSave }}" hint-placeholder-val="{{ true }}">
                   <div style="display: flex; align-items: center; gap: 6px; height: 12px;">
                     <sc-if value="{{ notFlash }}" hint-placeholder-val="{{ true }}">
-                      <div style="font-size: 10px; color: #8C8783; white-space: nowrap;">Last saved 12:04 pm</div>
+                      <div style="font-size: 10px; color: #8C8783; white-space: nowrap;">Last saved {{ lastSaved }}</div>
                     </sc-if>
                     <sc-if value="{{ savedFlash }}" hint-placeholder-val="{{ false }}">
                       <div style="display: flex; align-items: center; gap: 3px; white-space: nowrap;">
@@ -643,7 +657,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1120},"accentColor":{"editor":"color","default":"#0B5FD5","options":["#0B5FD5","#1565C0","#0F766E","#B4451F"],"tsType":"string"}}'>
 class Component extends DCLogic {
-  state = { cursor: 0, savedFlash: false, autoSave: true, viewMode: "card", tab: "widgets", widgets: [], overId: null, nextId: 1, menuKey: null, hidden: {} };
+  state = { cursor: 0, savedFlash: false, autoSave: false, vhOpen: false, log: [], lastSaved: "12:04 pm", viewMode: "card", tab: "widgets", widgets: [], overId: null, nextId: 1, menuKey: null, hidden: {} };
 
   history = [
     { label: "Added Line chart", meta: "12:04 pm · You" },
@@ -668,6 +682,12 @@ class Component extends DCLogic {
 
   widgetTitles = { trend: "Trend plot", corr: "Cross-correlation", indicator: "Indicator", stats: "Statistics (KPI)" };
   drag = null;
+
+  record(label) {
+    if (!this.state.autoSave) return;
+    const d = new Date(); let h = d.getHours(); const ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12; const t = h + ":" + String(d.getMinutes()).padStart(2, "0") + " " + ap;
+    this.setState(s => ({ log: [{ label, meta: t + " \u00B7 You" }].concat(s.log), lastSaved: t }));
+  }
 
   flash() {
     this.setState({ savedFlash: true });
@@ -702,15 +722,18 @@ class Component extends DCLogic {
     if (sl === undefined) { this.setState({ overId: null }); return; }
     const id = this.state.nextId;
     this.setState(s => ({ widgets: s.widgets.concat([{ id, type, dps: [], slot: sl }]), nextId: s.nextId + 1, overId: null }));
-    this.flash();
+    this.record("Added " + this.widgetTitles[type]);
+    if (this.state.autoSave) this.flash();
   }
 
   addDp(widgetId, dpIndex) {
+    const w0 = this.state.widgets.filter(w => w.id === widgetId)[0];
+    if (w0 && w0.dps.indexOf(dpIndex) < 0 && w0.dps.length < 4) this.record("Added " + this.datapoints[dpIndex].title + " to " + this.widgetTitles[w0.type]);
     this.setState(s => ({
       overId: null,
       widgets: s.widgets.map(w => (w.id !== widgetId || w.dps.indexOf(dpIndex) >= 0 || w.dps.length >= 4) ? w : { ...w, dps: w.dps.concat([dpIndex]) })
     }));
-    this.flash();
+    if (this.state.autoSave) this.flash();
   }
 
   componentWillUnmount() { clearTimeout(this._flash); }
@@ -741,7 +764,10 @@ class Component extends DCLogic {
       trackBg: this.state.autoSave ? accent : "#C9C4BF",
       knobShift: this.state.autoSave ? "translateX(14px)" : "translateX(0)",
       autoSaveInk: this.state.autoSave ? "#1A1A1A" : "#6B6663",
-      toggleAutoSave: () => this.setState(s => ({ autoSave: !s.autoSave })),
+      toggleAutoSave: () => { this.setState(s => ({ autoSave: !s.autoSave })); },
+      lastSaved: this.state.lastSaved, vhOpen: this.state.vhOpen,
+      toggleVh: () => this.setState(s => ({ vhOpen: !s.vhOpen })),
+      vhRows: this.state.log.map((l, i) => ({ label: l.label, meta: l.meta, dot: i === 0 ? accent : "#D5D0CB", action: i === 0 ? "CURRENT" : "RESTORE", ink: i === 0 ? accent : "#8C8783", bg: "transparent", anim: i === 0 ? "rowFlash 1400ms ease both" : "none" })).concat(this.history.map((h, i) => ({ label: h.label, meta: h.meta, dot: this.state.log.length === 0 && i === 0 ? accent : "#D5D0CB", action: this.state.log.length === 0 && i === 0 ? "CURRENT" : "RESTORE", ink: this.state.log.length === 0 && i === 0 ? accent : "#8C8783", bg: "transparent", anim: "none" }))),
       cardView: this.state.viewMode === "card",
       listView: this.state.viewMode === "list",
       listBg: this.state.viewMode === "list" ? "#E6EEF8" : "transparent",
