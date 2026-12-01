@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<style>
+  * { overflow-wrap: normal; word-break: normal; hyphens: none; box-sizing: border-box; }
+  body { margin: 0; background: #F2F0ED; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #0B5FD5; text-decoration: none; }
+  a:hover { color: #084AA8; }
+  body { animation: pageIn 380ms ease both; }
+  @keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes rowIn { from { opacity: 0; transform: translateY(-10px); background: #CDEBD5; } to { opacity: 1; transform: none; } }
+  @keyframes panelIn { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes modalOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(14px) scale(.97); } }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes stepIn { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+  @keyframes boing { 0% { transform: scale(0) rotate(-40deg); } 45% { transform: scale(1.55) rotate(8deg); } 65% { transform: scale(.82) rotate(-4deg); } 82% { transform: scale(1.14); } 100% { transform: scale(1) rotate(0); } }
+  @keyframes ringPulse { 0% { box-shadow: 0 0 0 0 rgba(11,95,213,.45); } 100% { box-shadow: 0 0 0 12px rgba(11,95,213,0); } }
+  @keyframes toastIn { 0% { opacity: 0; transform: translateY(24px) scale(.94); } 60% { opacity: 1; transform: translateY(-4px) scale(1.02); } 100% { transform: none; } }
+  @keyframes checkPop { 0% { transform: scale(0); } 55% { transform: scale(1.4); } 100% { transform: scale(1); } }
+  div[style*="cursor: pointer"] { transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 120ms ease, box-shadow 180ms ease; }
+  div[style*="cursor: pointer"]:active { transform: scale(.97); }
+</style>
+</helmet>
+<div style="width: 1440px; margin: 0 auto; background: #FFFFFF; color: #1A1A1A; font-size: 13px; line-height: 1.4;">
+
+  <div style="display: flex; align-items: center; height: 56px; background: #2E2A28; padding: 0 24px; gap: 32px;">
+    <div style="font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: #FFFFFF; white-space: nowrap;">{{ wordmark }}</div>
+    <div style="flex: 0 0 440px; display: flex; align-items: center; gap: 10px; height: 32px; background: #3C3735; border: 1px solid #4A4441; border-radius: 2px; padding: 0 12px;" style-focus="border-color: #0B5FD5; box-shadow: 0 0 0 2px rgba(11,95,213,0.35);" tabIndex="0">
+      <div style="flex: 1; color: #A7A19D; font-size: 12.5px; white-space: nowrap;">Search for locations or customers</div>
+      <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #CFC9C5; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">search</span>
+    </div>
+    <div style="flex: 1;"></div>
+    <div style="display: flex; align-items: center; gap: 6px;">
+      <div style="display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 12px; border-radius: 2px; background: #3C3735; white-space: nowrap; cursor: pointer;" style-hover="background: #4A4441;">
+        <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">grid_view</span>
+        <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #FFFFFF;">OVERVIEW</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 9px; height: 32px; padding: 0 12px; border-radius: 2px; white-space: nowrap; cursor: pointer;" style-hover="background: #3C3735;">
+        <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #CFC9C5; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">star</span>
+        <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #CFC9C5;">FAVORITES</div>
+      </div>
+      <div style="width: 1px; height: 22px; background: #4A4441; margin: 0 10px;"></div>
+      <div style="display: flex; align-items: center; gap: 4px;">
+        <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 2px; cursor: pointer;" style-hover="background: #3C3735;">
+          <span style="font-family: 'Material Symbols Outlined'; font-size: 20px; line-height: 1; color: #E8E4E1; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 20px; width: 20px; height: 20px;">notifications</span>
+          <div style="position: absolute; top: -1px; right: -3px; min-width: 15px; height: 13px; background: #D8354A; color: #FFFFFF; font-size: 8.5px; font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; padding: 0 3px; border-radius: 7px; border: 1.5px solid #2E2A28;">21</div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 8px 0 6px; border-radius: 2px; white-space: nowrap; cursor: pointer;" style-hover="background: #3C3735;">
+          <span style="font-family: 'Material Symbols Outlined'; font-size: 20px; line-height: 1; color: #E8E4E1; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 20px; width: 20px; height: 20px;">account_circle</span>
+          <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #A7A19D; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">expand_more</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: stretch; min-height: 880px;">
+
+    <div style="flex: 0 0 208px; background: #2E2A28; display: flex; flex-direction: column; padding-bottom: 24px;">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 18px 18px 20px;">
+        <div style="width: 26px; height: 26px; border-radius: 50%; background: #C46A86; flex: 0 0 26px;"></div>
+        <div style="min-width: 0;">
+          <div style="font-size: 12px; color: #FFFFFF; white-space: nowrap;">Customer</div>
+          <div style="font-size: 10px; font-weight: 600; letter-spacing: 0.13em; color: #9C9591; white-space: nowrap;">TOWN</div>
+        </div>
+      </div>
+      <sc-for list="{{ nav }}" as="item" hint-placeholder-count="8">
+        <div onClick="{{ item.go }}" style="display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 18px; background: {{ item.bg }}; cursor: pointer; transition: background 120ms ease;" style-hover="background: {{ item.hoverBg }};">
+          <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: {{ item.ink }}; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">{{ item.icon }}</span>
+          <div style="flex: 1; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: {{ item.ink }}; white-space: nowrap;">{{ item.label }}</div>
+          <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: {{ item.ink }}; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">{{ item.chev }}</span>
+        </div>
+      </sc-for>
+      <div style="flex: 1;"></div>
+      <div style="height: 1px; background: #4A4441; margin: 0 18px 12px;"></div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 0 18px; height: 36px; cursor: pointer;" style-hover="background: #3C3735;">
+        <span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #9C9591; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">keyboard_double_arrow_left</span>
+        <div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #9C9591; white-space: nowrap;">HIDE SECTION</div>
+      </div>
+    </div>
+
+    <div style="flex: 1; min-width: 0; background: #EFEDEA;">
+
+      
+
+      
+
+      <div style="padding: 18px 22px 30px;">
+<div style="background: #FFFFFF; border-radius: 4px; box-shadow: 0 1px 2px rgba(26,24,23,0.05), 0 6px 20px rgba(26,24,23,0.06); padding: 26px 28px 32px; min-height: 760px;">
+  <div style="display: flex; align-items: center; gap: 8px; height: 32px; border-bottom: 1px solid #E1DDD9;">
+    <div style="font-size: 11.5px; color: #6B6663;">Customer</div><span style="font-family: 'Material Symbols Outlined'; font-size: 16px; line-height: 1; color: #A8A3A0; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 16px; width: 16px; height: 16px;">chevron_right</span><div style="font-size: 11.5px; font-weight: 600;">Data analysis</div>
+  </div>
+  <div style="display: flex; align-items: flex-start; margin-top: 12px;">
+    <div style="flex: 1;"><div style="font-size: 26px; font-weight: 700; letter-spacing: -0.015em;">Data analysis</div><div style="font-size: 13px; color: #3D3936; margin-top: 6px;">Trends, correlations and calculations on your datapoints.</div></div>
+  </div>
+  <div style="display: flex; gap: 28px; margin-top: 22px; border-bottom: 1px solid #E1DDD9;">
+    <div style="padding: 12px 0; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #6B6663;">TRENDS</div>
+    <div style="padding: 12px 0; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #6B6663;">CORRELATIONS</div>
+    <div style="padding: 12px 0; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #0B5FD5; border-bottom: 2px solid #0B5FD5; margin-bottom: -1px; display: flex; align-items: center; gap: 8px;">CALCULATIONS<div style="background: #0B5FD5; color: #FFFFFF; font-size: 10px; border-radius: 9px; padding: 1px 7px; letter-spacing: 0;">{{ count }}</div></div>
+  </div>
+  <div style="display: flex; gap: 24px; margin-top: 20px; align-items: flex-start;">
+    <div style="flex: 1; min-width: 0;">
+      <div style="display: flex; align-items: center; height: 38px; border-bottom: 1px solid #1A1A1A; margin-bottom: 4px;">
+        <div style="flex: 1; font-size: 12.5px; color: #8C8783;">Search calculations</div><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #3D3936; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">search</span>
+      </div>
+      <div style="display: flex; align-items: center; height: 40px; background: #EFEDEA; padding: 0 12px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #1A1A1A; margin-top: 8px;">
+        <div style="flex: 1;">NAME</div><div style="flex: 0 0 96px;">TYPE</div><div style="flex: 0 0 120px;">RESULT</div><div style="flex: 0 0 100px;">UPDATED</div><div style="flex: 0 0 110px;">STATUS</div>
+      </div>
+      <sc-for list="{{ calcs }}" as="c" hint-placeholder-count="3">
+        <div onClick="{{ c.open }}" style="display: flex; align-items: center; min-height: 54px; padding: 0 12px; border-bottom: 1px solid #E1DDD9; background: {{ c.bg }}; cursor: pointer; animation: {{ c.anim }};" style-hover="background: #F3F7FD;">
+          <div style="flex: 1; min-width: 0;"><div style="font-size: 13.5px; font-weight: 700;">{{ c.name }}</div><div style="font-size: 11.5px; color: #6B6663; margin-top: 2px;">{{ c.sub }}</div></div>
+          <div style="flex: 0 0 96px; font-size: 12px;">{{ c.type }}</div>
+          <div style="flex: 0 0 120px; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums;">{{ c.result }}</div>
+          <div style="flex: 0 0 100px; font-size: 12px; color: #3D3936;">{{ c.when }}</div>
+          <div style="flex: 0 0 110px;"><div style="display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; padding: 4px 9px; border-radius: 10px; background: {{ c.chipBg }}; color: {{ c.chipInk }};">{{ c.status }}</div></div>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{ panel }}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 0 0 440px; border: 1px solid #DAD6D2; border-radius: 4px; padding: 22px 24px 20px; animation: panelIn 380ms cubic-bezier(.2,.8,.3,1) both; background: #FFFFFF;">
+      <div style="display: flex; align-items: flex-start; gap: 10px;">
+        <div style="flex: 1;"><div style="font-size: 20px; font-weight: 700;">{{ cur.name }}</div><div style="font-size: 12px; color: #6B6663; margin-top: 4px;">{{ cur.sub }}</div></div>
+        <div onClick="{{ closePanel }}" style="width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer;" style-hover="background: #EFEDEA;"><span style="font-family: 'Material Symbols Outlined'; font-size: 20px; line-height: 1; color: #3D3936; font-variation-settings: 'wght' 400, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 20px; width: 20px; height: 20px;">close</span></div>
+      </div>
+      <div style="display: flex; gap: 10px; margin-top: 18px;">
+        <div style="flex: 1; border: 1px solid #DAD6D2; border-radius: 3px; padding: 12px;"><div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #6B6663; font-size: 9.5px;">POLYMER NEED</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums;">{{ r1 }}</div><div style="font-size: 10px; color: #6B6663;">KG/DAY</div></div>
+        <div style="flex: 1; border: 1px solid #DAD6D2; border-radius: 3px; padding: 12px;"><div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #6B6663; font-size: 9.5px;">DOSE</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums;">{{ r2 }}</div><div style="font-size: 10px; color: #6B6663;">KG/T DS</div></div>
+        <div style="flex: 1; border: 1px solid #DAD6D2; border-radius: 3px; padding: 12px;"><div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #6B6663; font-size: 9.5px;">CHANGE</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; color: {{ chgInk }};">{{ r3 }}</div><div style="font-size: 10px; color: #6B6663;">VS. LAST 7 DAYS</div></div>
+      </div>
+      <div style="margin-top: 18px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #6B6663; font-size: 10px; display: flex; align-items: center; gap: 8px;">INPUT VALUES<div style="flex: 1;"></div><sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><div style="color: #0B5FD5; letter-spacing: 0.1em;">EDITING</div></sc-if></div>
+      <sc-for list="{{ inputs }}" as="i" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center; height: 38px; border-bottom: 1px solid #EFEDEA; font-size: 13px;">
+          <div style="flex: 1;">{{ i.l }}</div>
+          <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><input value="{{ i.v }}" onInput="{{ i.set }}" style="width: 76px; height: 28px; border: 1px solid #0B5FD5; border-radius: 2px; padding: 0 8px; font: inherit; font-weight: 700; text-align: right; box-shadow: 0 0 0 3px #DCE8F6; outline: none;" /></sc-if>
+          <sc-if value="{{ viewing }}" hint-placeholder-val="{{ true }}"><div style="font-weight: 700; font-variant-numeric: tabular-nums;">{{ i.v }}</div></sc-if>
+          <div style="flex: 0 0 56px; text-align: right; color: #6B6663; font-size: 11.5px;">{{ i.u }}</div>
+        </div>
+      </sc-for>
+      <div style="display: flex; justify-content: space-between; padding: 10px 0 0; font-size: 12.5px; color: #3D3936;"><div>Formula</div><div style="font-weight: 700; color: #1A1A1A;">Standard formula</div></div>
+      <div style="display: flex; justify-content: space-between; padding: 6px 0 0; font-size: 12.5px; color: #3D3936;"><div>Data</div><div style="font-weight: 700; color: #1A1A1A;">3 datapoints · last 7 days</div></div>
+      <div style="display: flex; gap: 10px; margin-top: 22px;">
+        <sc-if value="{{ viewing }}" hint-placeholder-val="{{ true }}">
+          <div onClick="{{ edit }}" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #1A1A1A; padding: 13px 10px; border-radius: 2px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; font-weight: 700; cursor: pointer;" style-hover="background: #EFEDEA;"><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #1A1A1A; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">edit</span><div>EDIT</div></div>
+          <div onClick="{{ exportReport }}" style="flex: 1.4; display: flex; align-items: center; justify-content: center; gap: 8px; background: #0B5FD5; color: #FFFFFF; padding: 13px 10px; border-radius: 2px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; font-weight: 700; cursor: pointer;" style-hover="filter: brightness(0.9);"><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">description</span><div>ADD TO REPORT</div></div>
+        </sc-if>
+        <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
+          <div onClick="{{ cancelEdit }}" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #1A1A1A; padding: 13px 10px; border-radius: 2px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; font-weight: 700; cursor: pointer;" style-hover="background: #EFEDEA;"><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #1A1A1A; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">close</span><div>CANCEL</div></div>
+          <div onClick="{{ saveEdit }}" style="flex: 1.4; display: flex; align-items: center; justify-content: center; gap: 8px; background: #1E7B3A; color: #FFFFFF; padding: 13px 10px; border-radius: 2px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; font-weight: 700; cursor: pointer;" style-hover="filter: brightness(0.9);"><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">check</span><div>SAVE CHANGES</div></div>
+        </sc-if>
+      </div>
+    </div>
+    </sc-if>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div style="position: fixed; right: 28px; bottom: 28px; background: #1E7B3A; color: #FFFFFF; padding: 14px 20px 14px 16px; border-radius: 4px; font-size: 14px; font-weight: 600; z-index: 60; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(30,123,58,0.35); animation: toastIn 520ms cubic-bezier(.2,.9,.3,1.1) both;"><div style="display: flex; animation: checkPop 600ms 180ms cubic-bezier(.3,1.5,.5,1) both;"><span style="font-family: 'Material Symbols Outlined'; font-size: 24px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 24px; width: 24px; height: 24px;">check_circle</span></div><div>{{ toastMsg }}</div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:940},&quot;wordmark&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Logo&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#0B5FD5&quot;,&quot;options&quot;:[&quot;#0B5FD5&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  isNew = /new=1/.test(location.search);
+  state = { panel: false, sel: 0, editing: false, toast: false, toastMsg: "", vals: { flow: "42.6", ds: "3.1", conc: "0.25", dose: "8.0", hours: "20" }, saved: { flow: "42.6", ds: "3.1", conc: "0.25", dose: "8.0", hours: "20" }, inReport: false };
+  componentDidMount() { if (this.isNew) { this.showToast("Calculation done correctly"); } }
+  showToast(m) { this.setState({ toast: true, toastMsg: m }); setTimeout(() => this.setState({ toast: false }), 2600); }
+  calc(v) { const f = parseFloat(v.flow) || 0, d = parseFloat(v.ds) || 0, dose = parseFloat(v.dose) || 0, h = parseFloat(v.hours) || 0; const need = f * d * dose * h / 100; return { need, dose, chg: (need / 224.7 - 1) * 100 }; }
+  renderVals() {
+    const accent = "#0B5FD5";
+    const navItems = [["DASHBOARDS","dashboard"],["REPORTS","description"],["DATAPOINTS","monitoring"],["TANKS","propane_tank"],["UNIT HEALTH","cardiology"],["EVENTS","calendar_month"],["SITE DETAILS","factory"],["DATA ANALYSIS","insights"]];
+    const nav = navItems.map(([label, icon]) => ({ label, icon,
+      bg: label === "DATA ANALYSIS" ? accent : "transparent", ink: label === "DATA ANALYSIS" ? "#FFFFFF" : "#CFC9C5",
+      chev: label === "DATA ANALYSIS" ? "chevron_right" : "", hoverBg: label === "DATA ANALYSIS" ? accent : "#0B5FD5",
+      go: label === "DASHBOARDS" ? () => { location.href = "Main.dc.html"; } : label === "DATAPOINTS" ? () => { location.href = "Datapoints.dc.html"; } : () => {} }));
+    const v = this.state.vals, sv = this.state.saved, c = this.calc(sv), cv = this.calc(v);
+    const shown = this.state.editing ? cv : c;
+    const fmtChg = (x) => Math.round(x) === 0 ? "0 %" : (x > 0 ? "+" : "\u2212") + Math.abs(Math.round(x)) + " %";
+    const base = [
+      { id: 1, name: "Centrifuge energy use", sub: "Consumption \u00B7 Centrifuge 2", type: "Consumption", result: "18.4 kWh/t DS", when: "Yesterday", status: "IN REPORT", chipBg: "#E3F2E7", chipInk: "#1E7B3A" },
+      { id: 2, name: "Lime dosing PD-1", sub: "Dosing \u00B7 Lime dosing unit LD-1", type: "Dosing", result: "142 kg/day", when: "3 days ago", status: "DRAFT", chipBg: "#EFEDEA", chipInk: "#3D3936" }
+    ];
+    const first = { id: 0, name: "Polymer dosing PD-2", sub: "Dosing \u00B7 Polymer dosing unit PD-2", type: "Dosing", result: Math.round(c.need) + " kg/day", when: this.isNew ? "Just now" : "Today", status: this.state.inReport ? "IN REPORT" : "SAVED", chipBg: this.state.inReport ? "#E3F2E7" : "#E6EEF8", chipInk: this.state.inReport ? "#1E7B3A" : "#0B5FD5" };
+    const calcs = [first, ...base].map(x => ({ ...x, bg: this.state.panel && this.state.sel === x.id ? "#F3F7FD" : (x.id === 0 && this.isNew ? "#F3FAF5" : "#FFFFFF"), anim: x.id === 0 && this.isNew ? "rowIn 700ms cubic-bezier(.2,.8,.3,1) both" : "none", open: () => this.setState({ panel: true, sel: x.id, editing: false }) }));
+    const defs = [["flow","Average feed flow","m\u00B3/h"],["ds","Dry solids in feed","%"],["conc","Polymer concentration","%"],["dose","Target dose","kg/t DS"],["hours","Operating hours","h/day"]];
+    const inputs = defs.map(([k, l, u]) => ({ l, u, v: this.state.editing ? v[k] : sv[k], set: (e) => this.setState({ vals: { ...this.state.vals, [k]: e.target.value } }) }));
+    const cur = calcs.find(x => x.id === this.state.sel) || first;
+    return { wordmark: "Logo", nav, calcs, count: 3, panel: this.state.panel, cur, inputs, editing: this.state.editing, viewing: !this.state.editing, toast: this.state.toast, toastMsg: this.state.toastMsg,
+      r1: Math.round(shown.need), r2: shown.dose.toFixed(1), r3: fmtChg(shown.chg), chgInk: shown.chg > 0 ? "#B4451F" : "#1E7B3A",
+      closePanel: () => this.setState({ panel: false, editing: false }),
+      edit: () => this.setState({ editing: true, vals: { ...this.state.saved } }),
+      cancelEdit: () => this.setState({ editing: false }),
+      saveEdit: () => { this.setState({ editing: false, saved: { ...this.state.vals } }); this.showToast("Calculation updated"); },
+      exportReport: () => { this.setState({ inReport: true }); this.showToast("Calculation added to report"); } };
+  }
+}
+</script>
+</body>

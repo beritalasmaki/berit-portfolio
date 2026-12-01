@@ -15,6 +15,19 @@
   body { margin: 0; background: #F2F0ED; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: #0B5FD5; text-decoration: none; }
   a:hover { color: #084AA8; }
+  body { animation: pageIn 380ms ease both; }
+  @keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes modalOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(14px) scale(.97); } }
+  @keyframes modalIn { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+  @keyframes stepIn { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
+  @keyframes boing { 0% { transform: scale(0) rotate(-40deg); } 45% { transform: scale(1.55) rotate(8deg); } 65% { transform: scale(.82) rotate(-4deg); } 82% { transform: scale(1.14); } 100% { transform: scale(1) rotate(0); } }
+  @keyframes ringPulse { 0% { box-shadow: 0 0 0 0 rgba(11,95,213,.45); } 100% { box-shadow: 0 0 0 12px rgba(11,95,213,0); } }
+  @keyframes toastIn { 0% { opacity: 0; transform: translateY(24px) scale(.94); } 60% { opacity: 1; transform: translateY(-4px) scale(1.02); } 100% { transform: none; } }
+  @keyframes checkPop { 0% { transform: scale(0); } 55% { transform: scale(1.4); } 100% { transform: scale(1); } }
+  div[style*="cursor: pointer"] { transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 120ms ease, box-shadow 180ms ease; }
+  div[style*="cursor: pointer"]:active { transform: scale(.97); }
 </style>
 </helmet>
 <div style="width: 1440px; margin: 0 auto; background: #FFFFFF; color: #1A1A1A; font-size: 13px; line-height: 1.4;">
@@ -202,16 +215,19 @@
   </div>
 
 <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
-<div style="position: fixed; inset: 0; background: rgba(26,24,23,0.55); display: flex; align-items: center; justify-content: center; z-index: 50;">
-  <div style="width: 900px; background: #FFFFFF; border-radius: 4px; box-shadow: 0 20px 60px rgba(0,0,0,0.35); display: flex; flex-direction: column; color: #1A1A1A;">
+<div style="position: fixed; inset: 0; background: rgba(26,24,23,0.55); display: flex; align-items: center; justify-content: center; z-index: 50; animation: {{ overlayAnim }};">
+  <div style="width: 900px; background: #FFFFFF; border-radius: 4px; animation: {{ dialogAnim }}; box-shadow: 0 20px 60px rgba(0,0,0,0.35); display: flex; flex-direction: column; color: #1A1A1A;">
     <div style="padding: 26px 32px 18px; display: flex; justify-content: space-between;">
       <div><div style="font-size: 28px; font-weight: 600; letter-spacing: -0.01em;">Make a calculation</div><div style="font-size: 14px; color: #3D3936; margin-top: 4px;">Dosing calculation · Sludge dewatering</div></div>
-      <div onClick="{{ close }}" style="font-size: 22px; cursor: pointer; color: #3D3936; line-height: 1;">×</div>
+      <div onClick="{{ close }}" style="cursor: pointer; color: #3D3936; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 50%;" style-hover="background: #EFEDEA;"><span style="font-family: 'Material Symbols Outlined'; font-size: 22px; line-height: 1; color: #3D3936; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 22px; width: 22px; height: 22px;">close</span></div>
     </div>
     <div style="display: flex; align-items: center; gap: 10px; padding: 0 32px 20px; border-bottom: 1px solid #E1DDD9;">
       <sc-for list="{{ stepper }}" as="s" hint-placeholder-count="5">
         <div style="display: flex; align-items: center; gap: 10px; flex: 1;">
-          <div style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid {{ s.ring }}; background: {{ s.fill }}; box-shadow: {{ s.halo }}; color: {{ s.numInk }}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: 0 0 28px;">{{ s.num }}</div>
+          <div style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid {{ s.ring }}; background: {{ s.fill }}; box-shadow: {{ s.halo }}; color: {{ s.numInk }}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: 0 0 28px; transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;">
+            <sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}"><div style="display: flex; animation: boing 640ms cubic-bezier(.3,1.4,.5,1) both;"><span style="font-family: 'Material Symbols Outlined'; font-size: 17px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 17px; width: 17px; height: 17px;">check</span></div></sc-if>
+            <sc-if value="{{ s.todo }}" hint-placeholder-val="{{ true }}"><div>{{ s.num }}</div></sc-if>
+          </div>
           <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; color: {{ s.ink }}; white-space: nowrap;">{{ s.n }}</div>
           <sc-if value="{{ s.showLine }}" hint-placeholder-val="{{ true }}"><div style="flex: 1; height: 2px; background: {{ s.line }};"></div></sc-if>
         </div>
@@ -219,7 +235,7 @@
     </div>
     <div style="padding: 24px 32px; height: 360px; overflow: hidden;">
       <sc-if value="{{ step0 }}" hint-placeholder-val="{{ true }}">
-        <div>
+        <div style="animation: stepIn 380ms cubic-bezier(.2,.8,.3,1) both;">
           <div style="font-size: 19px; font-weight: 700; margin-bottom: 14px;">What do you want to calculate?</div>
           <div style="font-size: 13px; color: #3D3936; margin-bottom: 6px;">Site</div>
           <div style="border: 1px solid #B6B1AD; border-radius: 3px; height: 38px; display: flex; align-items: center; padding: 0 12px; font-size: 15px;">Customer Town · Wastewater treatment plant</div>
@@ -232,7 +248,7 @@
         </div>
       </sc-if>
       <sc-if value="{{ step1 }}" hint-placeholder-val="{{ false }}">
-        <div>
+        <div style="animation: stepIn 380ms cubic-bezier(.2,.8,.3,1) both;">
           <div style="font-size: 19px; font-weight: 700; margin-bottom: 8px;">Selected data</div>
           <div style="font-size: 14px; color: #3D3936; margin-bottom: 16px;">These datapoints come from the Datapoints table. The calculation uses the last 7 days.</div>
           <sc-for list="{{ dataRows }}" as="d" hint-placeholder-count="3">
@@ -241,7 +257,7 @@
         </div>
       </sc-if>
       <sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}">
-        <div>
+        <div style="animation: stepIn 380ms cubic-bezier(.2,.8,.3,1) both;">
           <div style="font-size: 19px; font-weight: 700; margin-bottom: 8px;">Check the input values</div>
           <div style="font-size: 14px; color: #3D3936; margin-bottom: 14px;">Values are filled in from the selected data. Change them if you know better.</div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px;">
@@ -252,7 +268,7 @@
         </div>
       </sc-if>
       <sc-if value="{{ step3 }}" hint-placeholder-val="{{ false }}">
-        <div>
+        <div style="animation: stepIn 380ms cubic-bezier(.2,.8,.3,1) both;">
           <div style="font-size: 19px; font-weight: 700; margin-bottom: 8px;">Choose a formula</div>
           <div style="font-size: 14px; color: #3D3936; margin-bottom: 16px;">The standard steps cover the usual cases. Write your own formula when the exceptions need it.</div>
           <div onClick="{{ pickStd }}" style="border: 1px solid {{ stdBorder }}; background: {{ stdBg }}; border-radius: 3px; padding: 14px 16px; margin-bottom: 10px; display: flex; gap: 14px; cursor: pointer;"><div style="width: 18px; height: 18px; border-radius: 50%; border: {{ stdRing }}; flex: 0 0 18px; box-sizing: border-box;"></div><div><div style="font-size: 15px; font-weight: 700;">Standard formula</div><div style="font-size: 13px; color: #3D3936;">Polymer need = feed flow × hours × dry solids × target dose</div></div></div>
@@ -260,7 +276,7 @@
         </div>
       </sc-if>
       <sc-if value="{{ step4 }}" hint-placeholder-val="{{ false }}">
-        <div>
+        <div style="animation: stepIn 380ms cubic-bezier(.2,.8,.3,1) both;">
           <div style="font-size: 19px; font-weight: 700; margin-bottom: 14px;">Results</div>
           <div style="display: flex; gap: 16px; margin-bottom: 14px;">
             <div style="flex: 1; background: #E6EEF8; padding: 16px; text-align: center;"><div style="font-size: 10.5px; letter-spacing: 0.1em; font-weight: 700; color: #3D3936;">POLYMER NEED</div><div style="font-size: 42px; font-weight: 300; margin: 4px 0 2px;">211</div><div style="font-size: 10.5px; letter-spacing: 0.08em; color: #3D3936;">KG/DAY</div></div>
@@ -274,16 +290,16 @@
       </sc-if>
     </div>
     <div style="border-top: 1px solid #E1DDD9; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center;">
-      <div onClick="{{ back }}" style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #3D3936; cursor: pointer; padding: 14px 6px;">{{ backLabel }}</div>
+      <div onClick="{{ back }}" style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #3D3936; cursor: pointer; padding: 13px 14px 13px 10px; border-radius: 2px;" style-hover="background: #EFEDEA;"><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #3D3936; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">{{ backIcon }}</span><div>{{ backLabel }}</div></div>
       <div style="display: flex; gap: 12px;">
-        <sc-if value="{{ showDraft }}" hint-placeholder-val="{{ false }}"><div style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; border: 1px solid #1A1A1A; padding: 14px 22px; border-radius: 2px;">SAVE AS DRAFT</div></sc-if>
-        <div onClick="{{ next }}" style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; background: #0B5FD5; color: #FFFFFF; padding: 14px 24px; border-radius: 2px; cursor: pointer;" style-hover="background: #084AA8;">{{ nextLabel }}</div>
+        <sc-if value="{{ showDraft }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; border: 1px solid #1A1A1A; padding: 13px 20px; border-radius: 2px; cursor: pointer;" style-hover="background: #EFEDEA;"><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #1A1A1A; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">save</span><div>SAVE AS DRAFT</div></div></sc-if>
+        <div onClick="{{ next }}" style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; background: {{ nextBg }}; color: #FFFFFF; padding: 13px 20px 13px 24px; border-radius: 2px; cursor: pointer;" style-hover="filter: brightness(0.9);"><div>{{ nextLabel }}</div><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">{{ nextIcon }}</span></div>
       </div>
     </div>
   </div>
 </div>
 </sc-if>
-<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div style="position: fixed; right: 28px; bottom: 28px; background: #1A1A1A; color: #FFFFFF; padding: 14px 20px; border-radius: 4px; font-size: 13px; z-index: 60;">Saved to report</div></sc-if>
+
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:940},&quot;wordmark&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Logo&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#0B5FD5&quot;,&quot;options&quot;:[&quot;#0B5FD5&quot;,&quot;#1565C0&quot;,&quot;#0F766E&quot;,&quot;#B4451F&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
@@ -299,7 +315,7 @@ class Component extends DCLogic {
       ink: label === "DATAPOINTS" ? "#FFFFFF" : "#CFC9C5",
       chev: label === "DATA ANALYSIS" ? "chevron_right" : "",
       hoverBg: label === "DATAPOINTS" ? accent : "#0B5FD5",
-      go: label === "DASHBOARDS" ? () => { location.href = "Main.dc.html"; } : () => {}
+      go: label === "DASHBOARDS" ? () => { location.href = "Main.dc.html"; } : label === "DATA ANALYSIS" ? () => { location.href = "DataAnalysis.dc.html"; } : () => {}
     }));
 
     const selCount = Object.keys(this.state.sel).length;
@@ -357,17 +373,17 @@ class Component extends DCLogic {
 
     const s = this.state.step;
     const names = ["TARGET", "DATA", "INPUT VALUES", "FORMULA", "RESULTS"];
-    const stepper = names.map((n, i) => ({ n, num: i < s ? "check" : String(i + 1), cls: i < s ? "done" : i === s ? "cur" : "", ink: i <= s ? (i === s ? accent : "#1A1A1A") : "#8C8783", ring: i < s ? accent : (i === s ? accent : "#B6B1AD"), fill: i < s ? accent : "#FFFFFF", numInk: i < s ? "#FFFFFF" : (i === s ? accent : "#8C8783"), halo: i === s ? "0 0 0 4px #DCE8F6" : "none", line: i < s ? accent : "#DAD6D2", showLine: i < 4 }));
+    const stepper = names.map((n, i) => ({ n, num: String(i + 1), done: i < s, todo: i >= s, cls: i < s ? "done" : i === s ? "cur" : "", ink: i <= s ? (i === s ? accent : "#1A1A1A") : "#8C8783", ring: i < s ? accent : (i === s ? accent : "#B6B1AD"), fill: i < s ? accent : "#FFFFFF", numInk: i < s ? "#FFFFFF" : (i === s ? accent : "#8C8783"), halo: i === s ? "0 0 0 4px #DCE8F6" : "none", line: i < s ? accent : "#DAD6D2", showLine: i < 4 }));
     const sel = Object.keys(this.state.sel).map(k => data[k]);
     const dataRows = sel.map(r => ({ t: r[0], v: r[1] }));
     const inputs = [["Average feed flow","42.6","m³/h","From data · 7-day average"],["Dry solids in feed","3.1","%","From data · 7-day average"],["Polymer concentration","0.25","%","Product setting"],["Target dose","8.0","kg/t DS","Entered manually"],["Operating hours","20","h/day",""],["Product density","1.0","kg/l",""]].map(([l,v,u,n]) => ({ l, v, u, n }));
     const std = this.state.formula === "Standard";
-    return { wordmark: this.props.wordmark ?? "Logo", nav, actions, rows, selCount, modalOpen: this.state.modal, step0: s === 0, step1: s === 1, step2: s === 2, step3: s === 3, step4: s === 4, stepper, dataRows, inputs, stdRing: std ? "5px solid #0B5FD5" : "1.5px solid #8C8783", custRing: std ? "1.5px solid #8C8783" : "5px solid #0B5FD5", toast: this.state.toast,
+    return { wordmark: this.props.wordmark ?? "Logo", nav, actions, rows, selCount, modalOpen: this.state.modal, step0: s === 0, step1: s === 1, step2: s === 2, step3: s === 3, step4: s === 4, stepper, dataRows, inputs, stdRing: std ? "5px solid #0B5FD5" : "1.5px solid #8C8783", custRing: std ? "1.5px solid #8C8783" : "5px solid #0B5FD5", overlayAnim: this.state.leaving ? "fadeOut 420ms ease both" : "fadeIn 220ms ease both", dialogAnim: this.state.leaving ? "modalOut 420ms ease both" : "modalIn 360ms cubic-bezier(.2,.9,.3,1.15) both",
       stdBorder: std ? accent : "#DAD6D2", stdBg: std ? "#F3F7FD" : "#FFFFFF", custBorder: std ? "#DAD6D2" : accent, custBg: std ? "#FFFFFF" : "#F3F7FD",
       pickStd: () => this.setState({ formula: "Standard" }), pickCust: () => this.setState({ formula: "Custom" }),
-      backLabel: s === 0 ? "CANCEL" : "BACK", nextLabel: s === 4 ? "SAVE TO REPORT" : "NEXT", showDraft: s === 4, formulaName: std ? "Standard formula" : "Custom formula", dataCount: selCount + " of 312 datapoints",
+      backLabel: s === 0 ? "CANCEL" : "BACK", backIcon: s === 0 ? "close" : "arrow_back", nextLabel: s === 4 ? "DONE" : "NEXT", nextIcon: s === 4 ? "check" : "arrow_forward", nextBg: s === 4 ? "#1E7B3A" : "#0B5FD5", showDraft: s === 4, formulaName: std ? "Standard formula" : "Custom formula", dataCount: selCount + " of 312 datapoints",
       back: () => { if (s === 0) this.setState({ modal: false }); else this.setState({ step: s - 1 }); },
-      next: () => { if (s < 4) this.setState({ step: s + 1 }); else { this.setState({ modal: false, toast: true }); setTimeout(() => this.setState({ toast: false }), 2400); } },
+      next: () => { if (s < 4) this.setState({ step: s + 1 }); else { this.setState({ leaving: true }); setTimeout(() => { location.href = "DataAnalysis.dc.html?new=1"; }, 520); } },
       close: () => this.setState({ modal: false }) };
   }
 }
