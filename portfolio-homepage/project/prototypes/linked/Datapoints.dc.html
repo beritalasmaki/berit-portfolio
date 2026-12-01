@@ -15,8 +15,6 @@
   body { margin: 0; background: #F2F0ED; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: #0B5FD5; text-decoration: none; }
   a:hover { color: #084AA8; }
-  body { animation: pageIn 380ms ease both; }
-  @keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
   @keyframes modalOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(14px) scale(.97); } }
@@ -174,8 +172,8 @@
         </div>
 
         <sc-for list="{{ rows }}" as="r" hint-placeholder-count="10">
-          <div onClick="{{ r.toggle }}" style="display: flex; align-items: center; height: 48px; padding: 0 16px; background: {{ r.bg }}; border-bottom: 1px solid #E7E4E0; cursor: pointer;" style-hover="background: {{ r.hoverBg }};">
-            <div style="flex: 0 0 38px;">
+          <div style="display: flex; align-items: center; height: 48px; padding: 0 16px; background: {{ r.bg }}; border-bottom: 1px solid #E7E4E0;" style-hover="background: {{ r.hoverBg }};">
+            <div onClick="{{ r.toggle }}" style="flex: 0 0 38px; height: 48px; display: flex; align-items: center; cursor: pointer;">
               <div style="width: 15px; height: 15px; display: flex; align-items: center; justify-content: center; border: 1.5px solid {{ r.boxBorder }}; border-radius: 2px; background: {{ r.boxFill }};">
                 <span style="font-family: 'Material Symbols Outlined'; font-size: 16px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 300, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 16px; width: 16px; height: 16px;">{{ r.check }}</span>
               </div>

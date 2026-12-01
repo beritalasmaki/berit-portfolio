@@ -15,8 +15,6 @@
   body { margin: 0; background: #F2F0ED; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: #0B5FD5; text-decoration: none; }
   a:hover { color: #084AA8; }
-  body { animation: pageIn 380ms ease both; }
-  @keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   @keyframes rowIn { from { opacity: 0; transform: translateY(-10px); background: #CDEBD5; } to { opacity: 1; transform: none; } }
   @keyframes panelIn { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -26,6 +24,8 @@
   @keyframes stepIn { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: none; } }
   @keyframes boing { 0% { transform: scale(0) rotate(-40deg); } 45% { transform: scale(1.55) rotate(8deg); } 65% { transform: scale(.82) rotate(-4deg); } 82% { transform: scale(1.14); } 100% { transform: scale(1) rotate(0); } }
   @keyframes ringPulse { 0% { box-shadow: 0 0 0 0 rgba(11,95,213,.45); } 100% { box-shadow: 0 0 0 12px rgba(11,95,213,0); } }
+  @keyframes flyIn { 0% { opacity: 0; transform: translate(260px, 90px) rotate(6deg) scale(.8); } 55% { opacity: 1; transform: translate(-14px, -8px) rotate(-2deg) scale(1.03); } 100% { opacity: 1; transform: none; } }
+  @keyframes flyOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate(260px, 60px) scale(.85); } }
   @keyframes toastIn { 0% { opacity: 0; transform: translateY(24px) scale(.94); } 60% { opacity: 1; transform: translateY(-4px) scale(1.02); } 100% { transform: none; } }
   @keyframes checkPop { 0% { transform: scale(0); } 55% { transform: scale(1.4); } 100% { transform: scale(1); } }
   div[style*="cursor: pointer"] { transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 120ms ease, box-shadow 180ms ease; }
@@ -137,11 +137,10 @@
         <div style="flex: 1; border: 1px solid #DAD6D2; border-radius: 3px; padding: 12px;"><div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #6B6663; font-size: 9.5px;">DOSE</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums;">{{ r2 }}</div><div style="font-size: 10px; color: #6B6663;">KG/T DS</div></div>
         <div style="flex: 1; border: 1px solid #DAD6D2; border-radius: 3px; padding: 12px;"><div style="font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #6B6663; font-size: 9.5px;">CHANGE</div><div style="font-size: 28px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; color: {{ chgInk }};">{{ r3 }}</div><div style="font-size: 10px; color: #6B6663;">VS. LAST 7 DAYS</div></div>
       </div>
-      <div style="margin-top: 18px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #6B6663; font-size: 10px; display: flex; align-items: center; gap: 8px;">INPUT VALUES<div style="flex: 1;"></div><sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><div style="color: #0B5FD5; letter-spacing: 0.1em;">EDITING</div></sc-if></div>
+      <div style="margin-top: 18px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; color: #6B6663; font-size: 10px; display: flex; align-items: center; gap: 8px;">INPUT VALUES<div style="flex: 1;"></div></div>
       <sc-for list="{{ inputs }}" as="i" hint-placeholder-count="4">
         <div style="display: flex; align-items: center; height: 38px; border-bottom: 1px solid #EFEDEA; font-size: 13px;">
           <div style="flex: 1;">{{ i.l }}</div>
-          <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}"><input value="{{ i.v }}" onInput="{{ i.set }}" style="width: 76px; height: 28px; border: 1px solid #0B5FD5; border-radius: 2px; padding: 0 8px; font: inherit; font-weight: 700; text-align: right; box-shadow: 0 0 0 3px #DCE8F6; outline: none;" /></sc-if>
           <sc-if value="{{ viewing }}" hint-placeholder-val="{{ true }}"><div style="font-weight: 700; font-variant-numeric: tabular-nums;">{{ i.v }}</div></sc-if>
           <div style="flex: 0 0 56px; text-align: right; color: #6B6663; font-size: 11.5px;">{{ i.u }}</div>
         </div>
@@ -153,10 +152,6 @@
           <div onClick="{{ edit }}" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #1A1A1A; padding: 13px 10px; border-radius: 2px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; font-weight: 700; cursor: pointer;" style-hover="background: #EFEDEA;"><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #1A1A1A; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">edit</span><div>EDIT</div></div>
           <div onClick="{{ exportReport }}" style="flex: 1.4; display: flex; align-items: center; justify-content: center; gap: 8px; background: #0B5FD5; color: #FFFFFF; padding: 13px 10px; border-radius: 2px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; font-weight: 700; cursor: pointer;" style-hover="filter: brightness(0.9);"><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">description</span><div>ADD TO REPORT</div></div>
         </sc-if>
-        <sc-if value="{{ editing }}" hint-placeholder-val="{{ false }}">
-          <div onClick="{{ cancelEdit }}" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #1A1A1A; padding: 13px 10px; border-radius: 2px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; font-weight: 700; cursor: pointer;" style-hover="background: #EFEDEA;"><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #1A1A1A; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">close</span><div>CANCEL</div></div>
-          <div onClick="{{ saveEdit }}" style="flex: 1.4; display: flex; align-items: center; justify-content: center; gap: 8px; background: #1E7B3A; color: #FFFFFF; padding: 13px 10px; border-radius: 2px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.13em; font-weight: 700; cursor: pointer;" style-hover="filter: brightness(0.9);"><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">check</span><div>SAVE CHANGES</div></div>
-        </sc-if>
       </div>
     </div>
     </sc-if>
@@ -165,15 +160,99 @@
 </div>
 </div>
 </div>
-<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div style="position: fixed; right: 28px; bottom: 28px; background: #1E7B3A; color: #FFFFFF; padding: 14px 20px 14px 16px; border-radius: 4px; font-size: 14px; font-weight: 600; z-index: 60; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(30,123,58,0.35); animation: toastIn 520ms cubic-bezier(.2,.9,.3,1.1) both;"><div style="display: flex; animation: checkPop 600ms 180ms cubic-bezier(.3,1.5,.5,1) both;"><span style="font-family: 'Material Symbols Outlined'; font-size: 24px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 24px; width: 24px; height: 24px;">check_circle</span></div><div>{{ toastMsg }}</div></div></sc-if>
+<sc-if value="{{ modal }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; background: rgba(26,24,23,0.55); display: flex; align-items: center; justify-content: center; z-index: 50; animation: {{ overlayAnim }};">
+  <div style="width: 900px; background: #FFFFFF; border-radius: 4px; animation: {{ dialogAnim }}; box-shadow: 0 20px 60px rgba(0,0,0,0.35); display: flex; flex-direction: column; color: #1A1A1A;">
+    <div style="padding: 26px 32px 18px; display: flex; justify-content: space-between;">
+      <div><div style="font-size: 28px; font-weight: 600; letter-spacing: -0.01em;">Edit calculation</div><div style="font-size: 14px; color: #3D3936; margin-top: 4px;">Dosing calculation · Sludge dewatering</div></div>
+      <div onClick="{{ closeModal }}" style="cursor: pointer; color: #3D3936; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 50%;" style-hover="background: #EFEDEA;"><span style="font-family: 'Material Symbols Outlined'; font-size: 22px; line-height: 1; color: #3D3936; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 22px; width: 22px; height: 22px;">close</span></div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 32px 20px; border-bottom: 1px solid #E1DDD9;">
+      <sc-for list="{{ stepper }}" as="s" hint-placeholder-count="5">
+        <div style="display: flex; align-items: center; gap: 10px; flex: 1;">
+          <div style="width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid {{ s.ring }}; background: {{ s.fill }}; box-shadow: {{ s.halo }}; color: {{ s.numInk }}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex: 0 0 28px; transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;">
+            <sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}"><div style="display: flex; animation: boing 640ms cubic-bezier(.3,1.4,.5,1) both;"><span style="font-family: 'Material Symbols Outlined'; font-size: 17px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 17px; width: 17px; height: 17px;">check</span></div></sc-if>
+            <sc-if value="{{ s.todo }}" hint-placeholder-val="{{ true }}"><div>{{ s.num }}</div></sc-if>
+          </div>
+          <div style="font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; color: {{ s.ink }}; white-space: nowrap;">{{ s.n }}</div>
+          <sc-if value="{{ s.showLine }}" hint-placeholder-val="{{ true }}"><div style="flex: 1; height: 2px; background: {{ s.line }};"></div></sc-if>
+        </div>
+      </sc-for>
+    </div>
+    <div style="padding: 24px 32px; height: 360px; overflow: hidden;">
+      <sc-if value="{{ step0 }}" hint-placeholder-val="{{ true }}">
+        <div style="animation: stepIn 380ms cubic-bezier(.2,.8,.3,1) both;">
+          <div style="font-size: 19px; font-weight: 700; margin-bottom: 14px;">What do you want to calculate?</div>
+          <div style="font-size: 13px; color: #3D3936; margin-bottom: 6px;">Site</div>
+          <div style="border: 1px solid #B6B1AD; border-radius: 3px; height: 38px; display: flex; align-items: center; padding: 0 12px; font-size: 15px;">Customer Town · Wastewater treatment plant</div>
+          <div style="display: flex; gap: 24px; margin: 14px 0 18px;">
+            <div style="flex: 1;"><div style="font-size: 13px; color: #3D3936; margin-bottom: 6px;">Process area</div><div style="border: 1px solid #B6B1AD; border-radius: 3px; height: 38px; display: flex; align-items: center; padding: 0 12px; font-size: 15px;">Sludge dewatering</div></div>
+            <div style="flex: 1;"><div style="font-size: 13px; color: #3D3936; margin-bottom: 6px;">Dosing unit</div><div style="border: 1px solid #B6B1AD; border-radius: 3px; height: 38px; display: flex; align-items: center; padding: 0 12px; font-size: 15px;">Polymer dosing unit PD-2</div></div>
+          </div>
+          <div style="border: 1px solid #0B5FD5; background: #F3F7FD; border-radius: 3px; padding: 14px 16px; margin-bottom: 10px; display: flex; gap: 14px;"><div style="width: 18px; height: 18px; border-radius: 50%; border: 5px solid #0B5FD5; flex: 0 0 18px; box-sizing: border-box;"></div><div><div style="font-size: 15px; font-weight: 700;">Dosing</div><div style="font-size: 13px; color: #3D3936;">Recommended chemical dose for the selected unit</div></div></div>
+          <div style="border: 1px solid #DAD6D2; border-radius: 3px; padding: 14px 16px; display: flex; gap: 14px;"><div style="width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #8C8783; flex: 0 0 18px; box-sizing: border-box;"></div><div><div style="font-size: 15px; font-weight: 700;">Consumption</div><div style="font-size: 13px; color: #3D3936;">Chemical consumption and forecast for a period</div></div></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ step1 }}" hint-placeholder-val="{{ false }}">
+        <div style="animation: stepIn 380ms cubic-bezier(.2,.8,.3,1) both;">
+          <div style="font-size: 19px; font-weight: 700; margin-bottom: 8px;">Selected data</div>
+          <div style="font-size: 14px; color: #3D3936; margin-bottom: 16px;">These datapoints come from the Datapoints table. The calculation uses the last 7 days.</div>
+          <sc-for list="{{ dataRows }}" as="d" hint-placeholder-count="3">
+            <div style="display: flex; justify-content: space-between; padding: 11px 14px; border: 1px solid #E1DDD9; border-radius: 3px; margin-bottom: 8px; font-size: 14px;"><div style="font-weight: 600;">{{ d.t }}</div><div style="color: #6B6663;">{{ d.v }} · last 7 days</div></div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}">
+        <div style="animation: stepIn 380ms cubic-bezier(.2,.8,.3,1) both;">
+          <div style="font-size: 19px; font-weight: 700; margin-bottom: 8px;">Check the input values</div>
+          <div style="font-size: 14px; color: #3D3936; margin-bottom: 14px;">Values are filled in from the selected data. Change them if you know better.</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px;">
+            <sc-for list="{{ inputs }}" as="f" hint-placeholder-count="6">
+              <div><div style="font-size: 13px; color: #3D3936; margin-bottom: 5px;">{{ f.l }}</div><div style="border: 1px solid #B6B1AD; border-radius: 3px; height: 36px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 15px;"><input value="{{ f.v }}" onInput="{{ f.set }}" style="flex: 1; min-width: 0; border: 0; outline: none; font: inherit; font-size: 15px; background: transparent;" /><div style="font-size: 12.5px; color: #6B6663;">{{ f.u }}</div></div><div style="font-size: 11px; color: #6B6663; margin-top: 3px; min-height: 14px;">{{ f.n }}</div></div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ step3 }}" hint-placeholder-val="{{ false }}">
+        <div style="animation: stepIn 380ms cubic-bezier(.2,.8,.3,1) both;">
+          <div style="font-size: 19px; font-weight: 700; margin-bottom: 8px;">Choose a formula</div>
+          <div style="font-size: 14px; color: #3D3936; margin-bottom: 16px;">The standard steps cover the usual cases. Write your own formula when the exceptions need it.</div>
+          <div onClick="{{ pickStd }}" style="border: 1px solid {{ stdBorder }}; background: {{ stdBg }}; border-radius: 3px; padding: 14px 16px; margin-bottom: 10px; display: flex; gap: 14px; cursor: pointer;"><div style="width: 18px; height: 18px; border-radius: 50%; border: {{ stdRing }}; flex: 0 0 18px; box-sizing: border-box;"></div><div><div style="font-size: 15px; font-weight: 700;">Standard formula</div><div style="font-size: 13px; color: #3D3936;">Polymer need = feed flow × hours × dry solids × target dose</div></div></div>
+          <div onClick="{{ pickCust }}" style="border: 1px solid {{ custBorder }}; background: {{ custBg }}; border-radius: 3px; padding: 14px 16px; display: flex; gap: 14px; cursor: pointer;"><div style="width: 18px; height: 18px; border-radius: 50%; border: {{ custRing }}; flex: 0 0 18px; box-sizing: border-box;"></div><div><div style="font-size: 15px; font-weight: 700;">Custom formula</div><div style="font-size: 13px; color: #3D3936;">Write your own formula for the exception</div></div></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ step4 }}" hint-placeholder-val="{{ false }}">
+        <div style="animation: stepIn 380ms cubic-bezier(.2,.8,.3,1) both;">
+          <div style="font-size: 19px; font-weight: 700; margin-bottom: 14px;">Results</div>
+          <div style="display: flex; gap: 16px; margin-bottom: 14px;">
+            <div style="flex: 1; background: #E6EEF8; padding: 16px; text-align: center;"><div style="font-size: 10.5px; letter-spacing: 0.1em; font-weight: 700; color: #3D3936;">POLYMER NEED</div><div style="font-size: 42px; font-weight: 300; margin: 4px 0 2px;">{{ r1 }}</div><div style="font-size: 10.5px; letter-spacing: 0.08em; color: #3D3936;">KG/DAY</div></div>
+            <div style="flex: 1; background: #E6EEF8; padding: 16px; text-align: center;"><div style="font-size: 10.5px; letter-spacing: 0.1em; font-weight: 700; color: #3D3936;">RECOMMENDED DOSE</div><div style="font-size: 42px; font-weight: 300; margin: 4px 0 2px;">{{ r2 }}</div><div style="font-size: 10.5px; letter-spacing: 0.08em; color: #3D3936;">KG/T DS</div></div>
+            <div style="flex: 1; background: #E6EEF8; padding: 16px; text-align: center;"><div style="font-size: 10.5px; letter-spacing: 0.1em; font-weight: 700; color: #3D3936;">CHANGE TO CURRENT</div><div style="font-size: 42px; font-weight: 300; margin: 4px 0 2px;">{{ r3 }}</div><div style="font-size: 10.5px; letter-spacing: 0.08em; color: #3D3936;">VS. LAST 7 DAYS</div></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E1DDD9; font-size: 14px;"><div>Formula</div><div style="font-weight: 700;">{{ formulaName }}</div></div>
+          <div style="display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #E1DDD9; font-size: 14px;"><div>Data</div><div style="font-weight: 700;">Last 7 days · {{ dataCount }}</div></div>
+          <div style="display: flex; justify-content: space-between; padding: 9px 0; font-size: 14px;"><div>Dosing unit</div><div style="font-weight: 700;">Polymer dosing unit PD-2</div></div>
+        </div>
+      </sc-if>
+    </div>
+    <div style="border-top: 1px solid #E1DDD9; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center;">
+      <div onClick="{{ back }}" style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #3D3936; cursor: pointer; padding: 13px 14px 13px 10px; border-radius: 2px;" style-hover="background: #EFEDEA;"><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #3D3936; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">{{ backIcon }}</span><div>{{ backLabel }}</div></div>
+      <div style="display: flex; gap: 12px;">
+        <sc-if value="{{ showDraft }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; border: 1px solid #1A1A1A; padding: 13px 20px; border-radius: 2px; cursor: pointer;" style-hover="background: #EFEDEA;"><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #1A1A1A; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">save</span><div>SAVE AS DRAFT</div></div></sc-if>
+        <div onClick="{{ next }}" style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; background: {{ nextBg }}; color: #FFFFFF; padding: 13px 20px 13px 24px; border-radius: 2px; cursor: pointer;" style-hover="filter: brightness(0.9);"><div>{{ nextLabel }}</div><span style="font-family: 'Material Symbols Outlined'; font-size: 18px; line-height: 1; color: #FFFFFF; font-variation-settings: 'wght' 500, 'opsz' 24; display: flex; align-items: center; justify-content: center; flex: 0 0 18px; width: 18px; height: 18px;">{{ nextIcon }}</span></div>
+      </div>
+    </div>
+  </div>
 </div>
+</sc-if>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}"><div style="position: fixed; right: 28px; bottom: 28px; background: #1E7B3A; color: #FFFFFF; padding: 14px 22px 14px 16px; border-radius: 4px; font-size: 14px; font-weight: 600; z-index: 70; display: flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(30,123,58,0.35); animation: {{ toastAnim }};"><div style="display: flex; animation: checkPop 600ms 380ms cubic-bezier(.3,1.5,.5,1) both;"><span style="font-family: 'Material Symbols Outlined'; font-size: 24px; line-height: 1; font-variation-settings: 'wght' 500, 'opsz' 24;">check_circle</span></div><div>{{ toastMsg }}</div></div></sc-if>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:940},&quot;wordmark&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Logo&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;accentColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#0B5FD5&quot;,&quot;options&quot;:[&quot;#0B5FD5&quot;],&quot;tsType&quot;:&quot;string&quot;}}">
 class Component extends DCLogic {
   isNew = /new=1/.test(location.search);
-  state = { panel: false, sel: 0, editing: false, toast: false, toastMsg: "", vals: { flow: "42.6", ds: "3.1", conc: "0.25", dose: "8.0", hours: "20" }, saved: { flow: "42.6", ds: "3.1", conc: "0.25", dose: "8.0", hours: "20" }, inReport: false };
+  state = { panel: false, sel: 0, toast: false, toastOut: false, toastMsg: "", modal: false, leaving: false, step: 0, formula: "Standard", vals: { flow: "42.6", ds: "3.1", conc: "0.25", dose: "8.0", hours: "20" }, saved: { flow: "42.6", ds: "3.1", conc: "0.25", dose: "8.0", hours: "20" }, inReport: false };
   componentDidMount() { if (this.isNew) { this.showToast("Calculation done correctly"); } }
-  showToast(m) { this.setState({ toast: true, toastMsg: m }); setTimeout(() => this.setState({ toast: false }), 2600); }
+  showToast(m) { this.setState({ toast: true, toastOut: false, toastMsg: m }); setTimeout(() => this.setState({ toastOut: true }), 2600); setTimeout(() => this.setState({ toast: false }), 3000); }
   calc(v) { const f = parseFloat(v.flow) || 0, d = parseFloat(v.ds) || 0, dose = parseFloat(v.dose) || 0, h = parseFloat(v.hours) || 0; const need = f * d * dose * h / 100; return { need, dose, chg: (need / 224.7 - 1) * 100 }; }
   renderVals() {
     const accent = "#0B5FD5";
@@ -183,24 +262,40 @@ class Component extends DCLogic {
       chev: label === "DATA ANALYSIS" ? "chevron_right" : "", hoverBg: label === "DATA ANALYSIS" ? accent : "#0B5FD5",
       go: label === "DASHBOARDS" ? () => { location.href = "Main.dc.html"; } : label === "DATAPOINTS" ? () => { location.href = "Datapoints.dc.html"; } : () => {} }));
     const v = this.state.vals, sv = this.state.saved, c = this.calc(sv), cv = this.calc(v);
-    const shown = this.state.editing ? cv : c;
-    const fmtChg = (x) => Math.round(x) === 0 ? "0 %" : (x > 0 ? "+" : "\u2212") + Math.abs(Math.round(x)) + " %";
+    const fmtChg = (x) => Math.round(x) === 0 ? "0 %" : (x > 0 ? "+" : "−") + Math.abs(Math.round(x)) + " %";
     const base = [
-      { id: 1, name: "Centrifuge energy use", sub: "Consumption \u00B7 Centrifuge 2", type: "Consumption", result: "18.4 kWh/t DS", when: "Yesterday", status: "IN REPORT", chipBg: "#E3F2E7", chipInk: "#1E7B3A" },
-      { id: 2, name: "Lime dosing PD-1", sub: "Dosing \u00B7 Lime dosing unit LD-1", type: "Dosing", result: "142 kg/day", when: "3 days ago", status: "DRAFT", chipBg: "#EFEDEA", chipInk: "#3D3936" }
+      { id: 1, name: "Centrifuge energy use", sub: "Consumption · Centrifuge 2", type: "Consumption", result: "18.4 kWh/t DS", when: "Yesterday", status: "IN REPORT", chipBg: "#E3F2E7", chipInk: "#1E7B3A" },
+      { id: 2, name: "Lime dosing PD-1", sub: "Dosing · Lime dosing unit LD-1", type: "Dosing", result: "142 kg/day", when: "3 days ago", status: "DRAFT", chipBg: "#EFEDEA", chipInk: "#3D3936" }
     ];
-    const first = { id: 0, name: "Polymer dosing PD-2", sub: "Dosing \u00B7 Polymer dosing unit PD-2", type: "Dosing", result: Math.round(c.need) + " kg/day", when: this.isNew ? "Just now" : "Today", status: this.state.inReport ? "IN REPORT" : "SAVED", chipBg: this.state.inReport ? "#E3F2E7" : "#E6EEF8", chipInk: this.state.inReport ? "#1E7B3A" : "#0B5FD5" };
-    const calcs = [first, ...base].map(x => ({ ...x, bg: this.state.panel && this.state.sel === x.id ? "#F3F7FD" : (x.id === 0 && this.isNew ? "#F3FAF5" : "#FFFFFF"), anim: x.id === 0 && this.isNew ? "rowIn 700ms cubic-bezier(.2,.8,.3,1) both" : "none", open: () => this.setState({ panel: true, sel: x.id, editing: false }) }));
-    const defs = [["flow","Average feed flow","m\u00B3/h"],["ds","Dry solids in feed","%"],["conc","Polymer concentration","%"],["dose","Target dose","kg/t DS"],["hours","Operating hours","h/day"]];
-    const inputs = defs.map(([k, l, u]) => ({ l, u, v: this.state.editing ? v[k] : sv[k], set: (e) => this.setState({ vals: { ...this.state.vals, [k]: e.target.value } }) }));
+    const first = { id: 0, name: "Polymer dosing PD-2", sub: "Dosing · Polymer dosing unit PD-2", type: "Dosing", result: Math.round(c.need) + " kg/day", when: this.isNew ? "Just now" : "Today", status: this.state.inReport ? "IN REPORT" : "SAVED", chipBg: this.state.inReport ? "#E3F2E7" : "#E6EEF8", chipInk: this.state.inReport ? "#1E7B3A" : "#0B5FD5" };
+    const calcs = [first, ...base].map(x => ({ ...x, bg: this.state.panel && this.state.sel === x.id ? "#F3F7FD" : (x.id === 0 && this.isNew ? "#F3FAF5" : "#FFFFFF"), anim: x.id === 0 && this.isNew ? "rowIn 700ms cubic-bezier(.2,.8,.3,1) both" : "none", open: () => this.setState({ panel: true, sel: x.id }) }));
+    const defs = [["flow","Average feed flow","m³/h","From data · 7-day average"],["ds","Dry solids in feed","%","From data · 7-day average"],["conc","Polymer concentration","%","Product setting"],["dose","Target dose","kg/t DS","Entered manually"],["hours","Operating hours","h/day",""]];
+    const panelInputs = defs.map(([k, l, u]) => ({ l, u, v: sv[k] }));
+    const inputs = defs.map(([k, l, u, n]) => ({ l, u, n, v: v[k], set: (e) => this.setState({ vals: { ...this.state.vals, [k]: e.target.value } }) }));
     const cur = calcs.find(x => x.id === this.state.sel) || first;
-    return { wordmark: "Logo", nav, calcs, count: 3, panel: this.state.panel, cur, inputs, editing: this.state.editing, viewing: !this.state.editing, toast: this.state.toast, toastMsg: this.state.toastMsg,
+    const s = this.state.step;
+    const names = ["TARGET", "DATA", "INPUT VALUES", "FORMULA", "RESULTS"];
+    const stepper = names.map((n, i) => ({ n, num: String(i + 1), done: i < s, todo: i >= s, ink: i <= s ? (i === s ? accent : "#1A1A1A") : "#8C8783", ring: i <= s ? accent : "#B6B1AD", fill: i < s ? accent : "#FFFFFF", numInk: i < s ? "#FFFFFF" : (i === s ? accent : "#8C8783"), halo: i === s ? "0 0 0 4px #DCE8F6" : "none", line: i < s ? accent : "#DAD6D2", showLine: i < 4 }));
+    const dataRows = [{ t: "Poly Flowmeter", v: "0.97 DS%" }, { t: "Centrifuge 2 torque", v: "0.65 Nm" }, { t: "Conductivity", v: "0.83 µS/cm" }];
+    const std = this.state.formula === "Standard";
+    const edit = this.state.modal;
+    const shown = edit ? cv : c;
+    return { wordmark: "Logo", nav, calcs, count: 3, panel: this.state.panel, cur, inputs: edit ? inputs : panelInputs, viewing: true, toast: this.state.toast, toastMsg: this.state.toastMsg,
+      toastAnim: this.state.toastOut ? "flyOut 400ms ease both" : "flyIn 760ms cubic-bezier(.2,.9,.3,1) both",
       r1: Math.round(shown.need), r2: shown.dose.toFixed(1), r3: fmtChg(shown.chg), chgInk: shown.chg > 0 ? "#B4451F" : "#1E7B3A",
-      closePanel: () => this.setState({ panel: false, editing: false }),
-      edit: () => this.setState({ editing: true, vals: { ...this.state.saved } }),
-      cancelEdit: () => this.setState({ editing: false }),
-      saveEdit: () => { this.setState({ editing: false, saved: { ...this.state.vals } }); this.showToast("Calculation updated"); },
-      exportReport: () => { this.setState({ inReport: true }); this.showToast("Calculation added to report"); } };
+      closePanel: () => this.setState({ panel: false }),
+      edit: () => this.setState({ modal: true, step: 0, leaving: false, vals: { ...this.state.saved } }),
+      exportReport: () => { this.setState({ inReport: true }); this.showToast("Calculation added to report"); },
+      modal: this.state.modal, overlayAnim: this.state.leaving ? "fadeOut 380ms ease both" : "fadeIn 220ms ease both", dialogAnim: this.state.leaving ? "modalOut 380ms ease both" : "modalIn 360ms cubic-bezier(.2,.9,.3,1.15) both",
+      step0: s === 0, step1: s === 1, step2: s === 2, step3: s === 3, step4: s === 4, stepper, dataRows,
+      stdRing: std ? "5px solid #0B5FD5" : "1.5px solid #8C8783", custRing: std ? "1.5px solid #8C8783" : "5px solid #0B5FD5",
+      stdBorder: std ? accent : "#DAD6D2", stdBg: std ? "#F3F7FD" : "#FFFFFF", custBorder: std ? "#DAD6D2" : accent, custBg: std ? "#FFFFFF" : "#F3F7FD",
+      pickStd: () => this.setState({ formula: "Standard" }), pickCust: () => this.setState({ formula: "Custom" }),
+      backLabel: s === 0 ? "CANCEL" : "BACK", backIcon: s === 0 ? "close" : "arrow_back", nextLabel: s === 4 ? "SAVE CHANGES" : "NEXT", nextIcon: s === 4 ? "check" : "arrow_forward", nextBg: s === 4 ? "#1E7B3A" : "#0B5FD5", showDraft: false,
+      formulaName: std ? "Standard formula" : "Custom formula", dataCount: "3 of 312 datapoints",
+      back: () => { if (s === 0) this.setState({ modal: false }); else this.setState({ step: s - 1 }); },
+      next: () => { if (s < 4) this.setState({ step: s + 1 }); else { this.setState({ leaving: true }); setTimeout(() => { this.setState({ modal: false, leaving: false, saved: { ...this.state.vals } }); this.showToast("Calculation updated"); }, 400); } },
+      closeModal: () => this.setState({ modal: false }) };
   }
 }
 </script>
