@@ -44,18 +44,17 @@ img{display:block;max-width:100%}
 .sig .rl{display:block;font:700 11px "Quicksand",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .sig.on{opacity:1}
 .sig.on .nm{opacity:1;transform:none;transition-delay:1.2s}
-.sig .blob{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.9)}
-.sig.on .blob{animation:blob-in .5s cubic-bezier(.22,1,.36,1) both}
 .sig .wipe{transform:translateX(0)}
-.sig.on .wipe{animation:wipe 1.7s cubic-bezier(.35,0,.65,1) .15s both}
-@keyframes blob-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.sig.on .wipe{animation:wipe 1.7s cubic-bezier(.35,0,.65,1) both}
 @keyframes wipe{from{transform:translateX(0)}to{transform:translateX(226px)}}
 .intro.flying .sig .nm{opacity:0;transition:opacity .35s ease;transition-delay:0s}
 @media(orientation:portrait){.sig{right:auto;left:50%;transform:translateX(-50%);bottom:9vh;align-items:center}.sig .nm{text-align:center}.sig svg{height:clamp(64px,10vh,110px)}}
 .logo .mark{height:52px;width:auto;display:block}
 .logo .wm b{display:block;font:700 19px "Quicksand",sans-serif;letter-spacing:.06em;line-height:1.15}
 .logo .wm small{display:block;font:700 10px "Quicksand",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.sig-landing .logo .mark{opacity:0}
+.logo .blob-h{transform-box:fill-box;transform-origin:center;transition:opacity .5s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+.sig-landing .logo .sig-h,.sig-landing .logo .blob-h{opacity:0}
+.sig-landing .logo .blob-h{transform:scale(.9)}
 
 /* ---------- page ---------- */
 .site{position:relative;z-index:1}
@@ -144,7 +143,7 @@ h2{font:700 clamp(26px,2.6vw,32px)/1.2 "Quicksand",sans-serif;margin:0 0 24px}
   <div class="intro-bg"></div>
   <video id="iv" src="intro.mp4" muted playsinline preload="auto" aria-label="Intro: line drawing of Berit writing, thinking and getting an idea"></video>
   <div class="sig" id="sig" aria-hidden="true">
-    <svg viewBox="27 22 186 115" id="sigsvg"><defs><mask id="sigmask" maskUnits="userSpaceOnUse"><rect class="wipe" x="-233" y="0" width="260" height="160" fill="url(#ink)"/></mask></defs><use class="blob" href="#blobp" fill="#FF890C"/><g mask="url(#sigmask)"><use href="#sigp" fill="#000"/></g></svg>
+    <svg viewBox="27 22 186 115" id="sigsvg"><defs><mask id="sigmask" maskUnits="userSpaceOnUse"><rect class="wipe" x="-233" y="0" width="260" height="160" fill="url(#ink)"/></mask></defs><g mask="url(#sigmask)"><use href="#sigp" fill="#000"/></g></svg>
     <div class="nm">Berit Alasmäki<span class="rl">UX &amp; Product Designer</span></div>
   </div>
   <div class="ctrl">
@@ -160,7 +159,7 @@ h2{font:700 clamp(26px,2.6vw,32px)/1.2 "Quicksand",sans-serif;margin:0 0 24px}
   <div class="wrap">
     <header>
       <a class="logo" href="#top" aria-label="Berit Alasmäki, home">
-        <svg class="mark" viewBox="27 22 186 115" aria-hidden="true"><use href="#blobp" fill="#FF890C"/><use href="#sigp" fill="#000"/></svg>
+        <svg class="mark" viewBox="27 22 186 115" aria-hidden="true"><use class="blob-h" href="#blobp" fill="#FF890C"/><use class="sig-h" href="#sigp" fill="#000"/></svg>
         <span class="wm"><b>Berit Alasmäki</b><small>UX &amp; Product Designer</small></span>
       </a>
       <nav aria-label="Main">
@@ -256,7 +255,8 @@ h2{font:700 clamp(26px,2.6vw,32px)/1.2 "Quicksand",sans-serif;margin:0 0 24px}
       const k = t.height / a.height;
       body.classList.add('sig-landing');
       sigsvg.style.transform = `translate(${t.left - a.left}px, ${t.top - a.top}px) scale(${k})`;
-      setTimeout(() => body.classList.remove('sig-landing'), 1300);
+      // the signature lands on its own, then the orange ball settles in under it
+      setTimeout(() => { sig.style.opacity = 0; body.classList.remove('sig-landing'); }, 1300);
     }
     // fade the edges of the frame so only the drawing travels into the hero
     const cx = (CROP.x + CROP.s / 2) * v.k, cy = (CROP.y + CROP.s / 2) * v.k, rad = CROP.s * v.k / 2;
@@ -278,7 +278,7 @@ h2{font:700 clamp(26px,2.6vw,32px)/1.2 "Quicksand",sans-serif;margin:0 0 24px}
     intro.classList.remove('flying');
     iv.style.transition = 'none'; iv.style.transform = 'none';
     iv.style.webkitMaskImage = ''; iv.style.maskImage = '';
-    sigOn = false; sig.classList.remove('on'); sigsvg.style.transition = 'none'; sigsvg.style.transform = 'none'; void sigsvg.offsetWidth; sigsvg.style.transition = '';
+    sigOn = false; sig.classList.remove('on'); sig.style.opacity = ''; sigsvg.style.transition = 'none'; sigsvg.style.transform = 'none'; void sigsvg.offsetWidth; sigsvg.style.transition = '';
     layoutIntro();
     void iv.offsetWidth; iv.style.transition = '';
     body.classList.add('intro-on');
