@@ -86,8 +86,8 @@ export const fi: Dictionary = {
     photoAlt: "Berit Alasmäki",
     // TODO(review): new FI strings
     greeting: "Moi! Olen Berit.",
-    headline: "Huolellista suunnittelua niille, jotka käyttävät, rahoittavat ja rakentavat tuotetta.",
-    lead: "Olen senior-suunnittelija, jolla on 10 vuoden kokemus B2B-, teollisuus- ja julkisen sektorin tuotteista. Vien varhaisia ideoita ensimmäiseen julkaisuun, rakennan design systemejä, joita tiimit oikeasti käyttävät, ja teen kehittäjien kanssa tiivistä yhteistyötä, jotta mikään ei katoa luovutuksessa.",
+    headline: "Käytännönläheistä suunnittelua, joka toimii arjessa ja vie tuotetta eteenpäin.",
+    lead: "Olen UI/UX-suunnittelija, jolla on 10 vuoden kokemus B2B-, teollisuus- ja julkisen sektorin digitaalisista tuotteista. Vien varhaiset ideat ensimmäiseen julkaisuun, rakennan toimivia design systemejä, joita tiimit oikeasti käyttävät, ja teen tiivistä yhteistyötä kehittäjien kanssa, jotta suunnitelmat toteutuvat siten kuin on ajateltu.",
     links: {
       label: "Löydät minut verkosta",
       linkedin: "LinkedIn",
@@ -102,9 +102,9 @@ export const fi: Dictionary = {
     },
     servicesLabel: "Mitä teen",
     services: [
-      { eyebrow: "Tuotteet nollasta yhteen", title: "Ideasta ensimmäiseen julkaisuun", body: "Varhainen idea muuttuu ensimmäiseksi julkaisuksi, joka ratkaisee ydinongelman." },
-      { eyebrow: "Design systemit", title: "Rakennettu sen päälle, mikä toimii", body: "Luodaan siitä, mitä organisaatiolla jo on, jotta moni tiimi pysyy samalla linjalla." },
-      { eyebrow: "DesignOps", title: "Suunnittelu ja kehitys samassa tahdissa", body: "Työkalut, luovutus ja toimintatavat, joiden avulla tiimi saa tuotettua." },
+      { eyebrow: "Uusien tuotteiden suunnittelu", title: "Varhaisesta ideasta ensimmäiseen julkaisuun", body: "Rajataan olennainen ja viedään idea ensimmäiseen versioon, joka ratkaisee ydinongelman." },
+      { eyebrow: "Design systemit", title: "Rakennettu sen päälle, mikä jo toimii", body: "Hyödynnetään olemassa olevaa, jotta eri tiimit tekevät asioita samalla linjalla." },
+      { eyebrow: "DesignOps", title: "Suunnittelu ja kehitys samalle viivalle", body: "Selkeät pelisäännöt, työkalut ja yhteiset tavat, joiden varassa tiimi saa työt maaliin." },
     ],
     statsLabel: "Kokemus numeroina",
     stats: [
@@ -117,8 +117,8 @@ export const fi: Dictionary = {
   intro: {
     label: "Intro",
     videoLabel: "Viivapiirros, jossa Berit kirjoittaa, miettii ja saa idean.",
-    // The Finnish intro has no text on purpose (the lines stay empty).
-    line1: "",
+    // The Finnish intro has one line only (the second stays empty).
+    line1: "Moi! Mukavaa, että poikkesit sivuillani. ♥",
     line2: "",
     // TODO(review): new FI strings
     soundOn: "Ääni päällä",
