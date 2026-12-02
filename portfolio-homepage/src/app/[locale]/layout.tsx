@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Nunito, Quicksand } from "next/font/google";
+import localFont from "next/font/local";
 import GlowOrbs from "@/components/GlowOrbs";
 import UiSounds from "@/components/UiSounds";
 import { siteUrl } from "@/data/site";
@@ -8,18 +8,19 @@ import { htmlLang, isLocale, locales } from "@/i18n/config";
 import "../globals.css";
 
 // Quicksand for headings, labels and UI; Nunito for reading text (the
-// Figma design's pair). Both are variable fonts, so one file covers the
-// weights; `display: swap` keeps text visible while they load.
-const quicksand = Quicksand({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
+// Figma design's pair). Self-hosted variable fonts (latin, which covers
+// Finnish ä ö å) so a build never depends on fetching them from Google;
+// `display: swap` keeps text visible while they load. Both are SIL OFL.
+const quicksand = localFont({
+  src: "../../fonts/quicksand-latin-wght-normal.woff2",
+  weight: "300 700",
   variable: "--font-quicksand",
   display: "swap",
 });
 
-const nunito = Nunito({
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+const nunito = localFont({
+  src: "../../fonts/nunito-latin-wght-normal.woff2",
+  weight: "200 1000",
   variable: "--font-nunito",
   display: "swap",
 });
