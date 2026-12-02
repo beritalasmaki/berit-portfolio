@@ -87,7 +87,7 @@ export const fi: Dictionary = {
     photoAlt: "Berit Alasmäki",
     // TODO(review): new FI strings
     greeting: "Moi! Olen Berit.",
-    headline: "Suunnittelua, joka toimii käyttäjälle, tilaajalle ja toteuttajalle.",
+    headline: "Tuon selkeyttä monimutkaisiin tuotteisiin ja sujuvuutta tiimien arkeen.",
     lead: "Suunnittelen monimutkaisia digitaalisia tuotteita kymmenen vuoden kokemuksella B2B-, teollisuus-, koulutus- ja ympäristöaloilta. Vahvuuteni on tuoda selkeyttä alkuvaiheen tuotekehitykseen, rakentaa tiimien arjessa toimivia design systemejä ja varmistaa yli tiimirajojen, että muotoilu ja tekninen toteutus tukevat toisiaan alusta loppuun.",
     links: {
       label: "Löydät minut verkosta",
