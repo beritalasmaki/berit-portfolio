@@ -450,6 +450,87 @@ export const fi: Dictionary = {
     copyright: "© {year} Berit Alasmäki",
   },
 
+  aboutPage: {
+    meta: {
+      title: "Berit Alasmäki | Senior UX- ja tuotesuunnittelija", // TODO(review)
+      description:
+        "Tuotesuunnittelija, jolla on yli 10 vuoden kokemus monimutkaisten digitaalisten tuotteiden viemisestä nollasta ykköseen ja niiden taustalla olevien järjestelmien skaalaamisesta. Kokemus, koulutus, osaaminen ja työtapani.", // TODO(review)
+    },
+    title: "Minusta", // TODO(review)
+    portraitAlt: "Muotokuva Berit Alasmäestä oranssia seinää vasten.", // TODO(review)
+    lead: "Olen tuotesuunnittelija, jolla on yli 10 vuoden kokemus monimutkaisten digitaalisten tuotteiden viemisestä nollasta ykköseen ja niiden taustalla olevien järjestelmien skaalaamisesta.", // TODO(review)
+    paragraphs: [
+      "Suurin osa työstäni on teollisuuden, julkisen sektorin, koulutuksen ja ympäristödatan aloilla, usein ainoana suunnittelijana, joka vastaa tuotteen suunnasta, UX-arkkitehtuurista ja sillasta kehitykseen. Olen tottunut astumaan epäselviin ongelmiin yhdessä alan asiantuntijoiden ja kehittäjien kanssa, määrittelemään, mitä oikeasti pitää rakentaa, ja toimittamaan toimivaa koodia tiimin rinnalla.", // TODO(review)
+      "Yksittäisiä ominaisuuksia enemmän keskityn perustaan, jonka päällä tuotteet skaalautuvat: design systemeihin, tiimien väliseen työskentelyyn ja yhteisiin standardeihin, jotka pitävät suunnittelun ja kehityksen samalla linjalla monimutkaisuuden kasvaessa.", // TODO(review)
+    ],
+    facts: {
+      location: { label: "Sijainti", lines: ["Etänä: mistä tahansa", "Paikan päällä: Helsinki"] }, // TODO(review)
+      languages: { label: "Kielet", lines: ["Suomi: äidinkieli", "Englanti: erinomainen", "Ruotsi: perustaso"] }, // TODO(review)
+      contact: { label: "Yhteystiedot", email: "Sähköposti", linkedin: "LinkedIn", github: "GitHub" }, // TODO(review)
+    },
+    experience: {
+      title: "Yli 10 vuoden kokemus", // TODO(review)
+      jobs: [
+        {
+          company: "Gofore Oyj",
+          years: "2018—2026",
+          role: "Senior UX Designer / Product Designer -konsultti", // TODO(review)
+          summary: "Suunnittelin käyttöliittymiä ja käyttökokemuksia yli 25 digitaalisessa palveluhankkeessa, skaalasin design systemejä ja toin tekoälytyökalut osaksi suunnittelun työnkulkuja.", // TODO(review)
+        },
+        {
+          company: "Leadin",
+          years: "2017",
+          role: "Front-end-kehittäjä / UX-suunnittelija, konsultti", // TODO(review)
+          summary: "Yhdistin käyttöliittymäsuunnittelun ja front-end-toteutuksen ja rakensin koodia ymmärtävän tavan työskennellä kehittäjien kanssa.", // TODO(review)
+        },
+        {
+          company: "Xoop Oy",
+          years: "2012—2016",
+          role: "Suunnittelu, markkinointi ja tuotekehitys", // TODO(review)
+          summary: "Käyttöliittymäsuunnittelua, brändäystä ja digitaalista markkinointia nopeatempoisessa startupissa. Perusta nopealle prototypoinnille ja tuotteen toimittamiselle alusta loppuun.", // TODO(review)
+        },
+      ],
+    },
+    education: {
+      title: "Koulutus", // TODO(review)
+      degrees: [
+        { name: "Tradenomi (YAMK), digitalisaation johtaminen ja kehittäminen", school: "Vaasan ammattikorkeakoulu · 2026" }, // TODO(review)
+        { name: "Tradenomi (AMK), tietojenkäsittely", school: "Vaasan ammattikorkeakoulu · 2018" }, // TODO(review)
+      ],
+      thesisLabel: "Opinnäytetyö", // TODO(review)
+      thesisTitle: "Design Systemin tuotteistaminen ja johtaminen: palvelumallin kehittäminen julkisen sektorin digitalisaatiohankkeisiin", // TODO(review)
+      thesisLink: "Lue opinnäytetyö Theseuksessa", // TODO(review)
+      thesisUrl: "https://www.theseus.fi/items/f6a21835-ccc6-496c-b6a3-341a814a798c",
+      opensNewTab: "(avautuu uuteen välilehteen)", // TODO(review)
+    },
+    skills: {
+      title: "Osaaminen ja työkalut", // TODO(review)
+      skillsLabel: "Osaaminen", // TODO(review)
+      skills: [
+        "Design Systems",
+        "DesignOps",
+        "UI/UX-suunnittelu", // TODO(review)
+        "Palvelumuotoilu / strateginen muotoilu", // TODO(review)
+        "Suunnittelu ja koodi (front-end-kehitys)", // TODO(review)
+        "Saavutettavuus / WCAG",
+        "Tekoälyavusteinen suunnittelu", // TODO(review)
+      ],
+      toolsLabel: "Työkalut", // TODO(review)
+      tools: ["Figma", "Claude Design", "Miro / Mural", "Adobe Illustrator", "VSCode", "Claude Code"],
+    },
+    working: {
+      title: "Työskentely kanssani", // TODO(review)
+      subtitle: "Millaista kanssani on tehdä töitä.", // TODO(review)
+      rows: [
+        { title: "Vastustan tarvittaessa, kunnioittavasti.", body: "Jos jokin ei toimi käyttäjille tai kehittäjille, sanon sen ajoissa. Perustelen aina syyn enkä vain kerro mielipidettäni." }, // TODO(review)
+        { title: "Keitän kahvit ja tuon naposteltavaa.", body: "Hyvä työ syntyy hyvässä mielialassa. Pidän ilmapiirin kevyenä myös kiireisinä aikoina." }, // TODO(review)
+        { title: "Huomaan yksityiskohdat, joilla on merkitystä.", body: "Kaikki yksityiskohdat eivät vaadi huomiota, mutta ne, jotka vaikuttavat luottamukseen tai käytettävyyteen, saavat aina minun huomioni." }, // TODO(review)
+        { title: "Pyydän palautetta ajoissa, en vasta lopussa.", body: "Näytän mieluummin keskeneräisen version ajoissa kuin viimeistellyn liian myöhään muutettavaksi." }, // TODO(review)
+        { title: "Puhun sekä käyttäjän että sen rakentavan kehittäjän puolesta.", body: "Hyvän suunnittelun pitää toimia sekä käyttäjälle että rakentajalle. Yritän olla unohtamatta kumpaakaan." }, // TODO(review)
+      ],
+    },
+  },
+
   footer: {
     credit: "Suunnitellut ja rakentanut Berit. Toteutettu Clauden ja Vercelin avulla.",
   },

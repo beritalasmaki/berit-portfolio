@@ -20,7 +20,7 @@ function LoopDiagram({ copy }: { copy: Copy }) {
   const stageProps = { fill: "#A45B0B", fontSize: 14.45, letterSpacing: "0.1em", textAnchor: "middle" as const };
   return (
     <svg
-      viewBox="0 0 436 420"
+      viewBox="-16 0 468 420"
       role="img"
       aria-label={copy.loopAlt}
       className="block h-auto w-full max-w-[320px] lg:max-w-[420px] shrink-0"
@@ -50,10 +50,10 @@ function LoopDiagram({ copy }: { copy: Copy }) {
       })}
       <g className={stage} style={{ fontFamily: "var(--font-quicksand), sans-serif", fontWeight: 700 }}>
         <text x="215" y="40" {...stageProps}>{research}</text>
-        <text x="407" y="172" {...stageProps}>{define}</text>
-        <text x="350" y="348" {...stageProps}>{ideate}</text>
-        <text x="93" y="348" {...stageProps}>{tryIt}</text>
-        <text x="26" y="172" {...stageProps}>{learn}</text>
+        <text x="380" y="172" {...stageProps} textAnchor="start">{define}</text>
+        <text x="322" y="348" {...stageProps} textAnchor="start">{ideate}</text>
+        <text x="104" y="348" {...stageProps} textAnchor="end">{tryIt}</text>
+        <text x="48" y="172" {...stageProps} textAnchor="end">{learn}</text>
       </g>
       <g style={{ fontFamily: "var(--font-nunito), sans-serif", fontWeight: 600 }} fill="#222" fontSize="14" textAnchor="middle">
         <text x="140" y="178">{copy.loopCircles[0]}</text>

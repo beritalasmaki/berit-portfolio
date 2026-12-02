@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { BlogIcon, CaseStudiesIcon, MailIcon } from "@/components/icons";
+import { AboutIcon, BlogIcon, CaseStudiesIcon, MailIcon } from "@/components/icons";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { blogPath, homePath } from "@/i18n/paths";
+import { aboutPath, blogPath, homePath } from "@/i18n/paths";
 import LogoMark from "./LogoMark";
 
 type Copy = Pick<Dictionary, "header" | "common">;
@@ -15,15 +15,29 @@ type Copy = Pick<Dictionary, "header" | "common">;
  * About, Contact and the language switch on the right. Below `lg` the links
  * fold into a Menu button.
  */
-export default function SiteHeader({ locale, copy, switchHref }: { locale: Locale; copy: Copy; switchHref: string }) {
+export default function SiteHeader({
+  locale,
+  copy,
+  switchHref,
+  current,
+}: {
+  locale: Locale;
+  copy: Copy;
+  switchHref: string;
+  /** The page the header is on; `home` links to its own sections with plain anchors. */
+  current: "home" | "about";
+}) {
   const { header, common } = copy;
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
+  // On the home page the sections are plain anchors; elsewhere they go via the home path.
+  const section = (id: string) => (current === "home" ? `#${id}` : homePath(locale, id));
   const items = [
-    { id: "work", label: header.work, href: "#case-studies", Icon: CaseStudiesIcon },
+    { id: "work", label: header.work, href: section("case-studies"), Icon: CaseStudiesIcon },
     { id: "blog", label: header.nav.blog, href: blogPath(locale), Icon: BlogIcon },
-    { id: "contact", label: header.contact, href: "#contact", Icon: MailIcon },
+    { id: "about", label: header.nav.about, href: aboutPath(locale), Icon: AboutIcon },
+    { id: "contact", label: header.contact, href: section("contact"), Icon: MailIcon },
   ];
 
   // Esc closes the menu and hands focus back to its button.
@@ -67,7 +81,7 @@ export default function SiteHeader({ locale, copy, switchHref }: { locale: Local
 
         <nav aria-label={common.primaryNav} className="hidden items-center gap-9 lg:flex">
           {items.map(({ id, label, href, Icon }) => (
-            <a key={id} href={href} className={linkClass}>
+            <a key={id} href={href} aria-current={id === current ? "page" : undefined} className={`${linkClass} ${id === current ? "border-b-2 border-accent" : ""}`}>
               <Icon className="!h-[17px] !w-[17px]" />
               {label}
             </a>
@@ -97,7 +111,7 @@ export default function SiteHeader({ locale, copy, switchHref }: { locale: Local
           className="absolute inset-x-0 top-full z-20 mt-3 flex flex-col gap-1 rounded-[28px] border border-rule-strong bg-white p-3 lg:hidden"
         >
           {items.map(({ id, label, href, Icon }) => (
-            <a key={id} href={href} onClick={() => setOpen(false)} className={`${linkClass} px-4`}>
+            <a key={id} href={href} onClick={() => setOpen(false)} aria-current={id === current ? "page" : undefined} className={`${linkClass} px-4`}>
               <Icon className="!h-[17px] !w-[17px]" />
               {label}
             </a>

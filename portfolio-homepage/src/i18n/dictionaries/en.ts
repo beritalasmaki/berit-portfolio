@@ -449,6 +449,88 @@ export const en = {
     copyright: "© {year} Berit Alasmäki",
   },
 
+  /** About page (Figma "About 1440"). */
+  aboutPage: {
+    meta: {
+      title: "About Berit Alasmäki | Senior UX & Product Designer",
+      description:
+        "Product designer with 10+ years of experience taking complex digital products from zero to one and scaling the systems behind them. Experience, education, skills and how I work.",
+    },
+    title: "About",
+    portraitAlt: "Portrait of Berit Alasmäki against an orange wall.",
+    lead: "I’m a product designer with 10+ years of experience taking complex digital products from zero to one and scaling the systems behind them.",
+    paragraphs: [
+      "Most of my work sits in industrial, public sector, education, and environmental data domains often as the sole designer responsible for product direction, UX architecture, and the bridge to engineering. I’m used to stepping into ambiguous problems with domain experts and engineers, defining what actually needs to be built, and shipping working code alongside the team.",
+      "Beyond individual features, I focus on the foundations that let products scale: design systems, cross-team workflows, and shared standards that keep design and engineering aligned as complexity grows.",
+    ],
+    facts: {
+      location: { label: "Location", lines: ["Remote: anywhere", "Onsite: Helsinki, Finland"] },
+      languages: { label: "Languages", lines: ["Finnish: native", "English: excellent", "Swedish: basic"] },
+      contact: { label: "Contact", email: "Email", linkedin: "LinkedIn", github: "GitHub" },
+    },
+    experience: {
+      title: "10+ years of experience",
+      jobs: [
+        {
+          company: "Gofore Oyj",
+          years: "2018—2026",
+          role: "Senior UX Designer / Product Designer Consultant",
+          summary: "Designed UI/UX across 25+ digital service projects, scaled design systems and brought AI tools into design workflows.",
+        },
+        {
+          company: "Leadin",
+          years: "2017",
+          role: "Front-end Developer / UX Designer Consultant",
+          summary: "Combined UI design with front-end implementation, building a code-aware way of working with developers.",
+        },
+        {
+          company: "Xoop Oy",
+          years: "2012—2016",
+          role: "Design, Marketing & Product Development",
+          summary: "UI design, branding and digital marketing in a fast-paced startup. A foundation in rapid prototyping and end-to-end product delivery.",
+        },
+      ],
+    },
+    education: {
+      title: "Education",
+      degrees: [
+        { name: "MBA, Digitalisation Management and Development", school: "Vaasa University of Applied Sciences · 2026" },
+        { name: "BBA, Business Information Technology", school: "Vaasa University of Applied Sciences · 2018" },
+      ],
+      thesisLabel: "Thesis",
+      thesisTitle: "Design System Governance, Contribution Model, Migration and Adoption",
+      thesisLink: "Read the thesis on Theseus (in Finnish)",
+      thesisUrl: "https://www.theseus.fi/items/f6a21835-ccc6-496c-b6a3-341a814a798c",
+      opensNewTab: "(opens in a new tab)",
+    },
+    skills: {
+      title: "Skills and tools",
+      skillsLabel: "Skills",
+      skills: [
+        "Design Systems",
+        "DesignOps",
+        "UI/UX Design",
+        "Service Design / Strategic Design",
+        "Design & Code (Front-End Development)",
+        "Accessibility / WCAG",
+        "AI-powered Design",
+      ],
+      toolsLabel: "Tools",
+      tools: ["Figma", "Claude Design", "Miro / Mural", "Adobe Illustrator", "VSCode", "Claude Code"],
+    },
+    working: {
+      title: "Working with me",
+      subtitle: "What it is like to work together.",
+      rows: [
+        { title: "I'll push back, respectfully.", body: "If something won't work for users or developers, I'll say so early. I always explain the reason, not just share an opinion." },
+        { title: "I'll make the coffee and bring the snacks.", body: "Good work happens in a good mood. I like keeping the atmosphere light, even during crunch time." },
+        { title: "I'll notice the details that matter.", body: "Not every detail needs attention, but the ones that affect trust or usability always get mine." },
+        { title: "I'll ask for feedback early, not just at the end.", body: "I'd rather show a rough version early than a polished one too late to change." },
+        { title: "I'll speak up for both the user and the developer building it.", body: "Good design has to work for the person using it and the person building it. I try not to forget either side." },
+      ],
+    },
+  },
+
   footer: {
     credit: "Designed & built by Berit. Powered by Claude and Vercel.",
   },

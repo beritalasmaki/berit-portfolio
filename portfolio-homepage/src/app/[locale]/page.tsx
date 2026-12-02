@@ -53,7 +53,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Intro copy={t.intro} />
       <div id="home-content">
         <HomeShell>
-          <SiteHeader locale={locale} copy={{ header: t.header, common: t.common }} switchHref={homePath(other)} />
+          <SiteHeader locale={locale} copy={{ header: t.header, common: t.common }} switchHref={homePath(other)} current="home" />
           <main id="main" tabIndex={-1} className="flex flex-col gap-[clamp(72px,6.67vw,96px)] outline-none">
             <div className="flex flex-col gap-10">
               <Hero copy={t.hero} />

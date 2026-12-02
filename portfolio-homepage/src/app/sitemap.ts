@@ -4,7 +4,7 @@ import { caseStudyPath } from "@/data/case-studies/slugs";
 import { getPosts, getTranslation } from "@/data/blog";
 import { siteUrl } from "@/data/site";
 import { htmlLang, locales, type Locale } from "@/i18n/config";
-import { absoluteUrl, blogPath, homePath, postPath, workPath } from "@/i18n/paths";
+import { aboutPath, absoluteUrl, blogPath, homePath, postPath, workPath } from "@/i18n/paths";
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -25,6 +25,8 @@ function entry(paths: Partial<Record<Locale, string>>, extra: Partial<Entry> = {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const home = entry({ en: homePath("en"), fi: homePath("fi") }, { changeFrequency: "monthly", priority: 1 });
+
+  const about = entry({ en: aboutPath("en"), fi: aboutPath("fi") }, { changeFrequency: "monthly", priority: 0.9 });
 
   const blog = entry({ en: blogPath("en"), fi: blogPath("fi") }, { changeFrequency: "weekly", priority: 0.7 });
 
@@ -56,5 +58,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // The design system use case is its own page (English only for now).
   const designSystem = entry({ en: workPath("en", "design-system") }, { changeFrequency: "yearly", priority: 0.8 });
 
-  return [...home, ...blog, ...caseStudies, ...designSystem, ...posts];
+  return [...home, ...about, ...blog, ...caseStudies, ...designSystem, ...posts];
 }

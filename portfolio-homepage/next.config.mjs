@@ -27,6 +27,8 @@ const nextConfig = {
         { source: "/blog", destination: "/en/blog" },
         { source: "/blog/:slug", destination: "/en/blog/:slug" },
         { source: "/usecases/:slug", destination: "/en/usecases/:slug" },
+        { source: "/about", destination: "/en/about" },
+        { source: "/fi/minusta", destination: "/fi/about" },
         { source: "/fi/blogi", destination: "/fi/blog" },
         { source: "/fi/blogi/:slug", destination: "/fi/blog/:slug" },
         { source: "/fi/tyot/:slug", destination: "/fi/usecases/:slug" },
@@ -43,6 +45,7 @@ const nextConfig = {
       { source: "/fi/blog", destination: "/fi/blogi", permanent: true },
       { source: "/fi/blog/:slug", destination: "/fi/blogi/:slug", permanent: true },
       { source: "/fi/usecases/:slug", destination: "/fi/tyot/:slug", permanent: true },
+      { source: "/fi/about", destination: "/fi/minusta", permanent: true },
     ];
   },
   images: {
