@@ -11,7 +11,14 @@ const R = 158.5;
 const STAGES = 5;
 const STEP = 360 / STAGES;
 /** One lap in ms: slow enough to read each stage as it passes. */
-const PERIOD = 30000;
+const PERIOD = 36000;
+/** Time the dot takes to glide to a stage the visitor picks. */
+const GLIDE = 900;
+
+const smooth = (t: number) => t * t * (3 - 2 * t);
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+/** Linear clock (in stages) to a dot position that eases in and out of every stage. */
+const shape = (c: number) => Math.floor(c) + smooth(c - Math.floor(c));
 
 const at = (deg: number, r = R) => {
   const a = (deg * Math.PI) / 180;
@@ -41,7 +48,10 @@ const LABELS: [number, number, "middle" | "start" | "end"][] = [
  */
 export default function LoopDiagram({ copy }: { copy: Copy }) {
   const travellerRef = useRef<SVGGElement>(null);
-  const angleRef = useRef(0); // progress in degrees, 0 = research
+  const clockRef = useRef(0); // linear progress in stages, 0 = research
+  const posRef = useRef(0); // where the dot is drawn, in stages
+  const glideRef = useRef<{ from: number; to: number; start: number } | null>(null);
+  const reduceRef = useRef(false);
   const pausedRef = useRef(true);
   const hoverRef = useRef(false);
   const focusRef = useRef(false);
@@ -55,12 +65,13 @@ export default function LoopDiagram({ copy }: { copy: Copy }) {
   };
 
   const place = () => {
-    travellerRef.current?.setAttribute("transform", `rotate(${angleRef.current} ${CX} ${CY})`);
+    travellerRef.current?.setAttribute("transform", `rotate(${posRef.current * STEP} ${CX} ${CY})`);
   };
 
   // Start the animation unless the visitor prefers reduced motion.
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    reduceRef.current = reduce;
     setReady(true);
     if (!reduce) {
       setUserPaused(false);
@@ -73,10 +84,22 @@ export default function LoopDiagram({ copy }: { copy: Copy }) {
     let last = performance.now();
     let current: number | null = null;
     const tick = (now: number) => {
-      if (!pausedRef.current) {
-        angleRef.current = (angleRef.current + ((now - last) / PERIOD) * 360) % 360;
+      const g = glideRef.current;
+      if (g) {
+        const t = Math.min(1, (now - g.start) / GLIDE);
+        posRef.current = (g.from + (g.to - g.from) * easeInOut(t) + STAGES) % STAGES;
+        if (t >= 1) {
+          glideRef.current = null;
+          posRef.current = clockRef.current = ((g.to % STAGES) + STAGES) % STAGES;
+        }
         place();
-        const idx = Math.floor((angleRef.current + STEP / 2) / STEP) % STAGES;
+      } else if (!pausedRef.current) {
+        clockRef.current = (clockRef.current + ((now - last) / PERIOD) * STAGES) % STAGES;
+        posRef.current = shape(clockRef.current);
+        place();
+      }
+      if (g || !pausedRef.current) {
+        const idx = Math.round(posRef.current) % STAGES;
         if (idx !== current) {
           current = idx;
           setActive(idx);
@@ -90,8 +113,18 @@ export default function LoopDiagram({ copy }: { copy: Copy }) {
   }, []);
 
   const select = (i: number) => {
-    angleRef.current = i * STEP;
-    place();
+    // Glide the short way round; jump straight there with reduced motion.
+    const from = posRef.current;
+    let delta = (i - from) % STAGES;
+    if (delta > STAGES / 2) delta -= STAGES;
+    if (delta < -STAGES / 2) delta += STAGES;
+    if (reduceRef.current) {
+      posRef.current = clockRef.current = i;
+      place();
+    } else {
+      clockRef.current = i;
+      glideRef.current = { from, to: from + delta, start: performance.now() };
+    }
     setSelected(i);
     setActive(i);
     setUserPaused(true);
@@ -131,6 +164,21 @@ export default function LoopDiagram({ copy }: { copy: Copy }) {
         }}
       >
         <svg viewBox="-16 0 468 420" role="group" aria-label={copy.loopAlt} className="block h-auto w-full" style={{ overflow: "visible" }}>
+          <defs>
+            <radialGradient id="loop-orb-halo">
+              <stop offset="0" stopColor="#FC890C" stopOpacity="0.5" />
+              <stop offset="0.5" stopColor="#FC890C" stopOpacity="0.16" />
+              <stop offset="1" stopColor="#FC890C" stopOpacity="0" />
+            </radialGradient>
+            <radialGradient id="loop-orb-core" cx="0.4" cy="0.38" r="0.7">
+              <stop offset="0" stopColor="#FFF1DC" />
+              <stop offset="0.55" stopColor="#FFB566" />
+              <stop offset="1" stopColor="#FC890C" />
+            </radialGradient>
+            <filter id="loop-orb-blur" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="4" />
+            </filter>
+          </defs>
           <circle cx={CX} cy={CY} r="158" fill="none" stroke="#8A8580" strokeWidth="1.56" strokeDasharray="1.67 5.56" />
           <circle cx="158" cy="180" r="70" fill="none" stroke="#222" strokeWidth="1.3" />
           <circle cx="262" cy="180" r="70" fill="none" stroke="#8A8580" strokeWidth="1.3" />
@@ -152,8 +200,9 @@ export default function LoopDiagram({ copy }: { copy: Copy }) {
           })}
           {ready && (
             <g ref={travellerRef} aria-hidden="true">
-              <circle cx={CX} cy={CY - R} r="13" fill="#FC890C" fillOpacity="0.18" />
-              <circle cx={CX} cy={CY - R} r="5" fill="#222" />
+              <circle cx={CX} cy={CY - R} r="30" fill="url(#loop-orb-halo)" className="loop-orb-halo" />
+              <circle cx={CX} cy={CY - R} r="11" fill="#FC890C" opacity="0.55" filter="url(#loop-orb-blur)" />
+              <circle cx={CX} cy={CY - R} r="6" fill="url(#loop-orb-core)" />
             </g>
           )}
           {Array.from({ length: STAGES }, (_, i) => {
@@ -178,15 +227,15 @@ export default function LoopDiagram({ copy }: { copy: Copy }) {
               >
                 {/* Generous hit area (at least 44 CSS px at the smallest size). */}
                 <rect x={lx - (anchor === "middle" ? 55 : anchor === "start" ? 6 : 96)} y={ly - 36} width="116" height="64" rx="14" fill="transparent" className="loop-focus" />
-                {on && <circle cx={x} cy={y} r="11.5" fill="none" stroke="#FC890C" strokeWidth="1.6" />}
-                <circle cx={x} cy={y} r={on ? 7.5 : 6.5} fill="#FC890C" />
+                <circle cx={x} cy={y} r="11.5" fill="none" stroke="#FC890C" strokeWidth="1.6" className="loop-soft" style={{ opacity: on ? 1 : 0 }} />
+                <circle cx={x} cy={y} r="6.5" fill="#FC890C" className="loop-soft" style={{ transform: `scale(${on ? 1.15 : 1})`, transformOrigin: `${x}px ${y}px`, transformBox: "view-box" }} />
                 <text
                   x={lx}
                   y={ly}
                   fill={on ? "#222" : "#A45B0B"}
                   fontSize="14.45"
                   textAnchor={anchor}
-                  className="font-mono-label uppercase"
+                  className="loop-soft font-mono-label uppercase"
                   style={{ fontFamily: "var(--font-quicksand), sans-serif", fontWeight: 700, letterSpacing: "0.1em", textDecoration: on ? "underline" : "none", textUnderlineOffset: 4 }}
                 >
                   {stageNames[i]}
@@ -203,7 +252,7 @@ export default function LoopDiagram({ copy }: { copy: Copy }) {
       </div>
 
       <div className="flex min-h-[84px] items-start justify-between gap-3">
-        <p aria-live={selected !== null ? "polite" : "off"} className="m-0 min-w-0 flex-1 text-[14px] leading-5 font-semibold text-body">
+        <p key={shown ?? "hint"} aria-live={selected !== null ? "polite" : "off"} className="loop-fade m-0 min-w-0 flex-1 text-[14px] leading-5 font-semibold text-body">
           {shown !== null ? (
             <>
               <span className="mb-1 block font-mono-label text-[11px] leading-[14px] tracking-[0.08em] uppercase text-accent-dark">{stageNames[shown]}</span>
