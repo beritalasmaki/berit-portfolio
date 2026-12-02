@@ -237,14 +237,16 @@ introduce new colors, sizes or radii without adding them here first.
 ### Families
 
 ```
-Headings & UI:  Manrope (400, 500, 600, 700, 800) — Google Fonts
-Labels & meta:  'IBM Plex Mono' (400, 500) — Google Fonts
-Fallbacks:      Helvetica, Arial, sans-serif / monospace
+Headings, labels & UI:  Quicksand (500, 600, 700) — Google Fonts, via next/font
+Reading text:           Nunito (400, 600, 700, 800) — Google Fonts, via next/font
+Fallbacks:              Helvetica, Arial, sans-serif
 ```
 
-```html
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-```
+> **Changed with the home page redesign (Figma "Berit.A – Portfolio 2026").** The site used
+> Manrope + IBM Plex Mono; it now uses Quicksand (headings, labels, UI) and Nunito (text).
+> The old "mono label" style is now Quicksand Bold, uppercase, 0.08em tracking
+> (`.font-mono-label` / `text-mono-label`; the class names are kept). Quicksand tops out at 700,
+> so the 800-weight rows below render at 700.
 
 ### Type scale (fluid, identical on every page)
 
