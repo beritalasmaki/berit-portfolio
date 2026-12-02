@@ -1,16 +1,94 @@
-import type { Dictionary } from "@/i18n/dictionaries";
+"use client";
 
-/** The numbers: three across on desktop, two columns on mobile (Figma "Proof stats"). */
+import { Fragment, useEffect, useState } from "react";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { Digit, ease, parse } from "@/components/case-study/story/CountUpStats";
+
+// Each number rolls for this long, then the next one starts (as on the use case pages).
+const DURATION = 1800;
+// A beat after the hero has faded in, so the reader sees it start.
+const START_DELAY = 900;
+
+/**
+ * The numbers: three across on desktop, two columns on mobile (Figma "Proof
+ * stats"). They roll up like a mechanical counter, one after another, once the
+ * intro is out of the way. The final values are in the server HTML, screen
+ * readers get only those, and with reduced motion nothing rolls.
+ */
 export default function Stats({ copy }: { copy: Dictionary["hero"] }) {
+  const stats = copy.stats;
+  const [values, setValues] = useState<number[] | null>(null);
+  const [progress, setProgress] = useState<number[]>(() => stats.map(() => 1));
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const parsed = stats.map((s) => parse(s.value));
+    let frame = 0;
+    let started = false;
+    const html = document.documentElement;
+
+    const run = () => {
+      if (started) return;
+      started = true;
+      observer.disconnect();
+      const start = performance.now() + START_DELAY;
+      const tick = (now: number) => {
+        const elapsed = now - start;
+        if (elapsed >= 0) {
+          const ts = parsed.map((_, i) => Math.min(Math.max((elapsed - i * DURATION) / DURATION, 0), 1));
+          setProgress(ts);
+          setValues(parsed.map((p, i) => (p ? ease(ts[i]) * p.target : 0)));
+        }
+        if (elapsed < stats.length * DURATION) frame = requestAnimationFrame(tick);
+      };
+      frame = requestAnimationFrame(tick);
+    };
+
+    // Wait while the first-visit intro plays (it sets data-intro="pending").
+    const observer = new MutationObserver(() => {
+      if (html.dataset.intro !== "pending") run();
+    });
+    setValues(parsed.map(() => 0));
+    setProgress(parsed.map(() => 0));
+    if (html.dataset.intro === "pending") observer.observe(html, { attributes: true, attributeFilter: ["data-intro"] });
+    else run();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [stats]);
+
   return (
     <section aria-label={copy.statsLabel} className="intro-stage" style={{ "--stage-delay": ".7s" } as React.CSSProperties}>
       <ul className="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-6 p-0 pt-6 lg:grid-cols-3 lg:gap-8">
-        {copy.stats.map((stat) => (
-          <li key={stat.label} className="flex flex-col gap-1">
-            <span className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.01em] text-ink lg:text-[52px] lg:leading-[58px] lg:tracking-[-0.015em]">{stat.value}</span>
-            <span className="font-display text-[11px] font-bold uppercase leading-[14px] tracking-[0.08em] text-accent-dark">{stat.label}</span>
-          </li>
-        ))}
+        {stats.map((stat, i) => {
+          const p = parse(stat.value);
+          const rolling = values !== null && p !== null;
+          const places = p ? String(p.target).length : 0;
+          return (
+            <li key={stat.label} className="flex flex-col gap-1">
+              <span
+                className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.01em] text-ink tabular-nums lg:text-[52px] lg:leading-[58px] lg:tracking-[-0.015em]"
+              >
+                <span className="sr-only">{stat.value}</span>
+                {rolling ? (
+                  <span aria-hidden="true" className="inline-flex h-[38px] select-none items-center lg:h-[58px]" style={{ opacity: ease(Math.min(progress[i] / 0.6, 1)) }}>
+                    {p.prefix}
+                    {Array.from({ length: places }, (_, k) => places - 1 - k).map((place) => (
+                      <Fragment key={place}>
+                        <Digit value={values[i]} place={place} />
+                      </Fragment>
+                    ))}
+                    {p.suffix}
+                  </span>
+                ) : (
+                  <span aria-hidden="true">{stat.value}</span>
+                )}
+              </span>
+              <span className="font-display text-[11px] font-bold uppercase leading-[14px] tracking-[0.08em] text-accent-dark">{stat.label}</span>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
