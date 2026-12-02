@@ -74,32 +74,56 @@ export const fi: Dictionary = {
     contact: "Ota yhteyttä",
     openMenu: "Avaa valikko",
     closeMenu: "Sulje valikko",
+    // TODO(review): new FI strings
+    work: "Työt",
+    menu: "Valikko",
+    menuClose: "Sulje",
+    home: "Berit Alasmäki, etusivu",
+    role: "Senior-suunnittelija",
   },
 
   hero: {
     photoAlt: "Berit Alasmäki",
-    greeting: "Moikka! Olen Berit. 🙂",
-    greetingSeparator: "",
-    title: "Senior UX- ja tuotesuunnittelija",
-    headline: ["Kumppanisi", "solmujen", "avaamiseen."],
+    // TODO(review): new FI strings
+    greeting: "Moi! Olen Berit.",
+    headline: "Huolellista suunnittelua niille, jotka käyttävät, rahoittavat ja rakentavat tuotetta.",
+    lead: "Olen senior-suunnittelija, jolla on 10 vuoden kokemus B2B-, teollisuus- ja julkisen sektorin tuotteista. Vien varhaisia ideoita ensimmäiseen julkaisuun, rakennan design systemejä, joita tiimit oikeasti käyttävät, ja teen kehittäjien kanssa tiivistä yhteistyötä, jotta mikään ei katoa luovutuksessa.",
+    links: {
+      label: "Löydät minut verkosta",
+      linkedin: "LinkedIn",
+      github: "GitHub",
+      email: "Sähköposti",
+      opensNewTab: "(avautuu uuteen välilehteen)",
+    },
+    animation: {
+      alt: "Viivapiirros, jossa Berit kirjoittaa vihkoonsa, nostaa katseensa miettimään ja saa idean.",
+      pause: "Pysäytä animaatio",
+      play: "Toista animaatio",
+    },
+    servicesLabel: "Mitä teen",
+    services: [
+      { eyebrow: "Tuotteet nollasta yhteen", title: "Ideasta ensimmäiseen julkaisuun", body: "Varhainen idea muuttuu ensimmäiseksi julkaisuksi, joka ratkaisee ydinongelman." },
+      { eyebrow: "Design systemit", title: "Rakennettu sen päälle, mikä toimii", body: "Luodaan siitä, mitä organisaatiolla jo on, jotta moni tiimi pysyy samalla linjalla." },
+      { eyebrow: "DesignOps", title: "Suunnittelu ja kehitys samassa tahdissa", body: "Työkalut, luovutus ja toimintatavat, joiden avulla tiimi saa tuotettua." },
+    ],
+    statsLabel: "Kokemus numeroina",
     stats: [
-      { value: "10+", label: "vuotta" },
-      { value: "25+", label: "projektia" },
-      { value: "10+", label: "asiakasta" },
+      { value: "10", label: "Vuotta suunnittelussa" },
+      { value: "10", label: "Asiakasta" },
+      { value: "25+", label: "Projektia" },
     ],
-    lead: "Autan tiimejä tekemään monimutkaisista tuotteista ja palveluista kokemuksia, joita on helpompi käyttää ja helpompi rakentaa.",
-    primaryCta: "Ota yhteyttä",
-    secondaryCta: "Katso työni",
-    play: "Selvennä sekamelska",
-    replay: "Toista uudelleen",
-    story: [
-      "Jokainen projekti alkaa *kirkastamisesta.*",
-      "Ensin *kartoitan,* missä mennään.",
-      "Sitten *suunnitellaan,* mitä tarvitaan. Mietitään järjestelmät ja toimintavat.",
-      "Rakennetaan *järjestelmät* ja sovitaan, millä mittareilla edistymistä seurataan.",
-      "*Etenemme,* opimme ja mukaudumme matkan varrella.",
-      "Yhdessä saavuttaen lopullisen *tavoitteen.* 😊",
-    ],
+  },
+
+  intro: {
+    label: "Intro",
+    videoLabel: "Viivapiirros, jossa Berit kirjoittaa, miettii ja saa idean.",
+    // The Finnish intro has no text on purpose (the lines stay empty).
+    line1: "",
+    line2: "",
+    // TODO(review): new FI strings
+    soundOn: "Ääni päällä",
+    soundOff: "Ääni pois",
+    skip: "Ohita intro",
   },
 
   clients: {

@@ -74,32 +74,55 @@ export const en = {
     contact: "Contact",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    work: "Work",
+    menu: "Menu",
+    menuClose: "Close",
+    home: "Berit Alasmäki, home",
+    role: "Senior designer",
   },
 
+  /** The redesigned home page: header, hero, what I do, numbers. */
   hero: {
     photoAlt: "Berit Alasmäki",
-    greeting: "Hi! I'm Berit. 🙂",
-    greetingSeparator: "",
-    title: "Senior UX & Product Designer",
-    headline: ["Your partner in", "untangling", "complexity."],
+    greeting: "Moi! I’m Berit.",
+    headline: "Careful design for the people who use, fund and build the product.",
+    lead: "I’m a senior designer with 10 years of experience in B2B, industrial and public sector products. I take early ideas to a first release, build design systems that teams actually use, and work side by side with developers so nothing gets lost in handoff.",
+    links: {
+      label: "Find me online",
+      linkedin: "LinkedIn",
+      github: "GitHub",
+      email: "Email",
+      opensNewTab: "(opens in a new tab)",
+    },
+    animation: {
+      /** Read by screen readers instead of the video. */
+      alt: "Line drawing of Berit writing in her notebook, looking up to think and getting an idea.",
+      pause: "Pause animation",
+      play: "Play animation",
+    },
+    servicesLabel: "What I do",
+    services: [
+      { eyebrow: "Products from 0 to 1", title: "From idea to first release", body: "An early idea becomes a first release that solves the core problem." },
+      { eyebrow: "Design systems", title: "Built on what works", body: "Created from what the organisation already has, so many teams stay consistent." },
+      { eyebrow: "DesignOps", title: "Design and development in step", body: "Tools, handoff and ways of working that keep a team shipping." },
+    ],
+    statsLabel: "Experience in numbers",
     stats: [
-      { value: "10+", label: "years" },
-      { value: "25+", label: "projects" },
-      { value: "10+", label: "clients" },
+      { value: "10", label: "Years in design" },
+      { value: "10", label: "Clients" },
+      { value: "25+", label: "Projects" },
     ],
-    lead: "I help teams turn complex products and services into experiences that are easier to use and easier to build.",
-    primaryCta: "Get in touch",
-    secondaryCta: "See the work",
-    play: "Turn chaos into clarity",
-    replay: "Play again",
-    story: [
-      "Every project starts with *clarifying.*",
-      "First, I *map* where things stand.",
-      "Then we *plan* what’s needed, the system and the goal.",
-      "We set up the *systems* and how we’ll measure progress.",
-      "We *move,* learning and adjusting as we go.",
-      "And we reach the *goal,* together. 😊",
-    ],
+  },
+
+  /** The intro that plays on the first visit of a session. */
+  intro: {
+    label: "Intro",
+    videoLabel: "Line drawing of Berit writing, thinking and getting an idea.",
+    line1: "Moi! I’m Berit.",
+    line2: "Let me show you how I work.",
+    soundOn: "Sound on",
+    soundOff: "Sound off",
+    skip: "Skip intro",
   },
 
   clients: {

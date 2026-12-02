@@ -1,0 +1,142 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { AboutIcon, BlogIcon, CaseStudiesIcon, MailIcon } from "@/components/icons";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import { blogPath, homePath } from "@/i18n/paths";
+import LogoMark from "./LogoMark";
+
+type Copy = Pick<Dictionary, "header" | "common">;
+
+/**
+ * Home page header (Figma "Header"): logo and name on the left; Work, Blog,
+ * About, Contact and the language switch on the right. Below `lg` the links
+ * fold into a Menu button.
+ */
+export default function SiteHeader({ locale, copy, switchHref }: { locale: Locale; copy: Copy; switchHref: string }) {
+  const { header, common } = copy;
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const items = [
+    { id: "work", label: header.work, href: "#case-studies", Icon: CaseStudiesIcon },
+    { id: "blog", label: header.nav.blog, href: blogPath(locale), Icon: BlogIcon },
+    { id: "about", label: header.nav.about, href: "#about", Icon: AboutIcon },
+    { id: "contact", label: header.contact, href: "#contact", Icon: MailIcon },
+  ];
+
+  // Esc closes the menu and hands focus back to its button.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const linkClass =
+    "group inline-flex min-h-11 items-center gap-[7px] rounded-chrome px-1 font-display text-[13px] font-bold uppercase tracking-[0.1em] text-ink transition-colors hover:text-accent-dark focus-visible:text-accent-dark";
+
+  const other = common.otherLanguage;
+  // The switcher always reads "EN / FI". The current language is plain text,
+  // the other one is the link (written in its own language, see common.otherLanguage).
+  const languages = [
+    { code: "EN", current: locale === "en" },
+    { code: "FI", current: locale === "fi" },
+  ].map((l) => (l.current ? { ...l, href: "", lang: "", aria: "" } : { ...l, href: switchHref, lang: other.lang, aria: other.aria }));
+
+  return (
+    <header className="intro-stage relative" style={{ "--stage-delay": ".35s" } as React.CSSProperties}>
+      <div className="flex items-center justify-between gap-4">
+        <Link
+          href={homePath(locale)}
+          aria-label={header.home}
+          className="flex min-h-11 items-center gap-[14px] rounded-chrome p-1 text-[#20170D] lg:gap-[17px] lg:p-[5px]"
+        >
+          <LogoMark className="h-[41px] w-auto shrink-0 lg:h-[49px]" />
+          <span className="flex flex-col">
+            <span className="whitespace-nowrap font-display text-[14.3px] font-bold leading-5 tracking-[0.06em] lg:text-[17px] lg:leading-6">Berit Alasmäki</span>
+            <span className="whitespace-nowrap text-[8.8px] uppercase leading-[12px] tracking-[0.27em] lg:text-[10.5px] lg:font-bold">{header.role}</span>
+          </span>
+        </Link>
+
+        <nav aria-label={common.primaryNav} className="hidden items-center gap-9 lg:flex">
+          {items.map(({ id, label, href, Icon }) => (
+            <a key={id} href={href} className={linkClass}>
+              <Icon className="!h-[17px] !w-[17px]" />
+              {label}
+            </a>
+          ))}
+          <LanguageSwitch languages={languages} />
+        </nav>
+
+        <button
+          ref={buttonRef}
+          type="button"
+          aria-expanded={open}
+          aria-controls="home-menu"
+          onClick={() => setOpen((v) => !v)}
+          className="inline-flex min-h-11 items-center gap-[7px] rounded-pill border-[1.5px] border-rule-strong bg-white px-4 font-display text-[13px] font-bold uppercase tracking-[0.1em] text-ink lg:hidden"
+        >
+          <svg viewBox="0 0 18 18" aria-hidden="true" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+            {open ? <path d="M4 4l10 10M14 4 4 14" /> : <path d="M2.5 5.5h13M2.5 9h13M2.5 12.5h13" />}
+          </svg>
+          {open ? header.menuClose : header.menu}
+        </button>
+      </div>
+
+      {open && (
+        <nav
+          id="home-menu"
+          aria-label={common.primaryNav}
+          className="absolute inset-x-0 top-full z-20 mt-3 flex flex-col gap-1 rounded-[28px] border border-rule-strong bg-white p-3 lg:hidden"
+        >
+          {items.map(({ id, label, href, Icon }) => (
+            <a key={id} href={href} onClick={() => setOpen(false)} className={`${linkClass} px-4`}>
+              <Icon className="!h-[17px] !w-[17px]" />
+              {label}
+            </a>
+          ))}
+          <div className="px-2 pt-1">
+            <LanguageSwitch languages={languages} />
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}
+
+function LanguageSwitch({
+  languages,
+}: {
+  languages: { code: string; current: boolean; href: string; lang: string; aria: string }[];
+}) {
+  return (
+    <div className="inline-flex items-center rounded-pill border border-rule-strong px-1 font-display text-[13px] font-bold uppercase tracking-[0.1em]">
+      {languages.map((l, i) => (
+        <span key={l.code} className="inline-flex items-center">
+          {i > 0 && (
+            <span aria-hidden="true" className="text-muted">
+              /
+            </span>
+          )}
+          {l.current ? (
+            <span aria-current="true" className="inline-flex min-h-11 items-center px-[7px] text-ink">
+              {l.code}
+            </span>
+          ) : (
+            <Link href={l.href} hrefLang={l.lang} lang={l.lang} aria-label={l.aria} data-sound="open" className="inline-flex min-h-11 items-center px-[7px] text-muted hover:text-ink focus-visible:text-ink">
+              {l.code}
+            </Link>
+          )}
+        </span>
+      ))}
+    </div>
+  );
+}

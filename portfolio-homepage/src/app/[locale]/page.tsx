@@ -7,10 +7,14 @@ import ClientLogos from "@/components/ClientLogos";
 import ContactSection from "@/components/ContactSection";
 import PartnersSection from "@/components/PartnersSection";
 import Footer from "@/components/Footer";
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import MindTabs from "@/components/MindTabs";
 import Reveal from "@/components/Reveal";
+import Hero from "@/components/home/Hero";
+import HomeShell from "@/components/home/HomeShell";
+import Intro from "@/components/home/Intro";
+import IntroScript from "@/components/home/IntroScript";
+import Services from "@/components/home/Services";
+import SiteHeader from "@/components/home/SiteHeader";
+import Stats from "@/components/home/Stats";
 import { isLocale, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { homePath } from "@/i18n/paths";
@@ -43,39 +47,43 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
+      {/* Decides before the first paint whether the intro plays (first visit
+          of a session, no reduced motion); see IntroScript.tsx. */}
+      <IntroScript />
       <JsonLd data={homeJsonLd(locale, t, other)} />
-      <Header
-        animateLogo
-        locale={locale}
-        copy={{ header: t.header, common: t.common, site: t.site }}
-        switchHref={homePath(other)}
-      />
-      <main className="px-gutter pt-6 pb-24">
-        {/* Hero plays its own bespoke load-in sequence (logo -> line ->
-            headline/subhead/buttons) and is visible on first paint, so it
-            isn't wrapped in the generic scroll Reveal below. */}
-        <Hero copy={t.hero} />
-        <Reveal>
-          <ClientLogos copy={t.clients} />
-        </Reveal>
-        <Reveal>
-          <MindTabs locale={locale} copy={t.mindTabs} />
-        </Reveal>
-        <Reveal>
-          <CaseStudyCards locale={locale} copy={t.caseStudies} />
-        </Reveal>
-        <Reveal>
-          <AboutSection locale={locale} copy={{ about: t.about, whatIDo: t.whatIDo, process: t.process, aiProcess: t.aiProcess }} />
-        </Reveal>
-        <Reveal>
-          <ContactSection copy={t.contact} />
-        </Reveal>
-        <Reveal>
-          <PartnersSection copy={t.partners} />
-        </Reveal>
-      </main>
-      <Footer copy={{ footer: t.footer, site: t.site }} />
-      <BackToTop label={t.common.backToTop} />
+      <Intro copy={t.intro} />
+      <div id="home-content">
+        <HomeShell>
+          <SiteHeader locale={locale} copy={{ header: t.header, common: t.common }} switchHref={homePath(other)} />
+          <main id="main" tabIndex={-1} className="flex flex-col gap-[clamp(72px,6.67vw,96px)] outline-none">
+            <div className="flex flex-col gap-10">
+              <Hero copy={t.hero} />
+              <Services copy={t.hero} />
+              <Stats copy={t.hero} />
+            </div>
+            {/* The sections below are still the previous design until phase 2. */}
+            <div className="intro-stage" style={{ "--stage-delay": ".8s" } as React.CSSProperties}>
+              <Reveal>
+                <CaseStudyCards locale={locale} copy={t.caseStudies} />
+              </Reveal>
+              <Reveal>
+                <ClientLogos copy={t.clients} />
+              </Reveal>
+              <Reveal>
+                <AboutSection locale={locale} copy={{ about: t.about, whatIDo: t.whatIDo, process: t.process, aiProcess: t.aiProcess }} />
+              </Reveal>
+              <Reveal>
+                <ContactSection copy={t.contact} />
+              </Reveal>
+              <Reveal>
+                <PartnersSection copy={t.partners} />
+              </Reveal>
+            </div>
+          </main>
+        </HomeShell>
+        <Footer copy={{ footer: t.footer, site: t.site }} />
+        <BackToTop label={t.common.backToTop} />
+      </div>
     </>
   );
 }
