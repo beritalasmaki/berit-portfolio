@@ -108,9 +108,9 @@ export const en = {
     ],
     statsLabel: "Experience in numbers",
     stats: [
-      { value: "10", label: "Years in design" },
-      { value: "10", label: "Clients" },
-      { value: "25+", label: "Projects" },
+      { value: "10", label: "years in design" },
+      { value: "10", label: "clients" },
+      { value: "25+", label: "projects" },
     ],
   },
 

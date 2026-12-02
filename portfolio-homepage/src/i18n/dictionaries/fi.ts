@@ -109,9 +109,9 @@ export const fi: Dictionary = {
     ],
     statsLabel: "Kokemus numeroina",
     stats: [
-      { value: "10", label: "Vuotta suunnittelussa" },
-      { value: "10", label: "Asiakasta" },
-      { value: "25+", label: "Projektia" },
+      { value: "10", label: "vuotta suunnittelussa" },
+      { value: "10", label: "asiakasta" },
+      { value: "25+", label: "projektia" },
     ],
   },
 

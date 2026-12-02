@@ -58,6 +58,46 @@ export default function Stats({ copy, compact = false }: { copy: Dictionary["her
     };
   }, [stats]);
 
+  if (compact) {
+    // Old-site style: one running line, numbers in accent-dark, labels in
+    // ink, small decorative dots between items; wraps between items.
+    return (
+      <section aria-label={copy.statsLabel}>
+        <ul className="m-0 flex list-none flex-wrap items-center gap-x-3 gap-y-1 p-0 font-display text-[16px] font-semibold leading-[24px] text-ink lg:text-[18px]">
+          {stats.map((stat, i) => {
+            const p = parse(stat.value);
+            const rolling = values !== null && p !== null;
+            const places = p ? String(p.target).length : 0;
+            return (
+              <li key={stat.label} className="flex items-center gap-3">
+                {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent" />}
+                <span className="whitespace-nowrap">
+                  <span className="tabular-nums text-accent-dark">
+                    <span className="sr-only">{stat.value}</span>
+                    {rolling ? (
+                      <span aria-hidden="true" className="inline-flex select-none items-center" style={{ opacity: ease(Math.min(progress[i] / 0.6, 1)) }}>
+                        {p.prefix}
+                        {Array.from({ length: places }, (_, k) => places - 1 - k).map((place) => (
+                          <Fragment key={place}>
+                            <Digit value={values[i]} place={place} />
+                          </Fragment>
+                        ))}
+                        {p.suffix}
+                      </span>
+                    ) : (
+                      <span aria-hidden="true">{stat.value}</span>
+                    )}
+                  </span>{" "}
+                  {stat.label}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    );
+  }
+
   return (
     <section aria-label={copy.statsLabel} className={compact ? undefined : "intro-stage"} style={compact ? undefined : ({ "--stage-delay": ".7s" } as React.CSSProperties)}>
       <ul className={`m-0 grid list-none p-0 ${compact ? "grid-cols-3 gap-x-4 border-t border-rule-strong pt-5" : "grid-cols-2 gap-x-4 gap-y-6 pt-6 lg:grid-cols-3 lg:gap-8"}`}>
