@@ -3,6 +3,7 @@ import Link from "next/link";
 import CaseStudyThumbnail from "@/components/case-study/CaseStudyThumbnail";
 import { getCaseStudies } from "@/data/case-studies";
 import { caseStudyPath } from "@/data/case-studies/slugs";
+import { workPath } from "@/i18n/paths";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
@@ -108,6 +109,17 @@ export default function CaseStudyCards({ locale, copy }: { locale: Locale; copy:
             </h3>
             <p className="m-0 text-body-lg text-body max-w-prose">{copy.designSystem.description}</p>
             <div className="flex flex-wrap gap-x-8 gap-y-4">
+              {/* The use case is an internal page, so it is a normal link in
+                  the same tab. The page is English only for now, so the Finnish
+                  row points to the English address too. */}
+              <Link
+                href={workPath("en", "design-system")}
+                data-sound="open"
+                className="text-nav font-semibold text-ink border-b border-accent pb-2 whitespace-nowrap transition-[border-color] duration-200 ease-linear hover:border-accent-dark focus-visible:border-accent-dark"
+              >
+                {copy.designSystem.useCaseLabel}
+                <span aria-hidden="true"> →</span>
+              </Link>
               {[
                 { href: designSystemUrl, label: copy.designSystem.siteLabel },
                 { href: figmaUiKitUrl, label: copy.designSystem.figmaLabel },

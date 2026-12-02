@@ -4,7 +4,7 @@ import { caseStudyPath } from "@/data/case-studies/slugs";
 import { getPosts, getTranslation } from "@/data/blog";
 import { siteUrl } from "@/data/site";
 import { htmlLang, locales, type Locale } from "@/i18n/config";
-import { absoluteUrl, blogPath, homePath, postPath } from "@/i18n/paths";
+import { absoluteUrl, blogPath, homePath, postPath, workPath } from "@/i18n/paths";
 
 type Entry = MetadataRoute.Sitemap[number];
 
@@ -53,5 +53,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...home, ...blog, ...caseStudies, ...posts];
+  // The design system use case is its own page (English only for now).
+  const designSystem = entry({ en: workPath("en", "design-system") }, { changeFrequency: "yearly", priority: 0.8 });
+
+  return [...home, ...blog, ...caseStudies, ...designSystem, ...posts];
 }
