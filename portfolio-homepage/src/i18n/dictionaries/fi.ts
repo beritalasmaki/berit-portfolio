@@ -25,17 +25,17 @@ export const fi: Dictionary = {
     home: {
       title: "UX-suunnittelija Suomessa | Berit Alasmäki",
       description:
-        "Berit Alasmäki on Suomessa työskentelevä senior UX- ja UI/UX-suunnittelija, jolla on yli 10 vuoden kokemus asiantuntijatyökaluista, julkisen sektorin palveluista, palvelumuotoilusta ja design systemeistä. Tutustu valittuihin asiakasprojekteihin.",
+        "Berit Alasmäki on senior UX- ja käyttöliittymäsuunnittelija, jolla on yli kymmenen vuoden kokemus asiantuntijatyökaluista, julkisen sektorin palveluista, palvelumuotoilusta ja design systemeistä. Tutustu valittuihin töihin.",
     },
     blog: {
       title: "Blogi",
       description:
-        "Kirjoituksia UX-suunnittelusta, tuotesuunnittelusta ja tekoälyn tuomisesta organisaatioihin kymmenen vuoden suunnittelutyön pohjalta.",
+        "Kirjoituksia UX-suunnittelusta, tuotesuunnittelusta ja tekoälyn käyttöönotosta organisaatioissa. Aiheet nousevat kymmenen vuoden suunnittelutyöstä.",
     },
     jsonLd: {
       jobTitle: "Senior UX- ja tuotesuunnittelija",
       description:
-        "Suomessa työskentelevä senior UX- ja UI/UX-suunnittelija, jolla on yli kymmenen vuoden kokemus asiantuntijatyökalujen, julkisen sektorin palveluiden ja design systemien suunnittelusta.",
+        "Senior UX- ja käyttöliittymäsuunnittelija, jolla on yli kymmenen vuoden kokemus asiantuntijatyökaluista, julkisen sektorin palveluista ja design systemeistä.",
       knowsAbout: [
         "UX-suunnittelu",
         "UI-suunnittelu",
@@ -87,8 +87,8 @@ export const fi: Dictionary = {
     photoAlt: "Berit Alasmäki",
     // TODO(review): new FI strings
     greeting: "Moi! Olen Berit.",
-    headline: "Huolellista suunnittelua niille, jotka käyttävät, rahoittavat ja rakentavat tuotetta.",
-    lead: "Olen senior-suunnittelija, jolla on 10 vuoden kokemus B2B-, teollisuus- ja julkisen sektorin tuotteista. Vien varhaiset ideat ensimmäiseen julkaisuun, rakennan design systemejä, joita tiimit oikeasti käyttävät, ja teen tiivistä yhteistyötä kehittäjien kanssa, jotta mikään ei katoa luovutuksessa.",
+    headline: "Suunnittelua, joka toimii käyttäjälle, tilaajalle ja toteuttajalle.",
+    lead: "Olen senior-suunnittelija ja olen tehnyt kymmenen vuoden ajan B2B-, teollisuus- ja julkisen sektorin tuotteita. Muotoilen ideoista ensimmäisen julkaistavan version, rakennan design systemejä, jotka tiimit oikeasti ottavat käyttöön, ja työskentelen kehittäjien rinnalla, jotta suunnitelmat toteutuvat sellaisina kuin ne on tarkoitettu.",
     links: {
       label: "Löydät minut verkosta",
       linkedin: "LinkedIn",
@@ -97,15 +97,15 @@ export const fi: Dictionary = {
       opensNewTab: "(avautuu uuteen välilehteen)",
     },
     animation: {
-      alt: "Viivapiirros, jossa Berit kirjoittaa vihkoonsa, nostaa katseensa miettimään ja saa idean.",
+      alt: "Viivapiirros, jossa Berit kirjoittaa vihkoonsa, nostaa katseensa ja keksii idean.",
       pause: "Pysäytä animaatio",
       play: "Toista animaatio",
     },
     servicesLabel: "Mitä teen",
     services: [
-      { eyebrow: "Tuotteet nollasta ykköseen", title: "Ideasta ensimmäiseen julkaisuun", body: "Varhaisesta ideasta syntyy ensimmäinen julkaisu, joka ratkaisee ydinongelman." },
-      { eyebrow: "Design systemit", title: "Rakennettu sen varaan, mikä toimii", body: "Syntyvät organisaation nykyisistä lähtökohdista, ja monet tiimit pysyvät samalla linjalla." },
-      { eyebrow: "DesignOps", title: "Suunnittelu ja kehitys samassa tahdissa", body: "Työkalut, luovutus ja työtavat, joiden varassa tiimi saa työt maaliin." },
+      { eyebrow: "Uudet tuotteet", title: "Ideasta ensimmäiseen julkaisuun", body: "Rajaan idean ensimmäiseksi versioksi, joka ratkaisee tärkeimmän ongelman." },
+      { eyebrow: "Design systemit", title: "Nykyisen päälle rakennettu", body: "Lähden liikkeelle siitä, mitä organisaatiolla on jo, jotta usean tiimin työ pysyy yhtenäisenä." },
+      { eyebrow: "DesignOps", title: "Suunnittelu ja kehitys samaan tahtiin", body: "Työkalut, työtavat ja suunnitelmien siirto kehitykseen, jotta tiimi saa valmista aikaan." },
     ],
     statsLabel: "Kokemus numeroina",
     stats: [
@@ -127,7 +127,7 @@ export const fi: Dictionary = {
   },
 
   clients: {
-    heading: "Organisaatiot, joiden kanssa olen työskennellyt",
+    heading: "Organisaatioita, joiden kanssa olen työskennellyt",
   },
 
   mindTabs: {
@@ -153,7 +153,7 @@ export const fi: Dictionary = {
       },
       {
         question: "Mistä tiedän, että suunnitelma on valmis toteutettavaksi?",
-        body: "Julkaisen mieluummin jotain, opin todellisesta palautteesta ja parannan sitä sen sijaan, että viilaisin liian pitkään ensimmäistä versiota, jota kukaan ei ole vielä testannut.",
+        body: "Julkaisen mieluummin jotain jo ajoissa, opin oikeasta palautteesta ja parannan työtä sen pohjalta. Ensimmäistä versiota ei kannata viilata liian pitkään, jos kukaan ei ole vielä testannut sitä.",
         highlight:
           "Yliopiston digitaalinen portaali julkaistiin ensimmäisenä versiona ja kehittyi sen jälkeen jatkuvasti todellisen käytön perusteella.",
         linkLabel: "Lue asiakasprojekti: yliopiston digitaalinen perehdytys →",
@@ -251,7 +251,7 @@ export const fi: Dictionary = {
       },
       {
         title: "Fasilitointi ja yhteissuunnittelu",
-        body: "Fasilitoin työpajoja, joissa käyttäjät, sidosryhmät ja kehittäjät pääsevät samaan pöytään: nykyisten kipupisteiden kartoituksesta tulevien ratkaisujen yhteissuunnitteluun.",
+        body: "Fasilitoin työpajoja, joissa käyttäjät, sidosryhmät ja kehittäjät pääsevät samaan pöytään: nykyisten ongelmakohtien kartoituksesta tulevan ratkaisun yhteissuunnitteluun.",
       },
       {
         title: "Suunnittelu ja mittaaminen",
@@ -292,7 +292,7 @@ export const fi: Dictionary = {
       research: {
         name: "Tutkimus",
         block: "Tutkimus",
-        when: "Kun työskentelen uudella alalla tai ongelma on hankala. Puhun oikeiden käyttäjien kanssa, katselen ympärilleni ja selvitän, mikä oikeasti kaipaa ratkaisua.",
+        when: "Kun työskentelen uudella alalla tai ongelma on hankala. Puhun oikeiden käyttäjien kanssa, tutustun toimintaympäristöön ja selvitän, mikä oikeasti kaipaa ratkaisua.",
         skip: "Ongelma on jo hyvin ymmärretty tai meidän on edettävä nopeasti ja opittava oikeasta julkaisusta.",
       },
       discovery: {
@@ -334,7 +334,7 @@ export const fi: Dictionary = {
       handoff: {
         name: "Luovutus kehitykseen",
         block: "Luovutus",
-        when: "Kirjaan ylös tarkasti, mitä pitää rakentaa, ja teen tiivistä yhteistyötä kehittäjien kanssa, jotta mikään ei katoa matkalla.",
+        when: "Kirjaan tarkasti, mitä pitää rakentaa, ja teen kehittäjien kanssa läheistä yhteistyötä, jotta tärkeät asiat eivät unohdu.",
         skip: "Rakennan sen itse tai työskentelen jo rinnakkain kehittäjän kanssa.",
       },
       ship: {
@@ -358,7 +358,7 @@ export const fi: Dictionary = {
       tokens: {
         name: "Tokenit ja järjestelmät",
         block: "Tokenit & järjestelmät",
-        when: "Pystytän rakennuspalikat ja säännöt (komponentit ja design tokenit), joita koko tiimi voi käyttää uudelleen, sekä niihin kuuluvan dokumentaation.",
+        when: "Teen koko tiimin käyttöön yhteiset rakennuspalikat ja säännöt (komponentit ja design tokenit) sekä niiden dokumentaation.",
         skip: "Kyseessä on kertaluonteinen projekti, jonka ei tarvitse kasvaa eikä tulla uudelleen käytetyksi.",
       },
     },
@@ -367,7 +367,7 @@ export const fi: Dictionary = {
   aiProcess: {
     kicker: "Lähtökohta · Ensimmäinen versio",
     heading: "Näin prosessini kulkee tekoälyn kanssa",
-    body: "Käytän tekoälyä luonnosteluun ja tarkistamiseen, en päättämiseen. Projektin konteksti kirjoitetaan ensin ylös, jotta tekoäly toimii faktojen eikä arvausten pohjalta, ja oikeat ihmiset testaavat. Asiakasprojekteissa käytän tekoälyä vain silloin, kun asiakas on sen sallinut.",
+    body: "Käytän tekoälyä apuna luonnostelussa ja tarkistuksessa, mutta päätökset teen itse. Kirjoitan projektin taustat ensin ylös, jotta tekoäly pohjaa vastauksensa tosiasioihin eikä arvauksiin, ja oikeat ihmiset testaavat lopputuloksen. Asiakasprojekteissa käytän tekoälyä vain, jos asiakas on sallinut sen.",
     linkLabel: "Lue, miten työskentelen tekoälyn kanssa →",
   },
 
@@ -426,9 +426,9 @@ export const fi: Dictionary = {
     label: "Toimintatapani", // TODO(review)
     title: "Visiosta MVP:hen", // TODO(review)
     steps: [
-      { title: "Tavoitetila (visio)", body: "Tutkitaan ongelmaa ilman nykyhetken rajoitteita. Se näyttää suunnan ja saa tiimin sitoutumaan siihen." }, // TODO(review)
-      { title: "Realistinen parannus", body: "Mahtuu nykyisiin rajoihin ja kestää myös tulevaisuudessa. Etsimme yhdessä kohdan, jossa pieni lisäpanos tuottaa eniten arvoa." }, // TODO(review)
-      { title: "Ensimmäinen julkaisu (MVP)", body: "Rajaus tehdään kehittäjien ja tuoteomistajan kanssa. Julkaisu ratkaisee ydinongelman." }, // TODO(review)
+      { title: "Tavoitetila (visio)", body: "Tarkastelen ongelmaa ilman nykyisiä rajoja. Visio näyttää suunnan ja antaa tiimille yhteisen tavoitteen." }, // TODO(review)
+      { title: "Realistinen parannus", body: "Toteutuu nykyisissä rajoissa ja kestää myös myöhemmin. Etsimme yhdessä kohdan, jossa pieni ponnistus tuottaa eniten." }, // TODO(review)
+      { title: "Ensimmäinen julkaisu (MVP)", body: "Rajaan sen yhdessä kehittäjien ja tuoteomistajan kanssa. Se ratkaisee tärkeimmän ongelman." }, // TODO(review)
     ],
     loopAlt: "Oppimissykli, jossa on viisi vaihetta: tutkiminen, määrittely, ideointi, kokeilu ja oppiminen. Vaiheet kiertävät käyttäjän, liiketoiminnan ja kehityksen yhteistä aluetta.", // TODO(review)
     loopStages: ["Tutki", "Määrittele", "Ideoi", "Kokeile", "Opi"], // TODO(review)
@@ -437,23 +437,23 @@ export const fi: Dictionary = {
     loopPause: "Pysäytä animaatio", // TODO(review)
     loopPlay: "Käynnistä animaatio", // TODO(review)
     loopNotes: [
-      "Puhu käyttäjien kanssa, tutki toimintaympäristöä ja selvitä, mikä oikeasti pitää ratkaista.", // TODO(review)
-      "Valitse ratkaisemisen arvoinen ongelma ja sovi, miltä onnistuminen näyttää.", // TODO(review)
-      "Selvitä vaihtoehtoja yhdessä kehittäjien ja liiketoiminnan kanssa, ennen kuin valitset yhden.", // TODO(review)
-      "Rakenna pienin testattavissa oleva kokonaisuus ja vie se oikeiden ihmisten eteen.", // TODO(review)
+      "Keskustele käyttäjien kanssa, tutustu toimintaympäristöön ja selvitä, mitä oikeasti pitää ratkaista.", // TODO(review)
+      "Valitse ongelma, jonka ratkaiseminen kannattaa, ja sovi, mistä onnistumisen tunnistaa.", // TODO(review)
+      "Keksi vaihtoehtoja yhdessä kehittäjien ja liiketoiminnan kanssa, ennen kuin valitset yhden.", // TODO(review)
+      "Tee pienin mahdollinen versio, jota voi testata, ja anna se oikeiden ihmisten käyttöön.", // TODO(review)
       "Katso, mikä toimi ja mikä ei, ja päätä, mitä kokeillaan seuraavaksi.", // TODO(review)
     ],
-    loopTitle: "Kehitystyö ei ole suora viiva, jolla on loppu, vaan oppimissykli.", // TODO(review)
-    loopBody: "Jokainen kierros opettaa tiimille jotain uutta ja osoittaa, mitä kokeilla seuraavaksi. Kierros lasketaan vasta, kun se toimii samaan aikaan käyttäjälle, liiketoiminnalle ja kehitykselle.", // TODO(review)
+    loopTitle: "Kehitys ei ole suora viiva, jolla on loppu. Se on oppimissykli.", // TODO(review)
+    loopBody: "Jokainen kierros opettaa tiimille jotain uutta ja näyttää, mitä kokeilla seuraavaksi. Kierros on onnistunut vasta, kun tulos toimii samaan aikaan käyttäjille, liiketoiminnalle ja kehitykselle.", // TODO(review)
     lenses: [
-      { label: "Käyttäjä", question: "Ratkaiseeko se oikean ongelman niille, jotka sitä käyttävät?" }, // TODO(review)
-      { label: "Kehitys", question: "Onko sen mahdollista rakentaa, ylläpitää ja laajentaa?" }, // TODO(review)
-      { label: "Liiketoiminta", question: "Liikuttaako se tuloksia, joilla on merkitystä?" }, // TODO(review)
+      { label: "Käyttäjä", question: "Ratkaistaanko käyttäjien oikea ongelma?" }, // TODO(review)
+      { label: "Kehitys", question: "Voiko tuotteen rakentaa, ylläpitää ja kehittää eteenpäin?" }, // TODO(review)
+      { label: "Liiketoiminta", question: "Vaikuttaako tuote tuloksiin, joilla on merkitystä?" }, // TODO(review)
     ],
   },
   contactHome: {
     heading: ["Rakennatko jotain uutta?", "Puhutaan."], // TODO(review)
-    lead: "Aloitatko jotain uutta vai kasvatatko design systemiä ja tiimisi työtapoja? Puhutaan.", // TODO(review)
+    lead: "Olitpa aloittamassa jotain uutta tai kehittämässä design systemiä ja tiimisi työtapoja, kerro minulle. Puhutaan.", // TODO(review)
     email: "Lähetä sähköpostia", // TODO(review)
     linkedin: "LinkedIn",
     opensNewTab: "(avautuu uuteen välilehteen)", // TODO(review)
@@ -462,16 +462,16 @@ export const fi: Dictionary = {
 
   aboutPage: {
     meta: {
-      title: "Tietoa Berit Alasmäestä | Senior UX- ja tuotesuunnittelija", // TODO(review)
+      title: "Minusta | Berit Alasmäki, senior UX- ja tuotesuunnittelija", // TODO(review)
       description:
-        "Tuotesuunnittelija, jolla on yli 10 vuoden kokemus monimutkaisten digitaalisten tuotteiden viemisestä nollasta ykköseen ja niiden taustalla olevien järjestelmien skaalaamisesta. Kokemus, koulutus, osaaminen ja työtapani.", // TODO(review)
+        "Tuotesuunnittelija, jolla on yli kymmenen vuoden kokemus monimutkaisista digitaalisista tuotteista ja niiden pohjana olevista järjestelmistä. Kokemus, koulutus, osaaminen ja työtapani.", // TODO(review)
     },
     title: "Minusta", // TODO(review)
-    portraitAlt: "Muotokuva Berit Alasmäestä oranssia seinää vasten.", // TODO(review)
-    lead: "Olen tuotesuunnittelija, jolla on yli 10 vuoden kokemus monimutkaisten digitaalisten tuotteiden viemisestä nollasta ykköseen ja niiden taustalla olevien järjestelmien skaalaamisesta.", // TODO(review)
+    portraitAlt: "Berit Alasmäen muotokuva oranssia seinää vasten.", // TODO(review)
+    lead: "Olen tuotesuunnittelija ja suunnitellut yli kymmenen vuoden ajan monimutkaisia digitaalisia tuotteita ja niiden pohjana olevia järjestelmiä.", // TODO(review)
     paragraphs: [
-      "Työni painottuu teollisuuteen, julkiseen sektoriin, koulutukseen ja ympäristödataan. Olen usein ainoa suunnittelija, joka vastaa tuotteen suunnasta, UX-arkkitehtuurista ja yhteydestä kehitykseen. Olen tottunut astumaan epäselviin ongelmiin yhdessä alan asiantuntijoiden ja kehittäjien kanssa, määrittelemään, mitä oikeasti pitää rakentaa, ja toimittamaan toimivaa koodia tiimin rinnalla.", // TODO(review)
-      "Yksittäisiä ominaisuuksia enemmän keskityn perustaan, jonka varaan tuotteet rakentuvat ja skaalautuvat: design systemeihin, tiimien väliseen työskentelyyn ja yhteisiin standardeihin, jotka pitävät suunnittelun ja kehityksen samalla linjalla monimutkaisuuden kasvaessa.", // TODO(review)
+      "Suurin osa töistäni on ollut teollisuuden, julkisen sektorin, koulutuksen ja ympäristödatan parissa. Olen usein ollut projektin ainoa suunnittelija ja vastannut tuotteen suunnasta, UX-rakenteesta ja siitä, että suunnitelmat siirtyvät kehitykseen. Epäselvät tilanteetkin ovat tuttuja: selvitän asiantuntijoiden ja kehittäjien kanssa, mitä oikeasti pitää rakentaa, ja teen tiimin rinnalla toimivaa koodia.", // TODO(review)
+      "Yksittäisiä ominaisuuksia enemmän minua kiinnostaa perusta, jonka varaan tuotteet kasvavat: design systemit, tiimien välinen yhteistyö ja yhteiset käytännöt, jotka pitävät suunnittelun ja kehityksen samalla linjalla tuotteen monimutkaistuessa.", // TODO(review)
     ],
     facts: {
       location: { label: "Sijainti", lines: ["Etänä: mistä tahansa", "Paikan päällä: Helsinki"] }, // TODO(review)
@@ -485,19 +485,19 @@ export const fi: Dictionary = {
           company: "Gofore Oyj",
           years: "2018–2026",
           role: "Senior UX -suunnittelija / tuotesuunnittelija, konsultti", // TODO(review)
-          summary: "Suunnittelin käyttöliittymiä ja käyttökokemuksia yli 25 digitaalisessa palveluhankkeessa, skaalasin design systemejä ja toin tekoälytyökalut osaksi suunnittelun työnkulkuja.", // TODO(review)
+          summary: "Suunnittelin käyttöliittymiä ja käyttökokemuksia yli 25 digitaalisessa palveluhankkeessa, laajensin design systemejä ja otin tekoälytyökalut osaksi suunnittelutyötä.", // TODO(review)
         },
         {
           company: "Leadin",
           years: "2017",
           role: "Front-end-kehittäjä / UX-suunnittelija, konsultti", // TODO(review)
-          summary: "Yhdistin käyttöliittymäsuunnittelun ja front-end-toteutuksen ja rakensin koodia ymmärtävän tavan työskennellä kehittäjien kanssa.", // TODO(review)
+          summary: "Yhdistin käyttöliittymäsuunnittelun ja front-end-toteutuksen ja opin työskentelemään kehittäjien kanssa koodi mielessä.", // TODO(review)
         },
         {
           company: "Xoop Oy",
           years: "2012–2016",
           role: "Suunnittelu, markkinointi ja tuotekehitys", // TODO(review)
-          summary: "Käyttöliittymäsuunnittelua, brändäystä ja digitaalista markkinointia nopeasti etenevässä startup-yrityksessä. Sain pohjan nopealle prototypoinnille ja tuotteen toimittamiselle alusta loppuun.", // TODO(review)
+          summary: "Käyttöliittymäsuunnittelua, brändäystä ja digitaalista markkinointia nopeasti kasvavassa startup-yrityksessä. Sain pohjan nopeaan prototypointiin ja tuotteiden viemiseen valmiiksi alusta loppuun.", // TODO(review)
         },
       ],
     },
@@ -532,27 +532,27 @@ export const fi: Dictionary = {
     aboutMe: {
       title: "Lisää minusta", // TODO(review)
       paragraphs: [
-        "Kasvoin pienellä paikkakunnalla Suomessa enkä koskaan odottanut päätyväni teknologia-alalle, saati suunnittelijaksi. Opiskelin tietotekniikkaa ja verkkokehitystä, mutta todellinen alku suunnittelussa tapahtui melkein vahingossa: ystäväni otti minut mukaan startup-yritykseensä jo lukioaikana, ja siellä sain ensimmäisen käytännön kokemukseni sekä suunnittelutyökaluista että koodista. Molemmat ovat kiinnostaneet minua siitä lähtien.", // TODO(review)
-        "Kymmenen vuotta suunnittelussa, joista yhdeksän konsulttina, on opettanut minut liikkumaan hyvin erilaisten maailmojen välillä: julkisen sektorin alustoilla, teollisuuden työkaluissa ja ympäristödatajärjestelmissä, usein huoneen ainoana suunnittelijana. Olen työskennellyt yli 25 projektissa, ja jokainen on muokannut tapaani tehdä työtä. Sellainen työ saa välittämään työnsä laadusta, koska kukaan muu ei välttämättä huomaa sitä, minkä itse ohittaa.", // TODO(review)
-        "Arvostan laadukasta työtä, selkeää suuntaa ja toimivaa yhteistyötä. Sen sijaan että murehtisin, miten tekoäly muuttaa suunnittelua, toimin käytännönläheisesti: käytän työkaluja, jotka ovat järkeviä, kehitän prosessiani jatkuvasti ja rakennan edelleen toimivia tuotekokemuksia.", // TODO(review)
+        "Kasvoin pienellä paikkakunnalla Suomessa enkä koskaan kuvitellut päätyväni teknologia-alalle, saati suunnittelijaksi. Opiskelin tietotekniikkaa ja verkkokehitystä, mutta alkuni suunnittelussa oli melkein vahinko: ystäväni pyysi minut mukaan startup-yritykseensä vielä lukiossa, ja siellä pääsin ensimmäistä kertaa tekemään sekä suunnittelutyökaluilla että koodilla. Molemmat ovat kiinnostaneet minua siitä asti.", // TODO(review)
+        "Kymmenen vuotta suunnittelussa, yhdeksän niistä konsulttina, on opettanut minut pärjäämään hyvin erilaisissa ympäristöissä: julkisen sektorin alustoilla, teollisuuden työkaluissa ja ympäristödatajärjestelmissä, usein ainoana suunnittelijana. Olen ollut mukana yli 25 projektissa, ja jokainen on muovannut tapaani tehdä työtä. Siinä oppii huolehtimaan omasta jäljestään, sillä virheet, jotka itse ohittaa, eivät välttämättä jää kenenkään muun kiinni.", // TODO(review)
+        "Arvostan hyvää työnjälkeä, selkeää suuntaa ja toimivaa yhteistyötä. En jää murehtimaan, miten tekoäly muuttaa suunnittelua, vaan toimin käytännönläheisesti: käytän työkaluja, joista on hyötyä, kehitän työtapojani koko ajan ja rakennan edelleen toimivia tuotteita.", // TODO(review)
       ],
       linkedin: "Ota yhteyttä LinkedInissä", // TODO(review)
     },
     /** Vain puhelimessa: kaksi uusinta kirjoitusta pyöreinä linkkeinä. */
     think: {
       title: "Näin ajattelen", // TODO(review)
-      subtitle: "Muistiinpanoja design systemeistä, tekoälystä ja siitä, miten tiimit rakentavat tuotteita.", // TODO(review)
+      subtitle: "Kirjoituksia design systemeistä, tekoälystä ja siitä, miten tiimit rakentavat tuotteita.", // TODO(review)
       allPosts: "Kaikki kirjoitukset", // TODO(review)
     },
     working: {
       title: "Yhteistyö kanssani", // TODO(review)
-      subtitle: "Millaista kanssani on tehdä töitä.", // TODO(review)
+      subtitle: "Millaista kanssani on työskennellä.", // TODO(review)
       rows: [
-        { title: "Sanon vastaan tarvittaessa, kunnioittavasti.", body: "Jos jokin ei toimi käyttäjille tai kehittäjille, sanon sen ajoissa. Perustelen aina syyn enkä vain kerro mielipidettäni." }, // TODO(review)
-        { title: "Keitän kahvit ja tuon naposteltavaa.", body: "Hyvä työ syntyy hyvässä mielialassa. Pidän ilmapiirin kevyenä myös kiireisinä aikoina." }, // TODO(review)
-        { title: "Huomaan yksityiskohdat, joilla on merkitystä.", body: "Kaikki yksityiskohdat eivät vaadi huomiota, mutta ne, jotka vaikuttavat luottamukseen tai käytettävyyteen, saavat aina huomioni." }, // TODO(review)
-        { title: "Pyydän palautetta ajoissa, en vasta lopussa.", body: "Näytän mieluummin keskeneräisen version ajoissa kuin viimeistellyn liian myöhään muutettavaksi." }, // TODO(review)
-        { title: "Puhun sekä käyttäjän että tuotetta rakentavan kehittäjän puolesta.", body: "Hyvän suunnittelun pitää toimia sekä käyttäjälle että rakentajalle. Yritän olla unohtamatta kumpaakaan." }, // TODO(review)
+        { title: "Sanon vastaan tarvittaessa, kunnioittavasti.", body: "Jos jokin ei toimi käyttäjille tai kehittäjille, sanon sen ajoissa. Perustelen aina, enkä vain kerro mielipidettäni." }, // TODO(review)
+        { title: "Keitän kahvit ja tuon mukanani naposteltavaa.", body: "Hyvä työ syntyy hyvässä ilmapiirissä. Pidän tunnelman kevyenä kiireenkin keskellä." }, // TODO(review)
+        { title: "Huomaan yksityiskohdat, joilla on merkitystä.", body: "Kaikkiin yksityiskohtiin ei tarvitse takertua, mutta luottamukseen ja käytettävyyteen vaikuttavat huomaan aina." }, // TODO(review)
+        { title: "Pyydän palautetta jo alussa, en vasta lopussa.", body: "Näytän mieluummin keskeneräisen version ajoissa kuin viimeistellyn liian myöhään, kun mitään ei enää voi muuttaa." }, // TODO(review)
+        { title: "Puolustan sekä käyttäjää että tuotetta rakentavaa kehittäjää.", body: "Hyvän suunnittelun pitää toimia sekä käyttäjälle että toteuttajalle. Yritän pitää molemmat mielessä." }, // TODO(review)
       ],
     },
   },
@@ -586,11 +586,11 @@ export const fi: Dictionary = {
       tldr: "Lyhyesti",
       background: "Tausta",
       problem: "Haaste",
-      constraints: "Mikä teki siitä vaikeaa",
+      constraints: "Miksi se oli vaikeaa",
       process: "Prosessi",
       shipped: "Mitä julkaistiin",
       impact: "Vaikutus",
-      reflections: "Opit",
+      reflections: "Mitä opin",
       enlarge: "Avaa suurempana: {caption}",
     },
     impactEyebrow: "Tulokset",
@@ -616,7 +616,7 @@ export const fi: Dictionary = {
     eyebrow: "Blogi",
     heading: ["Muistiinpanoja suunnittelusta ja ", "muutoksesta"],
     intro:
-      "Kirjoituksia UX-suunnittelusta, tuotesuunnittelusta ja tekoälyn tuomisesta organisaatioihin, tekemieni projektien pohjalta.",
+      "Kirjoituksia UX-suunnittelusta, tuotesuunnittelusta ja tekoälyn käyttöönotosta organisaatioissa. Aiheet nousevat projekteista, joissa olen työskennellyt.",
     postsLabel: "Kirjoitukset",
     filterLabel: "Rajaa kirjoituksia aiheen mukaan",
     allPosts: "Kaikki kirjoitukset",

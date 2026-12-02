@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BackToTop from "@/components/BackToTop";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
+import CaseFrame from "@/components/home/CaseFrame";
 import AccordionSection from "@/components/case-study/AccordionSection";
 import CaseStudyGlance from "@/components/case-study/CaseStudyGlance";
 import CaseStudyHero from "@/components/case-study/CaseStudyHero";
@@ -133,14 +132,7 @@ export default async function CaseStudyPage({
           ],
         }}
       />
-      <Header
-        locale={locale}
-        copy={{ header: t.header, common: t.common, site: t.site }}
-        switchHref={caseStudyPath(other, study.slug)}
-        backHref={homePath(locale)}
-        backLabel={cs.backLink}
-      />
-      <main className="px-gutter pt-6 pb-24">
+      <CaseFrame locale={locale} t={t} switchHref={caseStudyPath(other, study.slug)} backLabel={cs.backLink}>
         <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] gap-x-16">
           <TableOfContents items={tocItems} title={cs.onThisPage} navigateLabel={cs.navigateTo} />
 
@@ -259,8 +251,7 @@ export default async function CaseStudyPage({
             </Reveal>
           </div>
         </div>
-      </main>
-      <Footer copy={{ footer: t.footer, site: t.site }} />
+      </CaseFrame>
       <BackToTop label={t.common.backToTop} />
     </>
   );

@@ -25,7 +25,7 @@ export default function SiteHeader({
   copy: Copy;
   switchHref: string;
   /** The page the header is on; `home` links to its own sections with plain anchors. */
-  current: "home" | "about" | "blog";
+  current: "home" | "about" | "blog" | "work";
 }) {
   const { header, common } = copy;
   const [open, setOpen] = useState(false);
