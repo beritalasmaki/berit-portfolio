@@ -85,7 +85,7 @@ export const en = {
   hero: {
     photoAlt: "Berit Alasmäki",
     greeting: "Moi! I’m Berit.",
-    headline: "Careful design for the people who use, fund and build the product.",
+    headline: "Bringing clarity to complex products and ease to everyday teamwork.",
     lead: "I’m a senior designer with 10 years of experience in B2B, industrial and public sector products. I take early ideas to a first release, build design systems that teams actually use, and work side by side with developers so nothing gets lost in handoff.",
     links: {
       label: "Find me online",
