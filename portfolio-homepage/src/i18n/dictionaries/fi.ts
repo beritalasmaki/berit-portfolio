@@ -88,7 +88,7 @@ export const fi: Dictionary = {
     // TODO(review): new FI strings
     greeting: "Moi! Olen Berit.",
     headline: "Suunnittelua, joka toimii käyttäjälle, tilaajalle ja toteuttajalle.",
-    lead: "Olen senior-suunnittelija ja olen tehnyt kymmenen vuoden ajan B2B-, teollisuus- ja julkisen sektorin tuotteita. Muotoilen ideoista ensimmäisen julkaistavan version, rakennan design systemejä, jotka tiimit oikeasti ottavat käyttöön, ja työskentelen kehittäjien rinnalla, jotta suunnitelmat toteutuvat sellaisina kuin ne on tarkoitettu.",
+    lead: "Suunnittelen monimutkaisia digitaalisia tuotteita kymmenen vuoden kokemuksella B2B-, teollisuus-, koulutus- ja ympäristöaloilta. Vahvuuteni on tuoda selkeyttä alkuvaiheen tuotekehitykseen, rakentaa tiimien arjessa toimivia design systemejä ja varmistaa yli tiimirajojen, että muotoilu ja tekninen toteutus tukevat toisiaan alusta loppuun.",
     links: {
       label: "Löydät minut verkosta",
       linkedin: "LinkedIn",
@@ -103,9 +103,9 @@ export const fi: Dictionary = {
     },
     servicesLabel: "Mitä teen",
     services: [
-      { eyebrow: "Uudet tuotteet", title: "Ideasta ensimmäiseen julkaisuun", body: "Rajaan idean ensimmäiseksi versioksi, joka ratkaisee tärkeimmän ongelman." },
-      { eyebrow: "Design systemit", title: "Nykyisen päälle rakennettu", body: "Lähden liikkeelle siitä, mitä organisaatiolla on jo, jotta usean tiimin työ pysyy yhtenäisenä." },
-      { eyebrow: "DesignOps", title: "Suunnittelu ja kehitys samaan tahtiin", body: "Työkalut, työtavat ja suunnitelmien siirto kehitykseen, jotta tiimi saa valmista aikaan." },
+      { eyebrow: "", title: "Uudet tuotteet", body: "Kirkastan suunnan ja rajaan kokonaisuuden ensimmäiseksi julkaistavaksi versioksi, joka ratkaisee käyttäjän ja liiketoiminnan kannalta tärkeimmän ongelman." },
+      { eyebrow: "", title: "Design Systemit", body: "Rakennan olemassa olevan pohjan päälle käytännöllisiä design systemejä, jotka tuovat yhtenäisyyttä ja nopeutta usean tiimin arkeen." },
+      { eyebrow: "", title: "DesignOps", body: "Yhtenäistän työkalut, työtavat ja suunnittelun ja kehityksen välisen yhteistyön, jotta tiimit pystyvät viemään ratkaisut sujuvasti tuotantoon." },
     ],
     statsLabel: "Kokemus numeroina",
     stats: [
@@ -170,7 +170,7 @@ export const fi: Dictionary = {
       label: "Design system · Työnäyte",
       headline: "DS by Berit",
       description:
-        "Rakensin tämän design systemin osoittaakseni, että osaan luoda, rakentaa, kehittää ja hallinnoida sellaista. Siihen kuuluvat tokenit, saavutettavat komponentit ja dokumentaatio koodina sekä vastaava UI Kit Figmassa. Muutokset suunnitellaan ensin Figmassa, ja koodi päivitetään niiden mukaan.",
+        "Rakensin tämän design systemin testatakseni ja demonstroidakseni toimivaa arkkitehtuuria suunnittelun ja koodin välillä. Kokonaisuuteen kuuluvat design tokenit, saavutettavat komponentit ja dokumentaatio koodina sekä niitä vastaava UI Kit Figmassa. Muutokset tehdään hallitusti Figman kautta ja viedään suoraan koodipohjaan.",
       logoAlt: "DS by Beritin logo",
       uiKitCaption: "UI Kit Figmassa",
       uiKitAlt: "Figman UI Kitin Button-sivu, jolla kaikki painikkeen tilat näkyvät vaaleassa ja tummassa teemassa.",
@@ -426,9 +426,9 @@ export const fi: Dictionary = {
     label: "Toimintatapani", // TODO(review)
     title: "Visiosta MVP:hen", // TODO(review)
     steps: [
-      { title: "Tavoitetila (visio)", body: "Tarkastelen ongelmaa ilman nykyisiä rajoja. Visio näyttää suunnan ja antaa tiimille yhteisen tavoitteen." }, // TODO(review)
-      { title: "Realistinen parannus", body: "Toteutuu nykyisissä rajoissa ja kestää myös myöhemmin. Etsimme yhdessä kohdan, jossa pieni ponnistus tuottaa eniten." }, // TODO(review)
-      { title: "Ensimmäinen julkaisu (MVP)", body: "Rajaan sen yhdessä kehittäjien ja tuoteomistajan kanssa. Se ratkaisee tärkeimmän ongelman." }, // TODO(review)
+      { title: "Tavoitetila (visio)", body: "Tarkastelen ongelmaa aluksi ilman nykyjärjestelmien rajoja. Selkeä visio näyttää pidemmän aikavälin suunnan ja antaa tiimille yhteisen tavoitteen." }, // TODO(review)
+      { title: "Realistinen parannus", body: "Sovitan vision nykyisiin reunaehtoihin niin, että ratkaisu kestää myös tulevaisuudessa. Etsimme yhdessä kohdan, jossa pienimmällä työmäärällä saadaan suurin hyöty." }, // TODO(review)
+      { title: "Ensimmäinen julkaisu (MVP)", body: "Rajaan kokonaisuuden yhdessä kehittäjien ja tuoteomistajan kanssa ensimmäiseksi julkaisuksi, joka ratkaisee käyttäjän ja liiketoiminnan kannalta kriittisimmän ongelman." }, // TODO(review)
     ],
     loopAlt: "Oppimissykli, jossa on viisi vaihetta: tutkiminen, määrittely, ideointi, kokeilu ja oppiminen. Vaiheet kiertävät käyttäjän, liiketoiminnan ja kehityksen yhteistä aluetta.", // TODO(review)
     loopStages: ["Tutki", "Määrittele", "Ideoi", "Kokeile", "Opi"], // TODO(review)
@@ -443,17 +443,17 @@ export const fi: Dictionary = {
       "Tee pienin mahdollinen versio, jota voi testata, ja anna se oikeiden ihmisten käyttöön.", // TODO(review)
       "Katso, mikä toimi ja mikä ei, ja päätä, mitä kokeillaan seuraavaksi.", // TODO(review)
     ],
-    loopTitle: "Kehitys ei ole suora viiva, jolla on loppu. Se on oppimissykli.", // TODO(review)
-    loopBody: "Jokainen kierros opettaa tiimille jotain uutta ja näyttää, mitä kokeilla seuraavaksi. Kierros on onnistunut vasta, kun tulos toimii samaan aikaan käyttäjille, liiketoiminnalle ja kehitykselle.", // TODO(review)
+    loopTitle: "Tuotekehitys ei etene suorana viivana, vaan oppimissykleinä.", // TODO(review)
+    loopBody: "Jokainen kierros auttaa tiimiä suuntaamaan seuraavaa askelta – ja ratkaisu toimii vasta, kun kolme näkökulmaa kohtaavat:", // TODO(review)
     lenses: [
-      { label: "Käyttäjä", question: "Ratkaistaanko käyttäjien oikea ongelma?" }, // TODO(review)
-      { label: "Kehitys", question: "Voiko tuotteen rakentaa, ylläpitää ja kehittää eteenpäin?" }, // TODO(review)
-      { label: "Liiketoiminta", question: "Vaikuttaako tuote tuloksiin, joilla on merkitystä?" }, // TODO(review)
+      { label: "Käyttäjä", question: "Ratkaistaanko todellinen ongelma?" }, // TODO(review)
+      { label: "Kehitys", question: "Voidaanko tuote rakentaa ja ylläpitää kestävästi?" }, // TODO(review)
+      { label: "Liiketoiminta", question: "Tuottaako ratkaisu mitattavaa arvoa?" }, // TODO(review)
     ],
   },
   contactHome: {
-    heading: ["Rakennatko jotain uutta?", "Puhutaan."], // TODO(review)
-    lead: "Olitpa aloittamassa jotain uutta tai kehittämässä design systemiä ja tiimisi työtapoja, kerro minulle. Puhutaan.", // TODO(review)
+    heading: ["Rakennatko jotain uutta?", ""], // TODO(review)
+    lead: "Olitpa käynnistämässä uutta tuotetta tai kehittämässä design systemiä ja tiimisi työtapoja, laita viestiä. Jutellaan.", // TODO(review)
     email: "Lähetä sähköpostia", // TODO(review)
     linkedin: "LinkedIn",
     opensNewTab: "(avautuu uuteen välilehteen)", // TODO(review)

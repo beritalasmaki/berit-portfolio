@@ -13,7 +13,6 @@ import Intro from "@/components/home/Intro";
 import IntroScript from "@/components/home/IntroScript";
 import Services from "@/components/home/Services";
 import SiteHeader from "@/components/home/SiteHeader";
-import Stats from "@/components/home/Stats";
 import { isLocale, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { homePath } from "@/i18n/paths";
@@ -58,7 +57,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <div className="flex flex-col gap-10">
               <Hero copy={t.hero} />
               <Services copy={t.hero} />
-              <Stats copy={t.hero} />
             </div>
             <div className="intro-stage flex flex-col gap-[clamp(72px,6.67vw,96px)]" style={{ "--stage-delay": ".8s" } as React.CSSProperties}>
               <Reveal>

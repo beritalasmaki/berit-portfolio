@@ -2,6 +2,7 @@ import Image from "next/image";
 import { site } from "@/data/site";
 import type { Dictionary } from "@/i18n/dictionaries";
 import HeroAnimation from "./HeroAnimation";
+import Stats from "./Stats";
 
 const pill =
   "inline-flex min-h-11 items-center gap-2 rounded-pill border-[1.5px] border-rule-strong bg-white px-4 font-display text-[11px] font-bold uppercase tracking-[0.08em] text-ink transition-colors hover:border-ink focus-visible:border-ink";
@@ -51,6 +52,7 @@ export default function Hero({ copy }: { copy: Dictionary["hero"] }) {
           {copy.headline}
         </h1>
         <p className="m-0 text-[16px] leading-[26px] text-body lg:text-[17px] lg:font-semibold lg:leading-[27px]">{copy.lead}</p>
+        <Stats copy={copy} compact />
         <ul aria-label={copy.links.label} className="m-0 flex list-none flex-wrap gap-[10px] p-0">
           {links.map((link) => (
             <li key={link.label}>
