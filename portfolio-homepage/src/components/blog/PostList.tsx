@@ -17,11 +17,13 @@ export default function PostList({
   tags,
   locale,
   copy,
+  variant = "glass",
 }: {
   posts: BlogPost[];
   tags: string[];
   locale: Locale;
   copy: Dictionary["blog"];
+  variant?: "glass" | "home";
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -35,7 +37,11 @@ export default function PostList({
   }
 
   const pill = (pressed: boolean) =>
-    `inline-flex items-center font-mono-label text-mono-label-em font-medium uppercase rounded-pill h-11 px-4 whitespace-nowrap transition-colors duration-200 ease-linear ${
+    variant === "home"
+      ? `inline-flex min-h-11 items-center rounded-pill border-[1.5px] px-4 font-display text-[11px] font-bold uppercase tracking-[0.08em] whitespace-nowrap transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+          pressed ? "border-ink bg-ink text-white" : "border-rule-strong bg-white text-ink hover:border-ink"
+        }`
+      : `inline-flex items-center font-mono-label text-mono-label-em font-medium uppercase rounded-pill h-11 px-4 whitespace-nowrap transition-colors duration-200 ease-linear ${
       pressed ? "glass-button-ink text-white" : "glass-button text-body hover:text-ink focus-visible:text-ink"
     }`;
 
@@ -67,7 +73,7 @@ export default function PostList({
           : fmt(copy.countAll, { count: shown.length })}
       </p>
 
-      <PostGrid posts={shown} locale={locale} copy={copy} />
+      <PostGrid posts={shown} locale={locale} copy={copy} variant={variant} />
     </div>
   );
 }
@@ -78,15 +84,17 @@ export function PostGrid({
   posts,
   locale,
   copy,
+  variant = "glass",
 }: {
   posts: BlogPost[];
   locale: Locale;
   copy: Dictionary["blog"];
+  variant?: "glass" | "home";
 }) {
   return posts.length > 0 ? (
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-grid-gap items-stretch">
+    <div className={`grid grid-cols-1 items-stretch md:grid-cols-2 ${variant === "home" ? "gap-4 lg:gap-6" : "gap-grid-gap"}`}>
       {posts.map((post) => (
-        <PostCard key={post.slug} post={post} locale={locale} copy={copy} />
+        <PostCard key={post.slug} post={post} locale={locale} copy={copy} variant={variant} />
       ))}
     </div>
   ) : (

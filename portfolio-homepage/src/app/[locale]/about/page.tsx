@@ -51,7 +51,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           ],
         }}
       />
-      <HomeShell>
+      <HomeShell page="about">
         <SiteHeader locale={locale} copy={{ header: t.header, common: t.common }} switchHref={aboutPath(other)} current="about" />
         <main id="main" tabIndex={-1} className="flex flex-col gap-[clamp(72px,6.67vw,96px)] outline-none">
           <AboutIntro copy={t.aboutPage} />

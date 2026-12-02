@@ -608,7 +608,7 @@ export const en = {
     countTopic: "{count} posts about {topic}",
     noPosts: "No posts yet — check back soon.",
     topics: "Topics",
-    readPost: "Read post →",
+    readPost: "Read the post",
     seriesPart: "Part {part}",
     seriesPartOf: "Part {part} of {total}",
     readingTime: "~{min} min read",
