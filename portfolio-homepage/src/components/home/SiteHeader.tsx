@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { AboutIcon, BlogIcon, CaseStudiesIcon, MailIcon } from "@/components/icons";
+import { BlogIcon, CaseStudiesIcon, MailIcon } from "@/components/icons";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { blogPath, homePath } from "@/i18n/paths";
@@ -23,7 +23,6 @@ export default function SiteHeader({ locale, copy, switchHref }: { locale: Local
   const items = [
     { id: "work", label: header.work, href: "#case-studies", Icon: CaseStudiesIcon },
     { id: "blog", label: header.nav.blog, href: blogPath(locale), Icon: BlogIcon },
-    { id: "about", label: header.nav.about, href: "#about", Icon: AboutIcon },
     { id: "contact", label: header.contact, href: "#contact", Icon: MailIcon },
   ];
 

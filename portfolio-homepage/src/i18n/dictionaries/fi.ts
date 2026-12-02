@@ -421,6 +421,34 @@ export const fi: Dictionary = {
     ] as PartnerGroup[],
   },
 
+  approach: {
+    label: "Toimintatapani", // TODO(review)
+    title: "Visiosta MVP:hen", // TODO(review)
+    steps: [
+      { title: "Tavoitetila (visio)", body: "Tutkitaan ongelmaa ilman nykyhetken rajoitteita. Se näyttää suunnan ja saa tiimin sen taakse." }, // TODO(review)
+      { title: "Realistinen parannus", body: "Sopii nykyisiin rajoihin ja toimii myös myöhemmin. Etsitään yhdessä kohta, jossa pieni lisäpanostus tuo eniten arvoa." }, // TODO(review)
+      { title: "Ensimmäinen julkaisu (MVP)", body: "Rajataan yhdessä kehittäjien ja tuoteomistajan kanssa. Ratkaisee ydinongelman." }, // TODO(review)
+    ],
+    loopAlt: "Oppimissykli viidellä vaiheella: tutkimus, määrittely, ideointi, kokeilu ja oppiminen käyttäjän, liiketoiminnan ja kehityksen leikkauskohdan ympärillä.", // TODO(review)
+    loopStages: ["Tutki", "Määrittele", "Ideoi", "Kokeile", "Opi"], // TODO(review)
+    loopCircles: ["Käyttäjä", "Liiketoiminta", "Kehitys"], // TODO(review)
+    loopTitle: "Kehitystyö ei ole suora viiva, jolla on loppu, vaan oppimissykli.", // TODO(review)
+    loopBody: "Jokainen kierros opettaa tiimille jotain uutta ja näyttää, mitä kokeilla seuraavaksi. Kierros lasketaan vasta, kun se toimii käyttäjälle, liiketoiminnalle ja kehitykselle yhtä aikaa.", // TODO(review)
+    lenses: [
+      { label: "Käyttäjä", question: "Ratkaiseeko se oikean ongelman niille, jotka sitä käyttävät?" }, // TODO(review)
+      { label: "Kehitys", question: "Voiko sen rakentaa, ylläpitää ja kasvattaa?" }, // TODO(review)
+      { label: "Liiketoiminta", question: "Liikuttaako se tuloksia, joilla on merkitystä?" }, // TODO(review)
+    ],
+  },
+  contactHome: {
+    heading: ["Rakennatko jotain uutta?", "Puhutaan."], // TODO(review)
+    lead: "Aloitatko jotain uutta tai kasvatatko design systemiä ja tiimisi työtapoja? Puhutaan.", // TODO(review)
+    email: "Lähetä sähköpostia", // TODO(review)
+    linkedin: "LinkedIn",
+    opensNewTab: "(avautuu uuteen välilehteen)", // TODO(review)
+    copyright: "© {year} Berit Alasmäki",
+  },
+
   footer: {
     credit: "Suunnitellut ja rakentanut Berit. Toteutettu Clauden ja Vercelin avulla.",
   },

@@ -126,7 +126,7 @@ export const en = {
   },
 
   clients: {
-    heading: "Organisations I've worked with",
+    heading: "Organizations I have worked with",
   },
 
   mindTabs: {
@@ -417,6 +417,35 @@ export const en = {
         ],
       },
     ] as PartnerGroup[],
+  },
+
+  /** Home page, phase 2: organisations, approach, contact. */
+  approach: {
+    label: "My approach",
+    title: "From vision to MVP",
+    steps: [
+      { title: "Target state (vision)", body: "Explore the problem without today's limits. It shows the direction and gets the team behind it." },
+      { title: "Realistic improvement", body: "Fits today's limits and still works later. Together we look for where a small extra effort adds the most value." },
+      { title: "First release (MVP)", body: "Scoped with developers and the product owner. Solves the core problem." },
+    ],
+    loopAlt: "A learning loop with five stages: research, define, ideate, try and learn, around the overlap of user, business and development.",
+    loopStages: ["Research", "Define", "Ideate", "Try", "Learn"],
+    loopCircles: ["User", "Business", "Development"],
+    loopTitle: "Development work is never a straight line with an end, but a learning loop.",
+    loopBody: "Each round teaches the team something new and shows what to try next. A round only counts when it works for the user, the business and development at once.",
+    lenses: [
+      { label: "User", question: "Does it solve a real problem for the people using it?" },
+      { label: "Development", question: "Can it be built, maintained and grown?" },
+      { label: "Business", question: "Does it move the outcomes that matter?" },
+    ],
+  },
+  contactHome: {
+    heading: ["Building something new?", "Let's talk."],
+    lead: "Starting something new, or growing a design system and the way your team works? Let's talk.",
+    email: "Email me",
+    linkedin: "LinkedIn",
+    opensNewTab: "(opens in a new tab)",
+    copyright: "© {year} Berit Alasmäki",
   },
 
   footer: {

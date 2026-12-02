@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import AboutSection from "@/components/AboutSection";
 import BackToTop from "@/components/BackToTop";
 import CaseStudyCards from "@/components/CaseStudyCards";
-import ClientLogos from "@/components/ClientLogos";
-import ContactSection from "@/components/ContactSection";
 import PartnersSection from "@/components/PartnersSection";
-import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
+import Approach from "@/components/home/Approach";
+import Contact from "@/components/home/Contact";
+import Organizations from "@/components/home/Organizations";
 import Hero from "@/components/home/Hero";
 import HomeShell from "@/components/home/HomeShell";
 import Intro from "@/components/home/Intro";
@@ -61,27 +60,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Services copy={t.hero} />
               <Stats copy={t.hero} />
             </div>
-            {/* The sections below are still the previous design until phase 2. */}
-            <div className="intro-stage" style={{ "--stage-delay": ".8s" } as React.CSSProperties}>
+            <div className="intro-stage flex flex-col gap-[clamp(72px,6.67vw,96px)]" style={{ "--stage-delay": ".8s" } as React.CSSProperties}>
               <Reveal>
                 <CaseStudyCards locale={locale} copy={t.caseStudies} />
               </Reveal>
               <Reveal>
-                <ClientLogos copy={t.clients} />
+                <Organizations copy={t.clients} />
               </Reveal>
               <Reveal>
-                <AboutSection locale={locale} copy={{ about: t.about, whatIDo: t.whatIDo, process: t.process, aiProcess: t.aiProcess }} />
-              </Reveal>
-              <Reveal>
-                <ContactSection copy={t.contact} />
+                <Approach copy={t.approach} />
               </Reveal>
               <Reveal>
                 <PartnersSection copy={t.partners} />
               </Reveal>
+              <Reveal>
+                <Contact copy={t.contactHome} name={t.site.name} role={t.header.role} />
+              </Reveal>
             </div>
           </main>
         </HomeShell>
-        <Footer copy={{ footer: t.footer, site: t.site }} />
         <BackToTop label={t.common.backToTop} />
       </div>
     </>
