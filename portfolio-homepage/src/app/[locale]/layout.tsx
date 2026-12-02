@@ -1,23 +1,27 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Manrope, IBM_Plex_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import GlowOrbs from "@/components/GlowOrbs";
 import UiSounds from "@/components/UiSounds";
 import { siteUrl } from "@/data/site";
 import { htmlLang, isLocale, locales } from "@/i18n/config";
 import "../globals.css";
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-manrope",
+// Quicksand for headings, labels and UI; Nunito for reading text (the
+// Figma design's pair). Self-hosted variable fonts (latin, which covers
+// Finnish ä ö å) so a build never depends on fetching them from Google;
+// `display: swap` keeps text visible while they load. Both are SIL OFL.
+const quicksand = localFont({
+  src: "../../fonts/quicksand-latin-wght-normal.woff2",
+  weight: "300 700",
+  variable: "--font-quicksand",
   display: "swap",
 });
 
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
+const nunito = localFont({
+  src: "../../fonts/nunito-latin-wght-normal.woff2",
+  weight: "200 1000",
+  variable: "--font-nunito",
   display: "swap",
 });
 
@@ -50,7 +54,7 @@ export default async function RootLayout({
   if (!isLocale(locale)) notFound();
 
   return (
-    <html lang={htmlLang[locale]} className={`${manrope.variable} ${plexMono.variable}`}>
+    <html lang={htmlLang[locale]} className={`${quicksand.variable} ${nunito.variable}`}>
       <body>
         <GlowOrbs />
         <UiSounds />

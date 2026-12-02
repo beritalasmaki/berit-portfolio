@@ -11,12 +11,12 @@ const START_DELAY = 250;
 // Share of the row that has to be in view before counting starts.
 const VISIBLE = 0.6;
 // Height of one digit cell, matching the number's line height.
-const CELL = 1.05;
+export const CELL = 1.05;
 
 /** "10+" → { target: 10, prefix: "", suffix: "+", group: "" }. Thousands
  * separators are kept ("160 000", "160,000") and redrawn while rolling. A
  * value with no number in it is shown as it is, without rolling. */
-function parse(value: string) {
+export function parse(value: string) {
   const match = /^(\D*?)(\d{1,3}(?:([\s\u00a0\u202f,])\d{3})*|\d+)(\D*)$/.exec(value);
   if (!match) return null;
   const group = match[3] ?? "";
@@ -24,7 +24,7 @@ function parse(value: string) {
 }
 
 // Soft start and soft landing (ease-in-out sine), like a pen stroke.
-const ease = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
+export const ease = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
 
 /**
  * One digit position of a mechanical counter. `place` 0 = ones, 1 = tens…
@@ -33,7 +33,7 @@ const ease = (t: number) => -(Math.cos(Math.PI * t) - 1) / 2;
  * place grows in from zero width as the value reaches it, so "7" doesn't sit
  * next to an empty gap on its way to "10".
  */
-function Digit({ value, place }: { value: number; place: number }) {
+export function Digit({ value, place }: { value: number; place: number }) {
   const unit = Math.pow(10, place);
   const below = value / unit;
   const position = place === 0 ? below % 10 : (Math.floor(below) % 10) + Math.max(0, (below % 1) * 10 - 9);

@@ -11,12 +11,13 @@
 //   blog      /blog                   /fi/blogi
 //   post      /blog/<slug>            /fi/blogi/<slug>
 //   work      /usecases/<slug>        /fi/tyot/<slug>
+//   about     /about                  /fi/minusta
 
 import { defaultLocale, isLocale, type Locale } from "./config";
 
-const SEGMENTS: Record<Locale, { blog: string; work: string }> = {
-  en: { blog: "blog", work: "usecases" },
-  fi: { blog: "blogi", work: "tyot" },
+const SEGMENTS: Record<Locale, { blog: string; work: string; about: string }> = {
+  en: { blog: "blog", work: "usecases", about: "about" },
+  fi: { blog: "blogi", work: "tyot", about: "minusta" },
 };
 
 const prefix = (locale: Locale) => (locale === defaultLocale ? "" : `/${locale}`);
@@ -32,6 +33,10 @@ export function blogPath(locale: Locale): string {
 
 export function postPath(locale: Locale, slug: string): string {
   return `${blogPath(locale)}/${slug}`;
+}
+
+export function aboutPath(locale: Locale): string {
+  return `${prefix(locale)}/${SEGMENTS[locale].about}`;
 }
 
 export function workPath(locale: Locale, slug: string): string {

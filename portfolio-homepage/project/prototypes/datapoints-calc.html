@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Datapoints and calculation</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#F2F0ED;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#1A1817;-webkit-font-smoothing:antialiased}
+.app{width:1440px;height:900px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.top{height:56px;background:#2B2725;display:flex;align-items:center;padding:0 24px;gap:40px;color:#fff}
+.top b{font-size:22px}.search{width:440px;height:32px;border:1px solid #4A4542;border-radius:3px;color:#A7A19D;font-size:13px;padding:8px 14px}
+.main{flex:1;display:flex}.side{width:208px;background:#2B2725;color:#D9D5D1;font-size:11px;letter-spacing:.12em;font-weight:700;padding-top:14px}
+.side div{padding:18px 20px}.side .on{background:#0B5FD5;color:#fff}
+.content{flex:1;padding:18px 22px}.card{background:#fff;border-radius:6px;height:100%;padding:26px 28px;overflow:hidden}
+.crumb{font-size:12px;color:#6B6663;border-bottom:1px solid #E4E1DD;padding-bottom:16px}.crumb b{color:#1A1817;font-weight:500}
+h1{font-size:28px;margin:18px 0 6px}.sub{font-size:14px;color:#3D3936}
+.bar{display:flex;align-items:center;margin-top:26px;gap:0;height:46px}
+.chip{background:#E6EEF8;color:#0B5FD5;font-size:11px;font-weight:700;letter-spacing:.11em;padding:10px 14px;border-radius:3px;margin-right:24px}
+.act{font-size:11px;font-weight:700;letter-spacing:.11em;padding:0 22px;height:46px;display:flex;align-items:center;border-left:1px solid #E4E1DD;color:#8C8783;cursor:pointer}
+.act.on{color:#1A1817}.act.hot{color:#fff;background:#0B5FD5;border-left:0}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+th{background:#EFEDEA;text-align:left;font-size:10px;letter-spacing:.11em;color:#3D3936;padding:12px 8px;height:40px}
+td{padding:0 8px;height:48px;border-bottom:1px solid #E4E1DD}tr.sel td{background:#E6EEF8}
+.box{width:16px;height:16px;border:1.5px solid #8C8783;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+tr.sel .box{background:#0B5FD5;border-color:#0B5FD5}tr.sel .box:after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.spark{width:96px;height:22px;background:linear-gradient(#DCEBDD,#DCEBDD);opacity:.8;display:block;clip-path:polygon(0 70%,15% 40%,30% 60%,50% 25%,70% 55%,85% 35%,100% 50%,100% 100%,0 100%)}
+.scrim{position:absolute;inset:0;background:rgba(26,24,23,.55);display:none;align-items:center;justify-content:center}.scrim.show{display:flex}
+.modal{width:900px;background:#fff;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.mh{padding:28px 32px 20px}.mh h2{font-size:30px;margin:0 0 4px;font-weight:600}.mh p{margin:0;color:#3D3936;font-size:15px}
+.steps{display:flex;align-items:center;padding:0 32px 22px;border-bottom:1px solid #E4E1DD;gap:10px}
+.st{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.12em;color:#8C8783}
+.st i{width:28px;height:28px;border-radius:50%;border:1.5px solid #B6B1AD;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}
+.st.cur{color:#0B5FD5}.st.cur i{border-color:#0B5FD5;color:#0B5FD5;box-shadow:0 0 0 4px #DCE8F6}.st.done{color:#1A1817}.st.done i{background:#0B5FD5;border-color:#0B5FD5;color:#fff}
+.ln{flex:1;height:2px;background:#DAD6D2}.ln.done{background:#0B5FD5}
+.mb{padding:26px 32px;height:360px;overflow:hidden}.mb h3{font-size:19px;margin:0 0 10px}.hint{color:#3D3936;font-size:14px;margin:0 0 16px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}.fld label{display:block;font-size:13px;margin-bottom:6px;color:#3D3936}
+.fld .in{border:1px solid #B6B1AD;border-radius:3px;height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:15px}.fld .in span{color:#6B6663;font-size:13px}
+.fld small{display:block;color:#6B6663;font-size:11px;margin-top:4px}
+.opt{border:1px solid #DAD6D2;border-radius:3px;padding:14px 16px;margin-bottom:10px;display:flex;gap:14px;cursor:pointer}.opt.on{border-color:#0B5FD5;background:#F3F7FD}
+.opt .r{width:18px;height:18px;border-radius:50%;border:1.5px solid #8C8783;margin-top:2px;flex:0 0 18px}.opt.on .r{border:5px solid #0B5FD5}
+.opt b{display:block;font-size:15px}.opt span{font-size:13px;color:#3D3936}
+.mf{border-top:1px solid #E4E1DD;padding:16px 32px;display:flex;justify-content:space-between;align-items:center}
+.btn{font-size:12px;font-weight:700;letter-spacing:.12em;padding:14px 22px;border-radius:3px;cursor:pointer;color:#3D3936}.btn.p{background:#0B5FD5;color:#fff}.btn.o{border:1px solid #1A1817;color:#1A1817}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}.rc{background:#E6EEF8;padding:18px;text-align:center}.rc small{font-size:11px;letter-spacing:.1em;font-weight:700;color:#3D3936}.rc div{font-size:44px;font-weight:300;margin:6px 0 2px}.rc span{font-size:11px;letter-spacing:.08em;color:#3D3936}
+.kv{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #E4E1DD;font-size:14px}.kv b{font-weight:700}
+.dprow{display:flex;justify-content:space-between;padding:10px 12px;border:1px solid #E4E1DD;border-radius:3px;margin-bottom:8px;font-size:14px}.dprow span{color:#6B6663}
+.toast{position:absolute;right:28px;bottom:28px;background:#1A1817;color:#fff;padding:14px 20px;border-radius:4px;font-size:13px;display:none}.toast.show{display:block}
+</style></head><body>
+<div class="app" id="app">
+ <div class="top"><b>Logo</b><div class="search">Search for locations or customers</div></div>
+ <div class="main"><div class="side"><div>DASHBOARDS</div><div>REPORTS</div><div class="on">DATAPOINTS</div><div>TANKS</div><div>UNIT HEALTH</div><div>EVENTS</div><div>DATA ANALYSIS</div></div>
+  <div class="content"><div class="card">
+   <div class="crumb">Customer &nbsp;›&nbsp; <b>Datapoints</b></div>
+   <h1>Datapoints</h1><div class="sub">Select datapoints to enable data analytic tools.</div>
+   <div class="bar"><div class="chip" id="chip">0 SELECTED</div><div class="act on" id="trend">QUICK TRENDING</div><div class="act" id="send">SEND TO ANALYSIS</div><div class="act on">ENTER VALUES</div></div>
+   <table id="tbl"><thead><tr><th></th><th>TITLE</th><th>LAST 24H</th><th>LATEST</th><th>TYPE</th><th>PROD. UNIT</th></tr></thead><tbody></tbody></table>
+  </div></div></div>
+ <div class="scrim" id="scrim"><div class="modal">
+  <div class="mh"><h2>Make a calculation</h2><p id="msub">Dosing calculation · Sludge dewatering</p></div>
+  <div class="steps" id="steps"></div><div class="mb" id="mb"></div>
+  <div class="mf"><div class="btn" id="back">CANCEL</div><div style="display:flex;gap:12px"><div class="btn o" id="draft" style="display:none">SAVE AS DRAFT</div><div class="btn p" id="next">NEXT ›</div></div></div>
+ </div></div>
+ <div class="toast" id="toast">Saved to report</div>
+</div>
+<script>
+const rows=[["Primary sludge pump I/O","0.42 mg/l","Online measurement","MP-1"],["Poly Flowmeter","0.97 DS%","Lab measurement","PM2"],["Centrifuge 2 torque","0.65 Nm","Online measurement","MP-6"],["Centrifuge 1 torque","0.76 Nm","Online measurement","PM2"],["Conductivity","0.83 µS/cm","Online measurement","MCA"],["Sludge Estimate","4.6 m3","Calculated","BM2"],["DS Cake solid 1h Avg","12.7%","Online measurement","PK6"],["Poly dosing pump","0.17 l/h","Manual","MP-6"]];
+const sel=new Set(); const tb=document.querySelector('#tbl tbody');
+rows.forEach((r,i)=>{const tr=document.createElement('tr');tr.dataset.i=i;tr.id='row'+i;tr.innerHTML=`<td><span class="box"></span></td><td><b style="font-weight:600">${r[0]}</b></td><td><span class="spark"></span></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td>`;tr.onclick=()=>{sel.has(i)?sel.delete(i):sel.add(i);tr.classList.toggle('sel');upd()};tb.appendChild(tr)});
+function upd(){document.getElementById('chip').textContent=sel.size+' SELECTED';document.getElementById('send').classList.toggle('hot',sel.size>0)}
+const names=['TARGET','DATA','INPUT VALUES','FORMULA','RESULTS']; let step=0, calcType='Dosing', formula='Standard';
+const v={flow:42.6,ds:3.1,conc:.25,dose:8.0,hours:20,dens:1.0};
+function field(l,k,u,note){return `<div class="fld"><label>${l}</label><div class="in"><b style="font-weight:400">${v[k]}</b><span>${u}</span></div><small>${note}</small></div>`}
+function calc(){const dsKg=v.flow*v.hours*1000*(v.ds/100);return Math.round(dsKg/1000*v.dose)}
+function render(){
+ document.getElementById('steps').innerHTML=names.map((n,i)=>`<div class="st ${i<step?'done':i===step?'cur':''}"><i>${i<step?'✓':i+1}</i>${n}</div>`+(i<4?`<div class="ln ${i<step?'done':''}"></div>`:'')).join('');
+ const mb=document.getElementById('mb');
+ if(step===0)mb.innerHTML=`<h3>What do you want to calculate?</h3><div class="f" style="grid-template-columns:1fr"><div class="fld"><label>Site</label><div class="in">Customer Town · Wastewater treatment plant</div></div></div><div class="f" style="margin:14px 0 18px"><div class="fld"><label>Process area</label><div class="in">Sludge dewatering</div></div><div class="fld"><label>Dosing unit</label><div class="in">Polymer dosing unit PD-2</div></div></div><div class="opt on" id="o1"><i class="r"></i><div><b>Dosing</b><span>Recommended chemical dose for the selected unit</span></div></div><div class="opt" id="o2"><i class="r"></i><div><b>Consumption</b><span>Chemical consumption and forecast for a period</span></div></div>`;
+ if(step===1){const list=[...sel].map(i=>`<div class="dprow">${rows[i][0]}<span>${rows[i][1]} · last 7 days</span></div>`).join('')||'<div class="dprow">No datapoints selected<span></span></div>';mb.innerHTML=`<h3>Selected data</h3><p class="hint">These datapoints come from the Datapoints table. The calculation uses the last 7 days.</p>${list}`}
+ if(step===2)mb.innerHTML=`<h3>Check the input values</h3><p class="hint">Values are filled in from the selected data. Change them if you know better.</p><div class="f">${field('Average feed flow','flow','m³/h','From data · 7-day average')}${field('Dry solids in feed','ds','%','From data · 7-day average')}${field('Polymer concentration','conc','%','Product setting')}${field('Target dose','dose','kg/t DS','Entered manually')}${field('Operating hours','hours','h/day','')}${field('Product density','dens','kg/l','')}</div>`;
+ if(step===3)mb.innerHTML=`<h3>Choose a formula</h3><p class="hint">The standard steps cover the usual cases. Write your own formula when the exceptions need it.</p><div class="opt on" id="f1"><i class="r"></i><div><b>Standard formula</b><span>Polymer need = feed flow × hours × dry solids × target dose</span></div></div><div class="opt" id="f2"><i class="r"></i><div><b>Custom formula</b><span>Write your own formula for the exception</span></div></div>`;
+ if(step===4){const n=calc();mb.innerHTML=`<h3>Results</h3><div class="res"><div class="rc"><small>POLYMER NEED</small><div>${n}</div><span>KG/DAY</span></div><div class="rc"><small>RECOMMENDED DOSE</small><div>${v.dose.toFixed(1)}</div><span>KG/T DS</span></div><div class="rc"><small>CHANGE TO CURRENT</small><div>−6 %</div><span>VS. LAST 7 DAYS</span></div></div><div class="kv">Formula<b>${formula} formula</b></div><div class="kv">Data<b>Last 7 days · ${sel.size||4} of 312 datapoints</b></div><div class="kv" style="border:0">Dosing unit<b>Polymer dosing unit PD-2</b></div>`}
+ document.getElementById('back').textContent=step===0?'CANCEL':'‹ BACK';document.getElementById('next').textContent=step===4?'SAVE TO REPORT':'NEXT ›';document.getElementById('draft').style.display=step===4?'block':'none';
+ const f1=document.getElementById('f1'),f2=document.getElementById('f2'); if(f1){f1.onclick=()=>{formula='Standard';f1.classList.add('on');f2.classList.remove('on')};f2.onclick=()=>{formula='Custom';f2.classList.add('on');f1.classList.remove('on')}}
+}
+document.getElementById('send').onclick=()=>{if(!sel.size)return;step=0;document.getElementById('scrim').classList.add('show');render()};
+document.getElementById('next').onclick=()=>{if(step<4){step++;render()}else{document.getElementById('scrim').classList.remove('show');const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}};
+document.getElementById('back').onclick=()=>{if(step===0)document.getElementById('scrim').classList.remove('show');else{step--;render()}};
+</script></body></html>

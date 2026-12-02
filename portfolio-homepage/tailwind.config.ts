@@ -42,8 +42,11 @@ const config: Config = {
         // alongside a real use on a light ground; see DESIGN-SYSTEM.md.
       },
       fontFamily: {
-        sans: ["Manrope", "Helvetica", "Arial", "sans-serif"],
-        mono: ['"IBM Plex Mono"', "monospace"],
+        // Nunito for reading text, Quicksand for headings and labels
+        // (fonts are loaded in app/[locale]/layout.tsx).
+        sans: ["var(--font-nunito)", "Helvetica", "Arial", "sans-serif"],
+        display: ["var(--font-quicksand)", "Helvetica", "Arial", "sans-serif"],
+        mono: ["var(--font-quicksand)", "Helvetica", "Arial", "sans-serif"],
       },
       fontSize: {
         hero: [
@@ -79,8 +82,8 @@ const config: Config = {
         "body-lg": ["clamp(15px, 1.15vw, 17px)", { lineHeight: "1.6" }],
         "body-sm": ["clamp(14px, 1.1vw, 16px)", { lineHeight: "1.6" }],
         nav: ["15px", { letterSpacing: "0.01em" }],
-        "mono-label": ["11px", { letterSpacing: "0.14em" }],
-        "mono-label-em": ["12px", { letterSpacing: "0.14em" }],
+        "mono-label": ["11px", { letterSpacing: "0.08em", fontWeight: "700" }],
+        "mono-label-em": ["12px", { letterSpacing: "0.08em", fontWeight: "700" }],
       },
       spacing: {
         // Spacing follows one scale: 8, 16, 24, 32, 48 px, plus 4px for

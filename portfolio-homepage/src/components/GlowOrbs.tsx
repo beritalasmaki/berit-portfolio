@@ -70,7 +70,7 @@ const ORBS: Orb[] = [
 
 export default function GlowOrbs() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#fffaf4]">
+    <div aria-hidden="true" className="glow-orbs-root pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#fffaf4]">
       {ORBS.map((orb, i) => (
         <span
           key={i}

@@ -74,36 +74,59 @@ export const en = {
     contact: "Contact",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    work: "Work",
+    menu: "Menu",
+    menuClose: "Close",
+    home: "Berit Alasmäki, home",
+    role: "Senior designer",
   },
 
+  /** The redesigned home page: header, hero, what I do, numbers. */
   hero: {
     photoAlt: "Berit Alasmäki",
-    greeting: "Hi! I'm Berit. 🙂",
-    greetingSeparator: "",
-    title: "Senior UX & Product Designer",
-    headline: ["Your partner in", "untangling", "complexity."],
+    greeting: "Moi! I’m Berit.",
+    headline: "Careful design for the people who use, fund and build the product.",
+    lead: "I’m a senior designer with 10 years of experience in B2B, industrial and public sector products. I take early ideas to a first release, build design systems that teams actually use, and work side by side with developers so nothing gets lost in handoff.",
+    links: {
+      label: "Find me online",
+      linkedin: "LinkedIn",
+      github: "GitHub",
+      email: "Email",
+      opensNewTab: "(opens in a new tab)",
+    },
+    animation: {
+      /** Read by screen readers instead of the video. */
+      alt: "Line drawing of Berit writing in her notebook, looking up to think and getting an idea.",
+      pause: "Pause animation",
+      play: "Play animation",
+    },
+    servicesLabel: "What I do",
+    services: [
+      { eyebrow: "Products from 0 to 1", title: "From idea to first release", body: "An early idea becomes a first release that solves the core problem." },
+      { eyebrow: "Design systems", title: "Built on what works", body: "Created from what the organisation already has, so many teams stay consistent." },
+      { eyebrow: "DesignOps", title: "Design and development in step", body: "Tools, handoff and ways of working that keep a team shipping." },
+    ],
+    statsLabel: "Experience in numbers",
     stats: [
-      { value: "10+", label: "years" },
-      { value: "25+", label: "projects" },
-      { value: "10+", label: "clients" },
+      { value: "10", label: "Years in design" },
+      { value: "10", label: "Clients" },
+      { value: "25+", label: "Projects" },
     ],
-    lead: "I help teams turn complex products and services into experiences that are easier to use and easier to build.",
-    primaryCta: "Get in touch",
-    secondaryCta: "See the work",
-    play: "Turn chaos into clarity",
-    replay: "Play again",
-    story: [
-      "Every project starts with *clarifying.*",
-      "First, I *map* where things stand.",
-      "Then we *plan* what’s needed, the system and the goal.",
-      "We set up the *systems* and how we’ll measure progress.",
-      "We *move,* learning and adjusting as we go.",
-      "And we reach the *goal,* together. 😊",
-    ],
+  },
+
+  /** The intro that plays on the first visit of a session. */
+  intro: {
+    label: "Intro",
+    videoLabel: "Line drawing of Berit writing, thinking and getting an idea.",
+    line1: "Moi! I’m Berit.",
+    line2: "Let me show you how I work.",
+    soundOn: "Sound on",
+    soundOff: "Sound off",
+    skip: "Skip intro",
   },
 
   clients: {
-    heading: "Organisations I've worked with",
+    heading: "Organizations I have worked with",
   },
 
   mindTabs: {
@@ -395,6 +418,127 @@ export const en = {
         ],
       },
     ] as PartnerGroup[],
+  },
+
+  /** Home page, phase 2: organisations, approach, contact. */
+  approach: {
+    label: "My approach",
+    title: "From vision to MVP",
+    steps: [
+      { title: "Target state (vision)", body: "Explore the problem without today's limits. It shows the direction and gets the team behind it." },
+      { title: "Realistic improvement", body: "Fits today's limits and still works later. Together we look for where a small extra effort adds the most value." },
+      { title: "First release (MVP)", body: "Scoped with developers and the product owner. Solves the core problem." },
+    ],
+    loopAlt: "A learning loop with five stages: research, define, ideate, try and learn, around the overlap of user, business and development.",
+    loopStages: ["Research", "Define", "Ideate", "Try", "Learn"],
+    loopCircles: ["User", "Business", "Development"],
+    loopHint: "Select a stage to read more.",
+    loopPause: "Pause animation",
+    loopPlay: "Play animation",
+    loopNotes: [
+      "Talk to users, look at the context and find out what actually needs solving.",
+      "Pick the problem worth solving and agree what success looks like.",
+      "Explore options together with developers and the business before settling on one.",
+      "Build the smallest thing that can be tested, and put it in front of real people.",
+      "See what worked and what did not, and decide what to try next.",
+    ],
+    loopTitle: "Development work is never a straight line with an end, but a learning loop.",
+    loopBody: "Each round teaches the team something new and shows what to try next. A round only counts when it works for the user, the business and development at once.",
+    lenses: [
+      { label: "User", question: "Does it solve a real problem for the people using it?" },
+      { label: "Development", question: "Can it be built, maintained and grown?" },
+      { label: "Business", question: "Does it move the outcomes that matter?" },
+    ],
+  },
+  contactHome: {
+    heading: ["Building something new?", "Let's talk."],
+    lead: "Starting something new, or growing a design system and the way your team works? Let's talk.",
+    email: "Email me",
+    linkedin: "LinkedIn",
+    opensNewTab: "(opens in a new tab)",
+    copyright: "© {year} Berit Alasmäki",
+  },
+
+  /** About page (Figma "About 1440"). */
+  aboutPage: {
+    meta: {
+      title: "About Berit Alasmäki | Senior UX & Product Designer",
+      description:
+        "Product designer with 10+ years of experience taking complex digital products from zero to one and scaling the systems behind them. Experience, education, skills and how I work.",
+    },
+    title: "About",
+    portraitAlt: "Portrait of Berit Alasmäki against an orange wall.",
+    lead: "I’m a product designer with 10+ years of experience taking complex digital products from zero to one and scaling the systems behind them.",
+    paragraphs: [
+      "Most of my work sits in industrial, public sector, education, and environmental data domains often as the sole designer responsible for product direction, UX architecture, and the bridge to engineering. I’m used to stepping into ambiguous problems with domain experts and engineers, defining what actually needs to be built, and shipping working code alongside the team.",
+      "Beyond individual features, I focus on the foundations that let products scale: design systems, cross-team workflows, and shared standards that keep design and engineering aligned as complexity grows.",
+    ],
+    facts: {
+      location: { label: "Location", lines: ["Remote: anywhere", "Onsite: Helsinki, Finland"] },
+      languages: { label: "Languages", lines: ["Finnish: native", "English: excellent", "Swedish: basic"] },
+      contact: { label: "Contact", email: "Email", linkedin: "LinkedIn", github: "GitHub" },
+    },
+    experience: {
+      title: "10+ years of experience",
+      jobs: [
+        {
+          company: "Gofore Oyj",
+          years: "2018—2026",
+          role: "Senior UX Designer / Product Designer Consultant",
+          summary: "Designed UI/UX across 25+ digital service projects, scaled design systems and brought AI tools into design workflows.",
+        },
+        {
+          company: "Leadin",
+          years: "2017",
+          role: "Front-end Developer / UX Designer Consultant",
+          summary: "Combined UI design with front-end implementation, building a code-aware way of working with developers.",
+        },
+        {
+          company: "Xoop Oy",
+          years: "2012—2016",
+          role: "Design, Marketing & Product Development",
+          summary: "UI design, branding and digital marketing in a fast-paced startup. A foundation in rapid prototyping and end-to-end product delivery.",
+        },
+      ],
+    },
+    education: {
+      title: "Education",
+      degrees: [
+        { name: "MBA, Digitalisation Management and Development", school: "Vaasa University of Applied Sciences · 2026" },
+        { name: "BBA, Business Information Technology", school: "Vaasa University of Applied Sciences · 2018" },
+      ],
+      thesisLabel: "Thesis",
+      thesisTitle: "Design System Governance, Contribution Model, Migration and Adoption",
+      thesisLink: "Read the thesis on Theseus (in Finnish)",
+      thesisUrl: "https://www.theseus.fi/items/f6a21835-ccc6-496c-b6a3-341a814a798c",
+      opensNewTab: "(opens in a new tab)",
+    },
+    skills: {
+      title: "Skills and tools",
+      skillsLabel: "Skills",
+      skills: [
+        "Design Systems",
+        "DesignOps",
+        "UI/UX Design",
+        "Service Design / Strategic Design",
+        "Design & Code (Front-End Development)",
+        "Accessibility / WCAG",
+        "AI-powered Design",
+      ],
+      toolsLabel: "Tools",
+      tools: ["Figma", "Claude Design", "Miro / Mural", "Adobe Illustrator", "VSCode", "Claude Code"],
+    },
+    working: {
+      title: "Working with me",
+      subtitle: "What it is like to work together.",
+      rows: [
+        { title: "I'll push back, respectfully.", body: "If something won't work for users or developers, I'll say so early. I always explain the reason, not just share an opinion." },
+        { title: "I'll make the coffee and bring the snacks.", body: "Good work happens in a good mood. I like keeping the atmosphere light, even during crunch time." },
+        { title: "I'll notice the details that matter.", body: "Not every detail needs attention, but the ones that affect trust or usability always get mine." },
+        { title: "I'll ask for feedback early, not just at the end.", body: "I'd rather show a rough version early than a polished one too late to change." },
+        { title: "I'll speak up for both the user and the developer building it.", body: "Good design has to work for the person using it and the person building it. I try not to forget either side." },
+      ],
+    },
   },
 
   footer: {
