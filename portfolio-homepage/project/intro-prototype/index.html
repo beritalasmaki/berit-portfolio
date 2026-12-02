@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berit Alasmäki – intro prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, personal, calm; Berit's own portfolio, from her Figma
+   IDEA: the intro is her thinking; when it ends, the drawing flies into the hero and keeps writing
+   PICTURE: her line-drawn self, first full screen, then as the hero illustration
+   COLOUR and TYPE: her design system: cream #fffaf4, ink #222, accent #FC890C (decorative), accent dark #A45B0B (text); Quicksand + Nunito
+   LAYOUT: header, hero (text left, drawing right), services row, stats, selected work cards */
+:root{color-scheme:light;--bg:#fffaf4;--ink:#222;--body:#4a4a4a;--muted:#6b6660;--accent:#FC890C;--accent-dk:#A45B0B;--rule:#eeece7;--rule2:#e2ded6;--paper:#F3F1E9}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.6 "Nunito",system-ui,sans-serif;overflow-x:clip}
+body.intro-on{overflow:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--accent-dk);outline-offset:3px;border-radius:6px}
+.orb{position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,#fc890c22,transparent);pointer-events:none;z-index:0}
+.orb.a{left:-260px;top:80px}.orb.b{right:-200px;top:55vh}
+
+/* ---------- intro ---------- */
+.intro{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+.intro-bg{position:absolute;inset:0;background:var(--paper);transition:opacity .6s ease;pointer-events:auto}
+.intro video{position:absolute;transform-origin:0 0;transition:transform 1s cubic-bezier(.6,0,.2,1),opacity .35s ease .75s;will-change:transform}
+.intro .ctrl{position:absolute;right:max(3vw,16px);bottom:max(3vh,16px);display:flex;gap:8px;pointer-events:auto;transition:opacity .3s}
+.pill{font:700 14px "Nunito",sans-serif;background:#fff;border:1px solid var(--rule2);color:var(--ink);padding:10px 18px;min-height:44px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.pill:hover{border-color:var(--ink)}
+.pill svg{width:16px;height:16px}
+.intro.flying .intro-bg,.intro.flying .ctrl{opacity:0}
+.intro.flying .intro-bg{pointer-events:none}
+.intro.flying video{opacity:0}
+.intro[hidden]{display:none}
+
+/* ---------- page ---------- */
+.site{position:relative;z-index:1;transition:opacity .8s ease .15s}
+.intro-on .site{opacity:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo img{height:52px;width:auto}
+.logo b{display:block;font:700 16px "Quicksand",sans-serif;line-height:1.2}
+.logo small{display:block;font:700 11px "Quicksand",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav a{text-decoration:none;font:700 13px "Quicksand",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px}
+nav a:hover{background:#fff8ef}
+.lang{display:inline-flex;border:1px solid var(--rule2);border-radius:999px;overflow:hidden;font:700 12px "Quicksand",sans-serif;margin-left:8px}
+.lang a{padding:10px 12px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.lang a[aria-current]{background:var(--ink);color:#fff}
+
+.hero{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(24px,5vw,64px) 0 32px}
+.hi{display:flex;align-items:center;gap:10px;font:600 21px "Quicksand",sans-serif;margin:0 0 18px}
+.hi img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+h1{font:700 clamp(32px,3.6vw,44px)/1.15 "Quicksand",sans-serif;margin:0 0 20px;text-wrap:balance}
+.lead{font-size:17px;line-height:1.6;color:var(--body);margin:0 0 26px;max-width:34em}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border:1px solid var(--rule2);border-radius:999px;text-decoration:none;font:700 12px "Quicksand",sans-serif;letter-spacing:.08em;text-transform:uppercase;background:#fff8ef80}
+.chip:hover{border-color:var(--ink)}
+.chip svg{width:15px;height:15px}
+.art{position:relative;aspect-ratio:1/1;width:100%;max-width:520px;justify-self:end}
+.art video,.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 100%);mask-image:radial-gradient(closest-side,#000 74%,transparent 100%)}
+.art video{opacity:1;transition:opacity .35s ease .7s}
+.intro-on .art video{opacity:0;transition:none}
+.art img{display:none}
+.pause{position:absolute;right:6%;bottom:6%;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule2);background:#fffc;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.pause svg{width:15px;height:15px}
+
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;padding:8px 0 40px}
+.services div{border-top:1px solid var(--rule2);padding-top:20px}
+.eyebrow{font:700 11px "Quicksand",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-dk);margin:0 0 6px}
+.services h3{font:700 21px/1.3 "Quicksand",sans-serif;margin:0 0 6px}
+.services p{margin:0;font-weight:600;font-size:14px;color:var(--body)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;border-top:1px solid var(--rule2);padding:26px 0 64px}
+.stats b{display:block;font:700 clamp(36px,4vw,48px)/1 "Quicksand",sans-serif}
+.stats span{display:block;margin-top:10px;font:700 11px "Quicksand",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-dk)}
+
+h2{font:700 clamp(26px,2.6vw,32px)/1.2 "Quicksand",sans-serif;margin:0 0 24px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;padding-bottom:80px}
+.card{background:rgb(255 251 245/.62);backdrop-filter:blur(16px) saturate(140%);border:1px solid var(--rule);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card .img{aspect-ratio:16/10;overflow:hidden;background:#fbfaf7}
+.card .img img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card .txt{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{font:700 11px "Quicksand",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card h3{font:700 21px/1.3 "Quicksand",sans-serif;margin:0}
+.card p{margin:0;color:var(--body);font-size:15px}
+.cta{margin-top:auto;align-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--accent);color:var(--ink);text-decoration:none;font:700 12px "Quicksand",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.cta:hover{background:#ec7b00}
+.note{font-size:13px;color:var(--muted);padding:0 0 40px}
+.note button{font:inherit;color:var(--accent-dk);background:none;border:0;text-decoration:underline;cursor:pointer;padding:12px 4px;min-height:44px}
+
+@media(max-width:900px){
+  nav a{display:none}
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .art{order:-1;justify-self:center;max-width:360px}
+  .services,.stats{grid-template-columns:minmax(0,1fr)}
+  .services{gap:0}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .cards{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  .intro{display:none}
+  .intro-on .site{opacity:1}
+  .art video,.pause{display:none}
+  .art img{display:block}
+}
+</style>
+</head>
+<body class="intro-on">
+<div class="orb a" aria-hidden="true"></div><div class="orb b" aria-hidden="true"></div>
+
+<div class="intro" id="intro">
+  <div class="intro-bg"></div>
+  <video id="iv" src="intro.mp4" muted playsinline preload="auto" aria-label="Intro: line drawing of Berit writing, thinking and getting an idea"></video>
+  <div class="ctrl">
+    <button class="pill" id="sound" type="button" aria-pressed="false">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 6v4h3l4 3V3L5 6z" fill="currentColor" stroke="none"/><path id="wave" d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.5 6.5 0 0 1 0 9"/></svg>
+      <span>Sound on</span>
+    </button>
+    <button class="pill" id="skip" type="button">Skip intro</button>
+  </div>
+</div>
+
+<div class="site" id="site">
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#top" aria-label="Berit Alasmäki, home">
+        <img src="logo.png" alt="">
+      </a>
+      <nav aria-label="Main">
+        <a href="#work">Work</a><a href="#top">Blog</a><a href="#top">About</a><a href="#top">Contact</a>
+        <span class="lang"><a href="#top" aria-current="true">EN</a><a href="#top">FI</a></span>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <p class="hi"><img src="photo.jpg" alt="">Moi! I'm Berit.</p>
+          <h1>I help teams ship products that users understand and developers can build.</h1>
+          <p class="lead">I'm a senior designer with 10 years of experience in B2B, industrial and public sector products. I take early ideas to a first release, build design systems that teams actually use, and work side by side with developers so nothing gets lost in handoff.</p>
+          <div class="links">
+            <a class="chip" href="#top"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>LinkedIn</a>
+            <a class="chip" href="#top"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+            <a class="chip" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
+          </div>
+        </div>
+        <div class="art" id="art">
+          <video id="lv" src="hero-loop.mp4" poster="hero-still.jpg" muted loop playsinline preload="auto" aria-label="Line drawing of Berit writing, looking up to think and getting an idea"></video>
+          <img src="hero-still.jpg" alt="Line drawing of Berit writing in her notebook">
+          <button class="pause" id="pause" type="button" aria-label="Pause animation"><svg viewBox="0 0 16 16" fill="currentColor" id="pi"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
+        </div>
+      </section>
+
+      <section class="services" aria-label="What I do">
+        <div><p class="eyebrow">Products from 0 to 1</p><h3>From idea to first release</h3><p>I help turn early ideas into a focused first release that solves the core problem.</p></div>
+        <div><p class="eyebrow">Design systems</p><h3>Built on what works</h3><p>Built from what your organisation already has, so every team stays consistent.</p></div>
+        <div><p class="eyebrow">DesignOps</p><h3>Design and development in step</h3><p>Tools, handoff and ways of working that keep a team shipping.</p></div>
+      </section>
+
+      <section class="stats" aria-label="Experience in numbers">
+        <div><b>10</b><span>Years in design</span></div>
+        <div><b>10</b><span>Clients</span></div>
+        <div><b>25+</b><span>Projects</span></div>
+      </section>
+
+      <section id="work">
+        <h2>Selected work</h2>
+        <div class="cards">
+          <article class="card"><div class="img"><img src="c1.jpg" alt="Industrial Data Platform dashboard"></div><div class="txt"><span class="meta">01 · Industrial · 2021–2023</span><h3>Industrial Data Platform</h3><p>Monitoring, calculation and reporting for industrial processes in one service.</p><a class="cta" href="#work">View use case →</a></div></article>
+          <article class="card"><div class="img"><img src="c2.jpg" alt="Municipal Education System timetable view"></div><div class="txt"><span class="meta">02 · Public education · 2021–2024</span><h3>Municipal Education System</h3><p>Seven municipalities' school systems brought together into one service.</p><a class="cta" href="#work">View use case →</a></div></article>
+          <article class="card"><div class="img"><img src="c3.jpg" alt="Environmental Data Systems map view"></div><div class="txt"><span class="meta">03 · Environmental research · 2020–2022</span><h3>Environmental Data Systems</h3><p>Outdated environmental data systems, rebuilt around how researchers work.</p><a class="cta" href="#work">View use case →</a></div></article>
+          <article class="card"><div class="img"><img src="c4.jpg" alt="University AI Search results page"></div><div class="txt"><span class="meta">04 · Higher education · 2025–2026</span><h3>University AI Search</h3><p>One front page and AI search for scattered student services.</p><a class="cta" href="#work">View use case →</a></div></article>
+        </div>
+      </section>
+      <p class="note">Prototype: the intro plays once per visit on the live site. <button type="button" id="replay">Replay intro</button></p>
+    </main>
+  </div>
+</div>
+
+<script>
+{
+  const body = document.body, intro = document.getElementById('intro'), iv = document.getElementById('iv');
+  const lv = document.getElementById('lv'), art = document.getElementById('art');
+  const soundBtn = document.getElementById('sound'), pauseBtn = document.getElementById('pause'), pi = document.getElementById('pi');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the hero loop is this square of the intro video (source pixels)
+  const SRC_W = 1280, SRC_H = 720, CROP = { x: 300, y: 40, s: 680 };
+  let state = 'idle', paused = false;
+
+  function layoutIntro() {
+    // fill the screen, letterboxed, centred
+    // landscape: whole frame, letterboxed. portrait: zoom so the drawing fills the width
+    let k = Math.min(innerWidth / SRC_W, innerHeight / SRC_H), left, top;
+    if (innerWidth / innerHeight < 1) {
+      k = Math.min(innerWidth * 0.98 / CROP.s, innerHeight / SRC_H * 2);
+      left = (innerWidth - CROP.s * k) / 2 - CROP.x * k;
+      top = (innerHeight - CROP.s * k) / 2 - CROP.y * k;
+    } else {
+      left = (innerWidth - SRC_W * k) / 2; top = (innerHeight - SRC_H * k) / 2;
+    }
+    iv.style.width = SRC_W * k + 'px'; iv.style.height = SRC_H * k + 'px';
+    iv.style.left = left + 'px'; iv.style.top = top + 'px';
+    return { k, left, top };
+  }
+  function fly() {
+    if (state !== 'playing') return;
+    state = 'flying';
+    const v = layoutIntro();
+    const r = art.getBoundingClientRect();
+    const scale = r.width / (CROP.s * v.k);
+    const dx = r.left - v.left - CROP.x * v.k * scale;
+    const dy = r.top - v.top - CROP.y * v.k * scale;
+    // keep the intro's timing: start the hero loop where the drawing is writing again
+    if (!paused) { lv.currentTime = 0; lv.play().catch(() => {}); }
+    // fade the edges of the frame so only the drawing travels into the hero
+    const cx = (CROP.x + CROP.s / 2) * v.k, cy = (CROP.y + CROP.s / 2) * v.k, rad = CROP.s * v.k / 2;
+    const m = `radial-gradient(circle ${rad}px at ${cx}px ${cy}px, #000 74%, transparent 100%)`;
+    iv.style.webkitMaskImage = m; iv.style.maskImage = m;
+    requestAnimationFrame(() => {
+      iv.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+      intro.classList.add('flying');
+      body.classList.remove('intro-on');
+    });
+    setTimeout(() => { intro.hidden = true; iv.pause(); state = 'done'; }, 1150);
+  }
+  function startIntro() {
+    if (reduce) { body.classList.remove('intro-on'); intro.hidden = true; state = 'done'; return; }
+    scrollTo(0, 0);
+    state = 'playing';
+    intro.hidden = false;
+    intro.classList.remove('flying');
+    iv.style.transition = 'none'; iv.style.transform = 'none';
+    iv.style.webkitMaskImage = ''; iv.style.maskImage = '';
+    layoutIntro();
+    void iv.offsetWidth; iv.style.transition = '';
+    body.classList.add('intro-on');
+    lv.pause();
+    iv.currentTime = 0;
+    iv.play().catch(fly);
+  }
+  iv.addEventListener('timeupdate', () => { if (iv.duration && iv.duration - iv.currentTime < 0.25) fly(); });
+  iv.addEventListener('ended', fly);
+  addEventListener('resize', () => { if (state === 'playing') layoutIntro(); });
+  document.getElementById('skip').addEventListener('click', fly);
+  addEventListener('keydown', e => { if (e.key === 'Escape') fly(); });
+  soundBtn.addEventListener('click', () => {
+    iv.muted = !iv.muted;
+    soundBtn.setAttribute('aria-pressed', String(!iv.muted));
+    soundBtn.querySelector('span').textContent = iv.muted ? 'Sound on' : 'Sound off';
+    document.getElementById('wave').style.opacity = iv.muted ? 1 : .25;
+  });
+  document.getElementById('replay').addEventListener('click', startIntro);
+  pauseBtn.addEventListener('click', () => {
+    paused = !paused;
+    if (paused) { lv.pause(); pi.innerHTML = '<path d="M4 2.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 4 2.5z"/>'; pauseBtn.setAttribute('aria-label', 'Play animation'); }
+    else { lv.play().catch(() => {}); pi.innerHTML = '<rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/>'; pauseBtn.setAttribute('aria-label', 'Pause animation'); }
+  });
+  startIntro();
+}
+</script>
+</body>
+</html>
