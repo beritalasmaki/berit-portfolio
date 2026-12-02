@@ -777,3 +777,6 @@ html[data-intro="flying"] .intro {
     transform: none;
   }
 }
+
+/* Learning loop (LoopDiagram): visible focus ring on a stage's hit area. */
+.loop-stage:focus-visible .loop-focus { stroke: #222; stroke-width: 2; }

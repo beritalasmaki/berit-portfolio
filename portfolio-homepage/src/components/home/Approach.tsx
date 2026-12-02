@@ -1,68 +1,8 @@
+import LoopDiagram from "./LoopDiagram";
 import SectionDivider from "./SectionDivider";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 type Copy = Dictionary["approach"];
-
-const CX = 210;
-const CY = 214;
-const R = 158.5;
-const at = (deg: number, r = R) => {
-  const a = (deg * Math.PI) / 180;
-  return [CX + r * Math.cos(a), CY + r * Math.sin(a)] as const;
-};
-const DOT_ANGLES = [-90, -18, 54, 126, 198];
-const ARROW_ANGLES = [-54, 18, 90, 162, 234];
-
-/** Ring of five stages around a three-circle Venn (Figma "Loop diagram"). */
-function LoopDiagram({ copy }: { copy: Copy }) {
-  const [research, define, ideate, tryIt, learn] = copy.loopStages;
-  const stage = "font-mono-label uppercase";
-  const stageProps = { fill: "#A45B0B", fontSize: 14.45, letterSpacing: "0.1em", textAnchor: "middle" as const };
-  return (
-    <svg
-      viewBox="-16 0 468 420"
-      role="img"
-      aria-label={copy.loopAlt}
-      className="block h-auto w-full max-w-[320px] lg:max-w-[420px] shrink-0"
-    >
-      <circle cx={CX} cy={CY} r="158" fill="none" stroke="#8A8580" strokeWidth="1.56" strokeDasharray="1.67 5.56" />
-      <circle cx="158" cy="180" r="70" fill="none" stroke="#222" strokeWidth="1.3" />
-      <circle cx="262" cy="180" r="70" fill="none" stroke="#8A8580" strokeWidth="1.3" />
-      <circle cx="210" cy="262" r="70" fill="none" stroke="#222" strokeWidth="1.3" />
-      {DOT_ANGLES.map((deg) => {
-        const [x, y] = at(deg);
-        return <circle key={deg} cx={x} cy={y} r="6.5" fill="#FC890C" />;
-      })}
-      {ARROW_ANGLES.map((deg) => {
-        const [x, y] = at(deg);
-        return (
-          <path
-            key={deg}
-            d="M-4 -5.5 L3 0 L-4 5.5"
-            transform={`translate(${x} ${y}) rotate(${deg + 90})`}
-            fill="none"
-            stroke="#FC890C"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        );
-      })}
-      <g className={stage} style={{ fontFamily: "var(--font-quicksand), sans-serif", fontWeight: 700 }}>
-        <text x="215" y="40" {...stageProps}>{research}</text>
-        <text x="380" y="172" {...stageProps} textAnchor="start">{define}</text>
-        <text x="322" y="348" {...stageProps} textAnchor="start">{ideate}</text>
-        <text x="104" y="348" {...stageProps} textAnchor="end">{tryIt}</text>
-        <text x="48" y="172" {...stageProps} textAnchor="end">{learn}</text>
-      </g>
-      <g style={{ fontFamily: "var(--font-nunito), sans-serif", fontWeight: 600 }} fill="#222" fontSize="14" textAnchor="middle">
-        <text x="140" y="178">{copy.loopCircles[0]}</text>
-        <text x="280" y="178">{copy.loopCircles[1]}</text>
-        <text x="210" y="281">{copy.loopCircles[2]}</text>
-      </g>
-    </svg>
-  );
-}
 
 export default function Approach({ copy }: { copy: Copy }) {
   return (

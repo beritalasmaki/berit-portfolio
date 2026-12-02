@@ -432,6 +432,16 @@ export const en = {
     loopAlt: "A learning loop with five stages: research, define, ideate, try and learn, around the overlap of user, business and development.",
     loopStages: ["Research", "Define", "Ideate", "Try", "Learn"],
     loopCircles: ["User", "Business", "Development"],
+    loopHint: "Select a stage to read more.",
+    loopPause: "Pause animation",
+    loopPlay: "Play animation",
+    loopNotes: [
+      "Talk to users, look at the context and find out what actually needs solving.",
+      "Pick the problem worth solving and agree what success looks like.",
+      "Explore options together with developers and the business before settling on one.",
+      "Build the smallest thing that can be tested, and put it in front of real people.",
+      "See what worked and what did not, and decide what to try next.",
+    ],
     loopTitle: "Development work is never a straight line with an end, but a learning loop.",
     loopBody: "Each round teaches the team something new and shows what to try next. A round only counts when it works for the user, the business and development at once.",
     lenses: [

@@ -433,6 +433,16 @@ export const fi: Dictionary = {
     loopAlt: "Oppimissykli viidellä vaiheella: tutkimus, määrittely, ideointi, kokeilu ja oppiminen käyttäjän, liiketoiminnan ja kehityksen leikkauskohdan ympärillä.", // TODO(review)
     loopStages: ["Tutki", "Määrittele", "Ideoi", "Kokeile", "Opi"], // TODO(review)
     loopCircles: ["Käyttäjä", "Liiketoiminta", "Kehitys"], // TODO(review)
+    loopHint: "Valitse vaihe, niin näet siitä lisää.", // TODO(review)
+    loopPause: "Pysäytä animaatio", // TODO(review)
+    loopPlay: "Käynnistä animaatio", // TODO(review)
+    loopNotes: [
+      "Puhu käyttäjien kanssa, tutki asiayhteyttä ja selvitä, mikä oikeasti pitää ratkaista.", // TODO(review)
+      "Valitse ongelma, jonka ratkaiseminen kannattaa, ja sovi, miltä onnistuminen näyttää.", // TODO(review)
+      "Tutki vaihtoehtoja yhdessä kehittäjien ja liiketoiminnan kanssa, ennen kuin päätät yhden.", // TODO(review)
+      "Rakenna pienin testattava asia ja vie se oikeiden ihmisten eteen.", // TODO(review)
+      "Katso, mikä toimi ja mikä ei, ja päätä, mitä kokeillaan seuraavaksi.", // TODO(review)
+    ],
     loopTitle: "Kehitystyö ei ole suora viiva, jolla on loppu, vaan oppimissykli.", // TODO(review)
     loopBody: "Jokainen kierros opettaa tiimille jotain uutta ja näyttää, mitä kokeilla seuraavaksi. Kierros lasketaan vasta, kun se toimii käyttäjälle, liiketoiminnalle ja kehitykselle yhtä aikaa.", // TODO(review)
     lenses: [
