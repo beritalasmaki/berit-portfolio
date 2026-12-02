@@ -1,6 +1,10 @@
-// English copy for the /fi route for now: the Finnish site reads in English
-// except for the "Uusi tuote (0→1)" tab label, until the Finnish copy is
-// written. Structure must stay identical to `en.ts`; the type is derived from it.
+// Suomenkielinen sisältö kaikelle muulle paitsi tapaustutkimuksille ja
+// blogikirjoituksille (ne ovat kansiossa `src/data`). Kirjoitettu suomi-finnish-skillin
+// ohjeilla; uudet merkkijonot on merkitty `TODO(review)`. Rakenteen on oltava
+// täsmälleen sama kuin `en.ts`:ssä; tyyppi johdetaan sieltä.
+//
+// Tekstin sävy: asiantunteva mutta lämmin, sinuttelu, puhekielisyyttä
+// välttäen ("minä" vain silloin, kun se on luontevaa).
 
 import type { Dictionary } from "./en";
 import type { PartnerGroup } from "@/data/partner-companies";
@@ -8,386 +12,385 @@ import type { PartnerGroup } from "@/data/partner-companies";
 export const fi: Dictionary = {
   site: {
     name: "Berit Alasmäki",
-    /** Under the wordmark in the header and footer (uppercase via CSS). */
-    role: "UX & Product Designer",
-    /** Extra letter-spacing for the name so both lockup lines are equally wide;
-     * measured per language (see Logo.tsx). */
-    nameTracking: "0.0616em",
-    roleTracking: "0.14em",
-    homeLabel: "Berit Alasmäki — home",
+    role: "UX-suunnittelija",
+    // Nimi on 152 px leveä normaalilla kirjainvälillä; 16 merkin roolirivi
+    // venytetään saman levyiseksi (ks. Logo.tsx).
+    nameTracking: "0em",
+    roleTracking: "0.26em",
+    homeLabel: "Berit Alasmäki, etusivu",
   },
 
   meta: {
-    titleSuffix: "By Berit Alasmäki",
+    titleSuffix: "Berit Alasmäki",
     home: {
-      title: "UX Designer in Finland | Berit Alasmäki",
+      title: "UX-suunnittelija Suomessa | Berit Alasmäki",
       description:
-        "Berit Alasmäki is a senior UX and UI/UX designer in Finland with 10+ years of experience in expert tools, public sector services, service design and design systems. See selected case studies.",
+        "Berit Alasmäki on Suomessa työskentelevä senior UX- ja UI/UX-suunnittelija, jolla on yli 10 vuoden kokemus asiantuntijatyökaluista, julkisen sektorin palveluista, palvelumuotoilusta ja design systemeistä. Tutustu valittuihin asiakasprojekteihin.",
     },
     blog: {
-      title: "Blog",
+      title: "Blogi",
       description:
-        "Writing on UX, product design and bringing AI into organizations, from ten years of design work.",
+        "Kirjoituksia UX-suunnittelusta, tuotesuunnittelusta ja tekoälyn tuomisesta organisaatioihin kymmenen vuoden suunnittelutyön pohjalta.",
     },
     jsonLd: {
-      jobTitle: "Senior UX & Product Designer",
+      jobTitle: "Senior UX- ja tuotesuunnittelija",
       description:
-        "Senior UX and UI/UX designer based in Finland, with more than ten years of experience designing expert tools, public sector services and design systems.",
+        "Suomessa työskentelevä senior UX- ja UI/UX-suunnittelija, jolla on yli kymmenen vuoden kokemus asiantuntijatyökalujen, julkisen sektorin palveluiden ja design systemien suunnittelusta.",
       knowsAbout: [
-        "UX design",
-        "UI design",
-        "Product design",
-        "Service design",
-        "Design systems",
+        "UX-suunnittelu",
+        "UI-suunnittelu",
+        "Tuotesuunnittelu",
+        "Palvelumuotoilu",
+        "Design systemit",
         "DesignOps",
-        "User research",
-        "Usability testing",
-        "Information architecture",
-        "Accessibility",
-        "AI-assisted design and prototyping",
+        "Käyttäjätutkimus",
+        "Käytettävyystestaus",
+        "Tietoarkkitehtuuri",
+        "Saavutettavuus",
+        "Tekoälyavusteinen suunnittelu ja prototypointi",
       ],
-      blogName: "Berit Alasmäki — Blog",
+      blogName: "Berit Alasmäki – Blogi",
     },
   },
 
   common: {
-    backToTop: "Back to top",
-    primaryNav: "Primary",
-    /** The link to the *other* language, written in that language. */
+    backToTop: "Takaisin ylös",
+    primaryNav: "Päävalikko",
     otherLanguage: { code: "EN", name: "English", aria: "Switch to English", lang: "en" },
   },
 
   header: {
     nav: {
-      caseStudies: { label: "Selected case studies", short: "Case studies" },
-      about: "About",
-      process: "My Process",
-      blog: "Blog",
+      caseStudies: { label: "Valitut työt", short: "Työt" },
+      about: "Minusta",
+      process: "Prosessini",
+      blog: "Blogi",
     },
-    backToWork: "Back to work",
-    backToBlog: "Back to blog",
-    linkedin: "Connect with me on LinkedIn",
-    github: "Visit my GitHub",
+    backToWork: "Takaisin töihin",
+    backToBlog: "Takaisin blogiin",
+    linkedin: "Ota yhteyttä LinkedInissä",
+    github: "Katso GitHub-profiilini",
     linkedinShort: "LinkedIn",
     githubShort: "GitHub",
-    contact: "Contact",
-    openMenu: "Open menu",
-    closeMenu: "Close menu",
-    work: "Work",
-    menu: "Menu",
-    menuClose: "Close",
-    home: "Berit Alasmäki, home",
-    role: "Senior designer",
+    contact: "Ota yhteyttä",
+    openMenu: "Avaa valikko",
+    closeMenu: "Sulje valikko",
+    // TODO(review): new FI strings
+    work: "Työt",
+    menu: "Valikko",
+    menuClose: "Sulje",
+    home: "Berit Alasmäki, etusivu",
+    role: "UX-suunnittelija", // TODO(review): shorter than EN so the phone header fits
   },
 
-  /** The redesigned home page: header, hero, what I do, numbers. */
   hero: {
     photoAlt: "Berit Alasmäki",
-    greeting: "Moi! I’m Berit.",
-    headline: "Careful design for the people who use, fund and build the product.",
-    lead: "I’m a senior designer with 10 years of experience in B2B, industrial and public sector products. I take early ideas to a first release, build design systems that teams actually use, and work side by side with developers so nothing gets lost in handoff.",
+    // TODO(review): new FI strings
+    greeting: "Moi! Olen Berit.",
+    headline: "Huolellista suunnittelua niille, jotka käyttävät, rahoittavat ja rakentavat tuotetta.",
+    lead: "Olen senior-suunnittelija, jolla on 10 vuoden kokemus B2B-, teollisuus- ja julkisen sektorin tuotteista. Vien varhaiset ideat ensimmäiseen julkaisuun, rakennan design systemejä, joita tiimit oikeasti käyttävät, ja teen tiivistä yhteistyötä kehittäjien kanssa, jotta mikään ei katoa luovutuksessa.",
     links: {
-      label: "Find me online",
+      label: "Löydät minut verkosta",
       linkedin: "LinkedIn",
       github: "GitHub",
-      email: "Email",
-      opensNewTab: "(opens in a new tab)",
+      email: "Sähköposti",
+      opensNewTab: "(avautuu uuteen välilehteen)",
     },
     animation: {
-      /** Read by screen readers instead of the video. */
-      alt: "Line drawing of Berit writing in her notebook, looking up to think and getting an idea.",
-      pause: "Pause animation",
-      play: "Play animation",
+      alt: "Viivapiirros, jossa Berit kirjoittaa vihkoonsa, nostaa katseensa miettimään ja saa idean.",
+      pause: "Pysäytä animaatio",
+      play: "Toista animaatio",
     },
-    servicesLabel: "What I do",
+    servicesLabel: "Mitä teen",
     services: [
-      { eyebrow: "Products from 0 to 1", title: "From idea to first release", body: "An early idea becomes a first release that solves the core problem." },
-      { eyebrow: "Design systems", title: "Built on what works", body: "Created from what the organisation already has, so many teams stay consistent." },
-      { eyebrow: "DesignOps", title: "Design and development in step", body: "Tools, handoff and ways of working that keep a team shipping." },
+      { eyebrow: "Tuotteet nollasta ykköseen", title: "Ideasta ensimmäiseen julkaisuun", body: "Varhaisesta ideasta syntyy ensimmäinen julkaisu, joka ratkaisee ydinongelman." },
+      { eyebrow: "Design systemit", title: "Rakennettu sen varaan, mikä toimii", body: "Syntyvät organisaation nykyisistä lähtökohdista, ja monet tiimit pysyvät samalla linjalla." },
+      { eyebrow: "DesignOps", title: "Suunnittelu ja kehitys samassa tahdissa", body: "Työkalut, luovutus ja työtavat, joiden varassa tiimi saa työt maaliin." },
     ],
-    statsLabel: "Experience in numbers",
+    statsLabel: "Kokemus numeroina",
     stats: [
-      { value: "10", label: "Years in design" },
-      { value: "10", label: "Clients" },
-      { value: "25+", label: "Projects" },
+      { value: "10", label: "Vuotta suunnittelussa" },
+      { value: "10", label: "Asiakasta" },
+      { value: "25+", label: "Projektia" },
     ],
   },
 
-  /** The intro that plays on the first visit of a session. */
   intro: {
     label: "Intro",
-    videoLabel: "Line drawing of Berit writing, thinking and getting an idea.",
-    line1: "Moi! I’m Berit.",
-    line2: "Let me show you how I work.",
-    soundOn: "Sound on",
-    soundOff: "Sound off",
-    skip: "Skip intro",
+    videoLabel: "Viivapiirros, jossa Berit kirjoittaa, miettii ja saa idean.",
+    line1: "Moi! Olen Berit.",
+    line2: "Näytän, miten työskentelen.", // TODO(review)
+    // TODO(review): new FI strings
+    soundOn: "Ääni päällä",
+    soundOff: "Ääni pois",
+    skip: "Ohita intro",
   },
 
   clients: {
-    heading: "Organizations I have worked with",
+    heading: "Organisaatiot, joiden kanssa olen työskennellyt",
   },
 
   mindTabs: {
-    heading: "How do I work?",
-    aside: "Three questions about how I work.",
-    tablistLabel: "Questions",
+    heading: "Miten työskentelen?",
+    aside: "Kolme kysymystä siitä, miten työskentelen.",
+    tablistLabel: "Kysymykset",
     tabs: [
       {
-        question: "How do I keep my collaboration skills up to date?",
-        body: "Developer collaboration looks different than it did a few years ago. I stay in the conversation while developers build, instead of handing over a finished design and disappearing. I build working prototypes myself with tools like Claude Design, and I also work directly in code: a component, or a specific part of a site, as a first version for a developer to review. Developers see real components early, with their loading, error and empty states, instead of static images to interpret.",
+        question: "Miten pidän yhteistyötaidot ajan tasalla?",
+        body: "Yhteistyö kehittäjien kanssa on muuttunut muutamassa vuodessa. Pysyn mukana keskustelussa koko toteutuksen ajan sen sijaan, että luovuttaisin valmiin suunnitelman ja katoaisin. Rakennan itse toimivia prototyyppejä esimerkiksi Claude Designilla, ja teen töitä myös suoraan koodissa: rakennan komponentin tai tietyn osan sivustosta ensimmäiseksi versioksi, jonka kehittäjä katselmoi. Näin kehittäjät näkevät oikeita komponentteja ja niiden lataus-, virhe- ja tyhjätilat jo varhain eivätkä vain staattisia kuvia, joita pitäisi tulkita.",
         highlight:
-          "On a municipal education system with many municipalities and vendors, I ran the team's daily meetings and created the workshop process the team used to move from research to real concepts.",
-        linkLabel: "See the Municipal Education System case study →",
+          "Kuntien opetusjärjestelmähankkeessa, jossa oli mukana useita kuntia ja toimittajia, vedin tiimin päivittäiset palaverit ja suunnittelin työpajaprosessin, jonka avulla tiimi eteni tutkimuksesta konkreettisiin konsepteihin.",
+        linkLabel: "Lue asiakasprojekti: kuntien opetusjärjestelmä →",
         study: "education-platform",
       },
       {
-        question: "How do I approach complex problems?",
-        body: "I start by mapping the problem: who is affected, how the work happens today and where it gets stuck. Then I build early concepts and test them with real users. I plan enough to get moving, not every detail in advance, then adapt as we learn. I keep the goal and the measures of success in sight, so each change still points at the goal.",
+        question: "Miten lähestyn monimutkaisia ongelmia?",
+        body: "Aloitan kartoittamalla ongelman: keitä asia koskee, miten työ tehdään nykyään ja missä se tökkii. Sen jälkeen rakennan varhaisia konsepteja ja testaan niitä oikeiden käyttäjien kanssa. En yritä suunnitella jokaista yksityiskohtaa etukäteen, vaan suunnittelen sen verran, että pääsen liikkeelle, ja mukaudun oppimisen mukana. Pidän tavoitteen ja onnistumisen mittarit näkyvissä, jotta jokainen muutos vie kohti tavoitetta.",
         highlight:
-          "Modernizing old environmental data systems meant working with tools researchers had used for years without a clear structure. Instead of waiting for a perfect solution, I focused on releasing something useful quickly, and then improving it based on what we learned.",
-        linkLabel: "See the Environmental Data Systems case study →",
+          "Vanhojen ympäristödatajärjestelmien uudistaminen tarkoitti työtä välineillä, joita tutkijat olivat käyttäneet vuosia ilman selkeää rakennetta. Sen sijaan, että olisin odottanut täydellistä ratkaisua, keskityin julkaisemaan nopeasti jotain hyödyllistä ja parantamaan sitä sen mukaan, mitä opimme.",
+        linkLabel: "Lue asiakasprojekti: ympäristödatajärjestelmät →",
         study: "environmental-data-tool",
       },
       {
-        question: "How do I know a design is ready to build?",
-        body: "I prefer to release something, learn from real feedback, and improve it, instead of spending too much time perfecting a first version nobody has tested yet.",
+        question: "Mistä tiedän, että suunnitelma on valmis toteutettavaksi?",
+        body: "Julkaisen mieluummin jotain, opin todellisesta palautteesta ja parannan sitä sen sijaan, että viilaisin liian pitkään ensimmäistä versiota, jota kukaan ei ole vielä testannut.",
         highlight:
-          "A university's digital portal launched as a first version, then kept improving based on real usage after launch.",
-        linkLabel: "See the University Onboarding case study →",
+          "Yliopiston digitaalinen portaali julkaistiin ensimmäisenä versiona ja kehittyi sen jälkeen jatkuvasti todellisen käytön perusteella.",
+        linkLabel: "Lue asiakasprojekti: yliopiston digitaalinen perehdytys →",
         study: "university-ai-tool",
       },
-    ] as { question: string; body: string; highlight: string; linkLabel: string; study: string }[],
+    ],
   },
 
   caseStudies: {
-    heading: "A closer look at the work.",
-    projectOne: "project",
-    projectMany: "projects",
+    heading: "Tarkempi katsaus projekteihini.",
+    projectOne: "projekti",
+    projectMany: "projektia",
     designSystem: {
-      label: "Design system · Work sample",
+      label: "Design system · Työnäyte",
       headline: "DS by Berit",
       description:
-        "I built this design system to show that I can create, build, develop and manage one. It has tokens, accessible components and documentation in code, and a matching UI kit in Figma. Design changes start in Figma, and the code is updated to match.",
-      logoAlt: "DS by Berit logo",
-      uiKitCaption: "UI Kit in Figma",
-      uiKitAlt: "The Button page in the Figma UI kit, showing every button state in a light and a dark theme.",
-      libraryCaption: "Published Component Library page",
-      libraryAlt: "The Buttons page on the published design system site, with its navigation and an on-this-page list.",
-      siteLabel: "Open the design system",
-      figmaLabel: "Open the Figma UI kit",
-      useCaseLabel: "View use case",
-      repoLabel: "View the code on GitHub",
-      opensNewTab: " (opens in a new tab)",
+        "Rakensin tämän design systemin osoittaakseni, että osaan luoda, rakentaa, kehittää ja hallinnoida sellaista. Siihen kuuluvat tokenit, saavutettavat komponentit ja dokumentaatio koodina sekä vastaava UI Kit Figmassa. Muutokset suunnitellaan ensin Figmassa, ja koodi päivitetään niiden mukaan.",
+      logoAlt: "DS by Beritin logo",
+      uiKitCaption: "UI Kit Figmassa",
+      uiKitAlt: "Figman UI Kitin Button-sivu, jolla kaikki painikkeen tilat näkyvät vaaleassa ja tummassa teemassa.",
+      libraryCaption: "Julkaistu komponenttikirjastosivu",
+      libraryAlt: "Julkaistun Design System -sivuston Buttons-sivu navigaatioineen ja sivun sisällysluettelo.",
+      siteLabel: "Avaa Design System",
+      figmaLabel: "Avaa Figman UI Kit",
+      useCaseLabel: "Katso käyttötapaus",
+      repoLabel: "Katso koodi GitHubissa",
+      opensNewTab: " (avautuu uuteen välilehteen)",
     },
   },
 
   about: {
-    heading: "About Me",
-    aside: "The person behind the pixels.",
-    closing: "We agree, together, on what success looks like before the work starts.",
-    greeting: "Hey, happy to have you here! ♥",
+    heading: "Minusta",
+    aside: "Ihminen pikselien takana.",
+    closing: "Sovimme yhdessä, miltä onnistuminen näyttää, ennen kuin työ alkaa.",
+    greeting: "Moi! Mukavaa, että poikkesit sivuillani. ♥",
     photoAlt: "Berit Alasmäki",
     paragraphs: [
-      "Growing up in a small town in Finland, I never expected to end up in tech, let alone design. I studied IT and web development, but my real start in design happened almost by accident: a friend brought me into his startup while I was still in high school, and that's where I first got hands-on experience with both design tools and code. I've been curious about both ever since.",
-      "Ten years in design, nine of them as a consultant, taught me to move between very different worlds: public sector platforms, industrial tools, environmental data systems, often as the only designer in the room. I've worked on more than 25 projects, and each one shaped how I work today. That kind of work forces you to care about your craft, because there might not be anyone else to catch what you miss.",
-      "I value quality work, clear focus, and strong collaboration. Instead of worrying about how AI is changing design, I take a practical approach: I use the tools that make sense, keep improving my process, and keep building solid product experiences.",
+      "Tulen alun perin pieneltä paikkakunnalta Satakunnasta enkä koskaan ajatellut päätyväni teknologia-alalle, saati suunnittelijaksi. Opiskelin aikoinaan tietojenkäsittelyä ja sovelluskehitystä, mutta polkuni alalle alkoi lukioaikana, kun eräs kaverini pyysi mukaan hänen startup-yritykseensä. Olin mukana nelisen vuotta, minkä aikana sain vankan kokemuksen sekä koodaus- että suunnittelutyökaluista. Siitä lähtien muotoilu ja koodaus ovat pitäneet otteessaan.",
+      "Olen työskennellyt suunnittelijana kymmenen vuotta, joista yhdeksän konsulttina. Taustani julkisen sektorin alustoista, teollisuuden työkaluista ja ympäristödatasta on opettanut mutkattomaan liikkumiseen eri toimialojen välillä. Yli 25 projektia on opettanut ottamaan työn jäljestä täyden vastuun, tein töitä sitten yksin tai tiimissä.",
+      "Minulle on tärkeää, että töissä on selkeä suunta, tiimissä hyvä henki ja että hommat tehdään kunnolla ja huolella.",
     ],
-    linkedin: "Connect on LinkedIn",
-    musicLabel: "Music I keep listening to",
-    musicTitle: "Spotify playlist: music I keep listening to",
+    linkedin: "Ota yhteyttä LinkedInissä",
+    musicLabel: "Musiikkia, jota kuuntelen yhä uudestaan",
+    musicTitle: "Spotify-soittolista: musiikkia, jota kuuntelen yhä uudestaan",
     workingWithMe: {
-      heading: "Working with me",
-      hintHover: "hover for more",
-      hintPress: "press for more",
+      heading: "Yhteistyö kanssani",
+      hintHover: "vie hiiri päälle",
+      hintPress: "napauta",
       items: [
         {
-          statement: "I'll push back, respectfully.",
+          statement: "Haastan ajatuksia, en ihmisiä.",
           detail:
-            "If something won't work for users or developers, I'll say so early. I always explain the reason, not just share an opinion.",
+            "Jos jokin ei toimi käyttäjille tai kehittäjille, sanon sen ajoissa. Perustelen aina syyn enkä vain kerro mielipidettäni.",
         },
         {
-          statement: "I'll make the coffee and bring the snacks.",
-          detail: "Good work happens in a good mood. I like keeping the atmosphere light, even during crunch time.",
+          statement: "Keitän kahvit ja huolehdin hyvästä tekemisen meiningistä.",
+          detail: "Hyvä työ syntyy hyvässä mielentilassa. Pidän ilmapiirin kevyenä silloinkin, kun kiire on kovimmillaan.",
         },
         {
-          statement: "I'll notice the details that matter.",
-          detail: "Not every detail needs attention, but the ones that affect trust or usability always get mine.",
-        },
-        {
-          statement: "I'll ask for feedback early, not just at the end.",
-          detail: "I'd rather show a rough version early than a polished one too late to change.",
-        },
-        {
-          statement: "I'll speak up for both the user and the developer building it.",
+          statement: "Huomaan yksityiskohdat, joilla on merkitystä.",
           detail:
-            "Good design has to work for the person using it and the person building it. I try not to forget either side.",
+            "Kaikkiin yksityiskohtiin ei tarvitse tarttua, mutta luottamukseen ja käytettävyyteen vaikuttavat saavat aina huomioni.",
+        },
+        {
+          statement: "Pyydän palautetta heti alussa, en vasta lopussa.",
+          detail: "Näytän mieluummin keskeneräisen version ajoissa kuin viimeistellyn liian myöhään, kun mitään ei enää voi muuttaa.",
+        },
+        {
+          statement: "Ymmärrän sekä käyttäjän tarpeita että kehittäjän arkea.",
+          detail:
+            "Hyvän suunnittelun täytyy toimia sekä sen käyttäjälle että toteuttajalle. Yritän olla unohtamatta kumpaakaan.",
         },
       ],
     },
   },
 
   whatIDo: {
-    heading: "What I do",
+    heading: "Mitä teen",
     groups: [
       {
-        title: "Research and understanding",
-        body: "User research and interviews, usability testing, journey mapping, service blueprints. Finding out how work actually happens before deciding what to build.",
+        title: "Käyttäjätutkimus ja arjen ymmärrys",
+        body: "Tutkin ja haastattelen käyttäjiä, testaan käytettävyyttä sekä kartoitan asiakaspolkuja ja palvelukaavioita. Haluan ymmärtää, miten työ arjessa todella tehdään, ennen kuin linjataan, mitä lähdetään rakentamaan.",
       },
       {
-        title: "Design and delivery",
-        body: "UI flows and interface design, process diagrams and prototypes. I read and modify front-end code, and build working components or specific parts of a site in code rather than only static screens.",
+        title: "UI/UX-suunnittelu- ja kehitystyö (Software Design Engineering)",
+        body: "Suunnittelen käyttöliittymiä ja käyttäjäpolkuja sekä luon prosessikaavioita ja prototyyppejä. Koska osaan lukea ja muokata frontend-koodia, teen staattisten kuvien sijaan suoraan koodattuja prototyyppejä tai tuotantoon meneviä sivuja ja komponentteja.",
       },
       {
-        title: "Design systems and DesignOps",
-        body: "Design systems from tokens to components, built so that developers can pull from them directly. DesignOps keeps design and development in step: shared tools, clear naming, documentation and ways of working that help a team deliver consistently.",
+        title: "Design system ja DesignOps",
+        body: "Rakennan design systemejä tokeneista komponentteihin niin, että kehittäjät voivat hyödyntää niitä suoraan. DesignOps pitää suunnittelun ja kehityksen samassa tahdissa: yhteiset työkalut, selkeä nimeäminen, dokumentaatio ja työtavat, joiden avulla tiimi toimittaa johdonmukaisesti.",
       },
       {
-        title: "Working with AI tools",
-        body: "I build prototypes and real components with AI tooling, and I know how to direct an agent rather than accept what it produces: writing the rules it works from, and reviewing what came out. I built my own design system this way.",
+        title: "Tekoälyavusteinen muotoilu ja kehitys",
+        body: "Hyödynnän tekoälytyökaluja prototyyppien ja komponenttien rakentamisessa. En vain hyväksy tekoälyn tuotoksia sellaisenaan, vaan ohjaan sitä: määrittelen pelisäännöt ja tarkastan lopputuloksen kriittisesti. Esimerkiksi oma design systemini on syntynyt tällä tavoin.",
       },
       {
-        title: "Facilitation and co-design",
-        body: "Workshops that bring users, stakeholders and developers to the same table, from mapping today's pain points to co-designing what comes next.",
+        title: "Fasilitointi ja yhteissuunnittelu",
+        body: "Fasilitoin työpajoja, joissa käyttäjät, sidosryhmät ja kehittäjät pääsevät samaan pöytään: nykyisten kipupisteiden kartoituksesta tulevien ratkaisujen yhteissuunnitteluun.",
       },
       {
-        title: "Planning and measuring",
-        body: "Supporting a product owner through planning and prioritisation, setting the measures that show whether a design worked, and a lean approach to getting something usable in front of people early.",
+        title: "Suunnittelu ja mittaaminen",
+        body: "Autan tiimiä priorisoinnissa ja suunnittelussa. Varmistan mittareiden avulla, että tekeminen menee oikeaan suuntaan, ja uskon siihen, että keskeneräinenkin mutta käyttökelpoinen versio kannattaa viedä ihmisten eteen mahdollisimman aikaisin.",
       },
     ],
   },
 
   process: {
-    headingLines: ["Every project gets", "the approach it needs."],
+    headingLines: ["Jokainen projekti saa", "tarvitsemansa lähestymistavan."],
     intro:
-      "Sometimes that means weeks of research before anything gets drawn. Sometimes it means a prototype in someone's hands the same afternoon. Pick a project type to see how the shape changes.",
-    kindQuestion: "What kind of project?",
-    tablistLabel: "Project type",
-    timelineHeading: "Typical timeline",
-    weekPrefix: "W",
-    weekUnit: "w",
-    decimal: ".",
-    emptyTitle: "Click a step to see how I work.",
-    emptyBody: "Each one has a reason it exists, and a reason I sometimes leave it out.",
-    whenLabel: "When I use this",
-    skipLabel: "I skip this when…",
+      "Joskus se tarkoittaa viikkojen tutkimusta ennen kuin mitään piirretään. Joskus prototyyppi on jonkun käsissä jo samana iltapäivänä. Valitse projektityyppi, niin näet, miten kokonaisuus muuttuu.",
+    kindQuestion: "Millainen projekti?",
+    tablistLabel: "Projektityyppi",
+    timelineHeading: "Tyypillinen aikajana",
+    weekPrefix: "Vk",
+    weekUnit: "vk",
+    decimal: ",",
+    emptyTitle: "Valitse vaihe, niin näet, miten työskentelen.",
+    emptyBody: "Jokaisella vaiheella on syynsä, ja syynsä sille, miksi joskus jätän sen pois.",
+    whenLabel: "Milloin käytän tätä",
+    skipLabel: "Jätän tämän väliin, kun…",
     categories: {
-      research: "Research",
-      design: "Design",
-      code: "Code",
-      testing: "Testing",
-      systems: "Systems",
-      ship: "Launch",
+      research: "Tutkimus",
+      design: "Suunnittelu",
+      code: "Koodi",
+      testing: "Testaus",
+      systems: "Järjestelmät",
+      ship: "Julkaisu",
     },
     tabs: {
-      zeroToOne: { label: "Uusi tuote (0→1)", duration: "~10 weeks" },
-      prototype: { label: "Rapid Prototype", duration: "~2 weeks" },
-      designSystem: { label: "Design System", duration: "~6 weeks" },
-      redesign: { label: "Redesign", duration: "~8 weeks" },
+      zeroToOne: { label: "Uusi tuote (0→1)", duration: "~10 viikkoa" },
+      prototype: { label: "Nopea prototyyppi", duration: "~2 viikkoa" },
+      designSystem: { label: "Design system", duration: "~6 viikkoa" },
+      redesign: { label: "Uudistus", duration: "~8 viikkoa" },
     },
     stages: {
       research: {
-        name: "Research",
-        block: "Research",
-        when: "When I'm working in a new domain, or the problem is tricky. I talk to real users, look around, and find out what actually needs solving.",
-        skip: "The problem is already well understood, or we need to move fast and learn from a real release.",
+        name: "Tutkimus",
+        block: "Tutkimus",
+        when: "Kun työskentelen uudella alalla tai ongelma on hankala. Puhun oikeiden käyttäjien kanssa, katselen ympärilleni ja selvitän, mikä oikeasti kaipaa ratkaisua.",
+        skip: "Ongelma on jo hyvin ymmärretty tai meidän on edettävä nopeasti ja opittava oikeasta julkaisusta.",
       },
       discovery: {
-        name: "Discovery",
-        block: "Discovery",
-        when: "I talk to the people involved (stakeholders), look at similar products (competitive analysis), and learn what limits we're working with (business constraints).",
-        skip: "It's a small personal project, or the limits are already clear.",
+        name: "Kartoitus",
+        block: "Kartoitus",
+        when: "Keskustelen osallisten (sidosryhmien) kanssa, tutustun vastaaviin tuotteisiin (kilpailija-analyysi) ja selvitän, mitkä reunaehdot liiketoiminnalla on.",
+        skip: "Kyseessä on pieni henkilökohtainen projekti tai reunaehdot ovat jo selvillä.",
       },
       flows: {
-        name: "Flows & IA",
-        block: "Flows & IA",
-        when: "For big products with many paths. I draw out the whole journey (user flows, information architecture) before I design any screens.",
-        skip: "It's a simple tool where there's really only one way through.",
+        name: "Käyttäjäpolut ja tietoarkkitehtuuri",
+        block: "Polut & rakenne",
+        when: "Suurille tuotteille, joissa on monta eri polkua. Piirrän koko matkan (käyttäjäpolut, tietoarkkitehtuuri) ennen kuin suunnittelen yhtään näkymää.",
+        skip: "Kyseessä on yksinkertainen työkalu, jossa on käytännössä vain yksi tapa edetä.",
       },
       wireframes: {
-        name: "Wireframes",
-        block: "Wireframes",
-        when: "When I need to test if the structure makes sense before I make it look good.",
-        skip: "I already know the direction, or it's faster to just build it.",
+        name: "Wireframet",
+        block: "Wireframet",
+        when: "Kun haluan testata, onko rakenne järkevä, ennen kuin teen siitä kauniin.",
+        skip: "Suunta on jo selvä tai on nopeampaa vain rakentaa se.",
       },
       ui: {
-        name: "UI Design",
-        block: "UI Design",
-        when: "Making it look and feel right (components, interactions, visual polish).",
-        skip: "We're doing quick prototypes where we just want to learn something fast, not make it pretty.",
+        name: "UI-suunnittelu",
+        block: "UI-suunnittelu",
+        when: "Viimeistelen sen näyttämään ja tuntumaan oikealta (komponentit, vuorovaikutus, visuaalinen viimeistely).",
+        skip: "Teemme nopeita prototyyppejä, joilla halutaan oppia jotain nopeasti eikä tehdä siitä kaunista.",
       },
       testing: {
-        name: "User Testing",
-        block: "User Testing",
-        when: "Before big decisions or launches. I watch real users use it and listen to what they say.",
-        skip: "It's a small change where we can just check the numbers afterward.",
+        name: "Käyttäjätestaus",
+        block: "Käyttäjätestaus",
+        when: "Ennen isoja päätöksiä tai julkaisuja. Katson, kuinka oikeat käyttäjät käyttävät sitä, ja kuuntelen, mitä he sanovat.",
+        skip: "Kyseessä on pieni muutos, jonka vaikutuksen voi tarkistaa jälkikäteen luvuista.",
       },
       iterate: {
-        name: "Iterate",
-        block: "Iterate",
-        when: "After every round of feedback. The first version is never the final one.",
-        skip: "Never. This step always happens.",
+        name: "Iterointi",
+        block: "Iterointi",
+        when: "Jokaisen palautekierroksen jälkeen. Ensimmäinen versio ei ole koskaan lopullinen.",
+        skip: "Ei koskaan. Tämä vaihe on aina mukana.",
       },
       handoff: {
-        name: "Handover",
-        block: "Handover",
-        when: "Writing down exactly what should be built, and working closely with developers so nothing gets lost along the way.",
-        skip: "I'm building it myself, or working side by side with a developer already.",
+        name: "Luovutus kehitykseen",
+        block: "Luovutus",
+        when: "Kirjaan ylös tarkasti, mitä pitää rakentaa, ja teen tiivistä yhteistyötä kehittäjien kanssa, jotta mikään ei katoa matkalla.",
+        skip: "Rakennan sen itse tai työskentelen jo rinnakkain kehittäjän kanssa.",
       },
       ship: {
-        name: "Launch",
-        block: "Launch",
-        when: "Release it to real users and learn from how they actually use it.",
-        skip: "Never. Releasing it is how you find out whether it works.",
+        name: "Julkaisu",
+        block: "Julkaisu",
+        when: "Julkaisen sen oikeille käyttäjille ja opin siitä, miten sitä todella käytetään.",
+        skip: "Ei koskaan. Julkaisemalla selviää, toimiiko se.",
       },
       aiAssisted: {
-        name: "AI-assisted",
-        block: "AI-assisted",
-        when: "Using AI to sketch ideas, write code, or try out options faster.",
-        skip: "The work needs careful thinking and real craft, not speed.",
+        name: "Tekoälyavusteinen työ",
+        block: "Tekoäly",
+        when: "Käytän tekoälyä ideoiden luonnosteluun, koodin kirjoittamiseen tai vaihtoehtojen kokeilemiseen nopeammin.",
+        skip: "Työ vaatii huolellista ajattelua ja aitoa ammattitaitoa, ei nopeutta.",
       },
       buildInCode: {
-        name: "Build in Code",
-        block: "Build in Code",
-        when: "When building it is the fastest way to know if it works, especially for things users need to feel and use.",
-        skip: "We still don't know what we're building yet.",
+        name: "Rakentaminen koodilla",
+        block: "Koodaus",
+        when: "Kun rakentaminen on nopein tapa selvittää, toimiiko se, erityisesti asioissa, jotka käyttäjän täytyy päästä kokemaan ja kokeilemaan itse.",
+        skip: "Emme vielä tiedä, mitä olemme rakentamassa.",
       },
       tokens: {
-        name: "Tokens & Systems",
-        block: "Tokens & Systems",
-        when: "Setting up building blocks and rules (components and design tokens) that the whole team can reuse, plus the documentation to go with it.",
-        skip: "It's a one-off project that won't need to grow or be reused.",
+        name: "Tokenit ja järjestelmät",
+        block: "Tokenit & järjestelmät",
+        when: "Pystytän rakennuspalikat ja säännöt (komponentit ja design tokenit), joita koko tiimi voi käyttää uudelleen, sekä niihin kuuluvan dokumentaation.",
+        skip: "Kyseessä on kertaluonteinen projekti, jonka ei tarvitse kasvaa eikä tulla uudelleen käytetyksi.",
       },
     },
   },
 
   aiProcess: {
-    kicker: "Starting point · First version",
-    heading: "How my process works with AI",
-    body: "I use AI to draft and to check, never to decide. The project's context is written down first, so the AI works from facts and not from guesses, and real people test. In client projects I use this only when the client allows AI tools.",
-    linkLabel: "Read how I work with AI →",
+    kicker: "Lähtökohta · Ensimmäinen versio",
+    heading: "Näin prosessini kulkee tekoälyn kanssa",
+    body: "Käytän tekoälyä luonnosteluun ja tarkistamiseen, en päättämiseen. Projektin konteksti kirjoitetaan ensin ylös, jotta tekoäly toimii faktojen eikä arvausten pohjalta, ja oikeat ihmiset testaavat. Asiakasprojekteissa käytän tekoälyä vain silloin, kun asiakas on sen sallinut.",
+    linkLabel: "Lue, miten työskentelen tekoälyn kanssa →",
   },
 
   contact: {
-    headingLine1: "What could we",
-    headingLine2Before: "make ",
-    headingAccent: "better?",
-    lead: "Tell me what you're building, what's getting in the way, and where you want to go.",
-    linkedin: "Connect on LinkedIn",
-    statuses: ["Open to work", "Open to networking", "Open to brainstorming"],
-    statusWidth: "172px",
-    statusSrOnly: "Open to work, networking, and brainstorming",
+    headingLine1: "Mitä voisimme",
+    headingLine2Before: "tehdä ",
+    headingAccent: "paremmin?",
+    lead: "Kerro, mitä olet rakentamassa, mikä on tiellä ja minne haluat päästä.",
+    linkedin: "Ota yhteyttä LinkedInissä",
+    statuses: ["Avoin työtarjouksille", "Avoin verkostoitumiselle", "Avoin ideoinnille"],
+    statusWidth: "200px",
+    statusSrOnly: "Avoin työtarjouksille, verkostoitumiselle ja ideoinnille",
   },
 
   partners: {
-    heading: "Collaborators",
+    heading: "Yhteistyökumppanit",
     // "{name}" is the person's first name.
-    linkedin: "{name} on LinkedIn",
-    newTab: "(opens in a new tab)",
+    linkedin: "{name} LinkedInissä",
+    newTab: "(aukeaa uuteen välilehteen)",
     // Subtitle of a one-person card that belongs to an organization.
     // Link to the organization's own site (expanded panel).
-    orgSite: "Visit {org}",
-    roleAtOrg: "{role} at {org}",
+    orgSite: "Siirry sivustolle {org}",
+    roleAtOrg: "{role}, {org}",
     // One entry per card: Anna and Michelle each get their own, side by side.
     // Put several people in one group to share a card. Add a group per new
     // collaborator; organizations live in src/data/partner-companies.ts.
@@ -400,7 +403,7 @@ export const fi: Dictionary = {
             role: "Strategic Design Lead & Co-founder",
             photo: "/empact/anna.png",
             linkedinUrl: "https://www.linkedin.com/in/annapyyluoma/",
-            bio: "I'm a service designer who helps organizations work more effectively and work out how the needs created by a changing world should shape what they do. I specialise in strategic design, service design and change management. I'm a skilled facilitator and developer of work communities, and I get excited about working with social innovation. My dream project would involve special groups in an empowering future-visioning initiative that helps organizations adapt their work to meet those groups better. I want to use my design expertise to advance a sustainable future and inclusivity.",
+            bio: "Olen palvelumuotoilija, joka tukee organisaatioita tekemään työtään tehokkaammin ja hahmottelemaan, miten muuttuvan maailman synnyttämät tarpeet tulisi huomioida toiminnassa. Olen erikoistunut strategiseen suunnitteluun, palvelumuotoiluun ja muutosjohtamiseen. Olen näppärä työyhteisöjen fasilitaattori ja kehittäjä, ja innostun sosiaalisten innovaatioiden parissa työskentelystä. Unelmaprojektini olisi osallistaa erityisryhmiä voimauttavaan tulevaisuusvisioinnin hankkeeseen, joka auttaisi organisaatioita mukauttamaan toimintaansa kohtaamaan erityisryhmät paremmin. Haluan hyödyntää muotoiluosaamistani kestävän tulevaisuuden ja inklusiivisuuden edistämiseen.",
           },
         ],
       },
@@ -412,247 +415,245 @@ export const fi: Dictionary = {
             role: "Inclusive Design Lead & Co-founder",
             photo: "/empact/michelle.png",
             linkedinUrl: "https://www.linkedin.com/in/michelle-sahalestime/",
-            bio: "I'm a service designer who wants to make both the digital and the physical society more equal and more useful to all of us. I've worked on equality-related challenges for 14 years, in non-profits, at the UN, in academia and at a consultancy. Human-centred design has been an essential part of my work since 2016. My health and communications background in the third sector gives me a strong base for helping associations, unions and small businesses build impactful, accessible services. I'm especially energised by projects where I can concretely involve minorities in the design process, and so help create equal organizations and services.",
+            bio: "Olen palvelumuotoilija, joka haluaa tehdä niin digitaalisesta kuin fyysisestä yhteiskunnasta tasa-arvoisemman ja meitä kaikkia palvelevan. Olen työskennellyt yhdenvertaisuuteen liittyvien haasteiden parissa jo 14 vuoden ajan, järjestöissä, YK:lla, akatemiassa ja konsulttifirmassa. Vuodesta 2016 ihmiskeskeinen suunnittelu on ollut olennainen osa työtäni. Terveys- ja viestintäalan taustani kolmannelta sektorilta antaa minulle vahvan pohjan auttaa järjestöjä, liittoja ja pienyrityksiä kehittämään vaikuttavia ja saavutettavia palveluita. Minua innostavat erityisesti projektit, joissa voin olla konkreettisesti mukana osallistamassa vähemmistöjä muotoiluprosessiin, ja näin ollen tuottaa yhdenvertaisia organisaatioita ja palveluja.",
           },
         ],
       },
     ] as PartnerGroup[],
   },
 
-  /** Home page, phase 2: organisations, approach, contact. */
   approach: {
-    label: "My approach",
-    title: "From vision to MVP",
+    label: "Toimintatapani", // TODO(review)
+    title: "Visiosta MVP:hen", // TODO(review)
     steps: [
-      { title: "Target state (vision)", body: "Explore the problem without today's limits. It shows the direction and gets the team behind it." },
-      { title: "Realistic improvement", body: "Fits today's limits and still works later. Together we look for where a small extra effort adds the most value." },
-      { title: "First release (MVP)", body: "Scoped with developers and the product owner. Solves the core problem." },
+      { title: "Tavoitetila (visio)", body: "Tutkitaan ongelmaa ilman nykyhetken rajoitteita. Se näyttää suunnan ja saa tiimin sitoutumaan siihen." }, // TODO(review)
+      { title: "Realistinen parannus", body: "Mahtuu nykyisiin rajoihin ja kestää myös tulevaisuudessa. Etsimme yhdessä kohdan, jossa pieni lisäpanos tuottaa eniten arvoa." }, // TODO(review)
+      { title: "Ensimmäinen julkaisu (MVP)", body: "Rajaus tehdään kehittäjien ja tuoteomistajan kanssa. Julkaisu ratkaisee ydinongelman." }, // TODO(review)
     ],
-    loopAlt: "A learning loop with five stages: research, define, ideate, try and learn, around the overlap of user, business and development.",
-    loopStages: ["Research", "Define", "Ideate", "Try", "Learn"],
-    loopCircles: ["User", "Business", "Development"],
-    loopHint: "Select a stage to read more.",
-    loopPause: "Pause animation",
-    loopPlay: "Play animation",
+    loopAlt: "Oppimissykli, jossa on viisi vaihetta: tutkiminen, määrittely, ideointi, kokeilu ja oppiminen. Vaiheet kiertävät käyttäjän, liiketoiminnan ja kehityksen yhteistä aluetta.", // TODO(review)
+    loopStages: ["Tutki", "Määrittele", "Ideoi", "Kokeile", "Opi"], // TODO(review)
+    loopCircles: ["Käyttäjä", "Liiketoiminta", "Kehitys"], // TODO(review)
+    loopHint: "Valitse vaihe ja lue lisää.", // TODO(review)
+    loopPause: "Pysäytä animaatio", // TODO(review)
+    loopPlay: "Käynnistä animaatio", // TODO(review)
     loopNotes: [
-      "Talk to users, look at the context and find out what actually needs solving.",
-      "Pick the problem worth solving and agree what success looks like.",
-      "Explore options together with developers and the business before settling on one.",
-      "Build the smallest thing that can be tested, and put it in front of real people.",
-      "See what worked and what did not, and decide what to try next.",
+      "Puhu käyttäjien kanssa, tutki toimintaympäristöä ja selvitä, mikä oikeasti pitää ratkaista.", // TODO(review)
+      "Valitse ratkaisemisen arvoinen ongelma ja sovi, miltä onnistuminen näyttää.", // TODO(review)
+      "Selvitä vaihtoehtoja yhdessä kehittäjien ja liiketoiminnan kanssa, ennen kuin valitset yhden.", // TODO(review)
+      "Rakenna pienin testattavissa oleva kokonaisuus ja vie se oikeiden ihmisten eteen.", // TODO(review)
+      "Katso, mikä toimi ja mikä ei, ja päätä, mitä kokeillaan seuraavaksi.", // TODO(review)
     ],
-    loopTitle: "Development work is never a straight line with an end, but a learning loop.",
-    loopBody: "Each round teaches the team something new and shows what to try next. A round only counts when it works for the user, the business and development at once.",
+    loopTitle: "Kehitystyö ei ole suora viiva, jolla on loppu, vaan oppimissykli.", // TODO(review)
+    loopBody: "Jokainen kierros opettaa tiimille jotain uutta ja osoittaa, mitä kokeilla seuraavaksi. Kierros lasketaan vasta, kun se toimii samaan aikaan käyttäjälle, liiketoiminnalle ja kehitykselle.", // TODO(review)
     lenses: [
-      { label: "User", question: "Does it solve a real problem for the people using it?" },
-      { label: "Development", question: "Can it be built, maintained and grown?" },
-      { label: "Business", question: "Does it move the outcomes that matter?" },
+      { label: "Käyttäjä", question: "Ratkaiseeko se oikean ongelman niille, jotka sitä käyttävät?" }, // TODO(review)
+      { label: "Kehitys", question: "Onko sen mahdollista rakentaa, ylläpitää ja laajentaa?" }, // TODO(review)
+      { label: "Liiketoiminta", question: "Liikuttaako se tuloksia, joilla on merkitystä?" }, // TODO(review)
     ],
   },
   contactHome: {
-    heading: ["Building something new?", "Let's talk."],
-    lead: "Starting something new, or growing a design system and the way your team works? Let's talk.",
-    email: "Email me",
+    heading: ["Rakennatko jotain uutta?", "Puhutaan."], // TODO(review)
+    lead: "Aloitatko jotain uutta vai kasvatatko design systemiä ja tiimisi työtapoja? Puhutaan.", // TODO(review)
+    email: "Lähetä sähköpostia", // TODO(review)
     linkedin: "LinkedIn",
-    opensNewTab: "(opens in a new tab)",
+    opensNewTab: "(avautuu uuteen välilehteen)", // TODO(review)
     copyright: "© {year} Berit Alasmäki",
   },
 
-  /** About page (Figma "About 1440"). */
   aboutPage: {
     meta: {
-      title: "About Berit Alasmäki | Senior UX & Product Designer",
+      title: "Tietoa Berit Alasmäestä | Senior UX- ja tuotesuunnittelija", // TODO(review)
       description:
-        "Product designer with 10+ years of experience taking complex digital products from zero to one and scaling the systems behind them. Experience, education, skills and how I work.",
+        "Tuotesuunnittelija, jolla on yli 10 vuoden kokemus monimutkaisten digitaalisten tuotteiden viemisestä nollasta ykköseen ja niiden taustalla olevien järjestelmien skaalaamisesta. Kokemus, koulutus, osaaminen ja työtapani.", // TODO(review)
     },
-    title: "About",
-    portraitAlt: "Portrait of Berit Alasmäki against an orange wall.",
-    lead: "I’m a product designer with 10+ years of experience taking complex digital products from zero to one and scaling the systems behind them.",
+    title: "Minusta", // TODO(review)
+    portraitAlt: "Muotokuva Berit Alasmäestä oranssia seinää vasten.", // TODO(review)
+    lead: "Olen tuotesuunnittelija, jolla on yli 10 vuoden kokemus monimutkaisten digitaalisten tuotteiden viemisestä nollasta ykköseen ja niiden taustalla olevien järjestelmien skaalaamisesta.", // TODO(review)
     paragraphs: [
-      "Most of my work sits in industrial, public sector, education, and environmental data domains often as the sole designer responsible for product direction, UX architecture, and the bridge to engineering. I’m used to stepping into ambiguous problems with domain experts and engineers, defining what actually needs to be built, and shipping working code alongside the team.",
-      "Beyond individual features, I focus on the foundations that let products scale: design systems, cross-team workflows, and shared standards that keep design and engineering aligned as complexity grows.",
+      "Työni painottuu teollisuuteen, julkiseen sektoriin, koulutukseen ja ympäristödataan. Olen usein ainoa suunnittelija, joka vastaa tuotteen suunnasta, UX-arkkitehtuurista ja yhteydestä kehitykseen. Olen tottunut astumaan epäselviin ongelmiin yhdessä alan asiantuntijoiden ja kehittäjien kanssa, määrittelemään, mitä oikeasti pitää rakentaa, ja toimittamaan toimivaa koodia tiimin rinnalla.", // TODO(review)
+      "Yksittäisiä ominaisuuksia enemmän keskityn perustaan, jonka varaan tuotteet rakentuvat ja skaalautuvat: design systemeihin, tiimien väliseen työskentelyyn ja yhteisiin standardeihin, jotka pitävät suunnittelun ja kehityksen samalla linjalla monimutkaisuuden kasvaessa.", // TODO(review)
     ],
     facts: {
-      location: { label: "Location", lines: ["Remote: anywhere", "Onsite: Helsinki, Finland"] },
-      languages: { label: "Languages", lines: ["Finnish: native", "English: excellent", "Swedish: basic"] },
-      contact: { label: "Contact", email: "Email", linkedin: "LinkedIn", github: "GitHub" },
+      location: { label: "Sijainti", lines: ["Etänä: mistä tahansa", "Paikan päällä: Helsinki"] }, // TODO(review)
+      languages: { label: "Kielet", lines: ["Suomi: äidinkieli", "Englanti: erinomainen", "Ruotsi: perustaso"] }, // TODO(review)
+      contact: { label: "Yhteystiedot", email: "Sähköposti", linkedin: "LinkedIn", github: "GitHub" }, // TODO(review)
     },
     experience: {
-      title: "10+ years of experience",
+      title: "Yli 10 vuoden kokemus", // TODO(review)
       jobs: [
         {
           company: "Gofore Oyj",
-          years: "2018—2026",
-          role: "Senior UX Designer / Product Designer Consultant",
-          summary: "Designed UI/UX across 25+ digital service projects, scaled design systems and brought AI tools into design workflows.",
+          years: "2018–2026",
+          role: "Senior UX -suunnittelija / tuotesuunnittelija, konsultti", // TODO(review)
+          summary: "Suunnittelin käyttöliittymiä ja käyttökokemuksia yli 25 digitaalisessa palveluhankkeessa, skaalasin design systemejä ja toin tekoälytyökalut osaksi suunnittelun työnkulkuja.", // TODO(review)
         },
         {
           company: "Leadin",
           years: "2017",
-          role: "Front-end Developer / UX Designer Consultant",
-          summary: "Combined UI design with front-end implementation, building a code-aware way of working with developers.",
+          role: "Front-end-kehittäjä / UX-suunnittelija, konsultti", // TODO(review)
+          summary: "Yhdistin käyttöliittymäsuunnittelun ja front-end-toteutuksen ja rakensin koodia ymmärtävän tavan työskennellä kehittäjien kanssa.", // TODO(review)
         },
         {
           company: "Xoop Oy",
-          years: "2012—2016",
-          role: "Design, Marketing & Product Development",
-          summary: "UI design, branding and digital marketing in a fast-paced startup. A foundation in rapid prototyping and end-to-end product delivery.",
+          years: "2012–2016",
+          role: "Suunnittelu, markkinointi ja tuotekehitys", // TODO(review)
+          summary: "Käyttöliittymäsuunnittelua, brändäystä ja digitaalista markkinointia nopeasti etenevässä startup-yrityksessä. Sain pohjan nopealle prototypoinnille ja tuotteen toimittamiselle alusta loppuun.", // TODO(review)
         },
       ],
     },
     education: {
-      title: "Education",
+      title: "Koulutus", // TODO(review)
       degrees: [
-        { name: "MBA, Digitalisation Management and Development", school: "Vaasa University of Applied Sciences · 2026" },
-        { name: "BBA, Business Information Technology", school: "Vaasa University of Applied Sciences · 2018" },
+        { name: "Tradenomi (YAMK), digitalisaation johtaminen ja kehittäminen", school: "Vaasan ammattikorkeakoulu · 2026" }, // TODO(review)
+        { name: "Tradenomi (AMK), tietojenkäsittely", school: "Vaasan ammattikorkeakoulu · 2018" }, // TODO(review)
       ],
-      thesisLabel: "Thesis",
-      thesisTitle: "Design System Governance, Contribution Model, Migration and Adoption",
-      thesisLink: "Read the thesis on Theseus (in Finnish)",
+      thesisLabel: "Opinnäytetyö", // TODO(review)
+      thesisTitle: "design systemin tuotteistaminen ja johtaminen: palvelumallin kehittäminen julkisen sektorin digitalisaatiohankkeisiin", // TODO(review)
+      thesisLink: "Lue opinnäytetyö Theseuksessa", // TODO(review)
       thesisUrl: "https://www.theseus.fi/items/f6a21835-ccc6-496c-b6a3-341a814a798c",
-      opensNewTab: "(opens in a new tab)",
+      opensNewTab: "(avautuu uuteen välilehteen)", // TODO(review)
     },
     skills: {
-      title: "Skills and tools",
-      skillsLabel: "Skills",
+      title: "Osaaminen ja työkalut", // TODO(review)
+      skillsLabel: "Osaaminen", // TODO(review)
       skills: [
-        "Design Systems",
+        "Design systemit",
         "DesignOps",
-        "UI/UX Design",
-        "Service Design / Strategic Design",
-        "Design & Code (Front-End Development)",
-        "Accessibility / WCAG",
-        "AI-powered Design",
+        "UI/UX-suunnittelu", // TODO(review)
+        "Palvelumuotoilu / strateginen muotoilu", // TODO(review)
+        "Suunnittelu ja koodi (front-end-kehitys)", // TODO(review)
+        "Saavutettavuus / WCAG",
+        "Tekoälyavusteinen suunnittelu", // TODO(review)
       ],
-      toolsLabel: "Tools",
+      toolsLabel: "Työkalut", // TODO(review)
       tools: ["Figma", "Claude Design", "Miro / Mural", "Adobe Illustrator", "VSCode", "Claude Code"],
     },
-    /** Phone only (Figma "About me"): the longer story, between the intro and the rest. */
+    /** Vain puhelimessa: pidempi tarina intron alla. */
     aboutMe: {
-      title: "About me",
+      title: "Lisää minusta", // TODO(review)
       paragraphs: [
-        "Growing up in a small town in Finland, I never expected to end up in tech, let alone design. I studied IT and web development, but my real start in design happened almost by accident: a friend brought me into his startup while I was still in high school, and that's where I first got hands-on experience with both design tools and code. I've been curious about both ever since.",
-        "Ten years in design, nine of them as a consultant, taught me to move between very different worlds: public sector platforms, industrial tools, environmental data systems, often as the only designer in the room. I've worked on more than 25 projects, and each one shaped how I work today. That kind of work forces you to care about your craft, because there might not be anyone else to catch what you miss.",
-        "I value quality work, clear focus and strong collaboration. Instead of worrying about how AI is changing design, I take a practical approach: I use the tools that make sense, keep improving my process, and keep building solid product experiences.",
+        "Kasvoin pienellä paikkakunnalla Suomessa enkä koskaan odottanut päätyväni teknologia-alalle, saati suunnittelijaksi. Opiskelin tietotekniikkaa ja verkkokehitystä, mutta todellinen alku suunnittelussa tapahtui melkein vahingossa: ystäväni otti minut mukaan startup-yritykseensä jo lukioaikana, ja siellä sain ensimmäisen käytännön kokemukseni sekä suunnittelutyökaluista että koodista. Molemmat ovat kiinnostaneet minua siitä lähtien.", // TODO(review)
+        "Kymmenen vuotta suunnittelussa, joista yhdeksän konsulttina, on opettanut minut liikkumaan hyvin erilaisten maailmojen välillä: julkisen sektorin alustoilla, teollisuuden työkaluissa ja ympäristödatajärjestelmissä, usein huoneen ainoana suunnittelijana. Olen työskennellyt yli 25 projektissa, ja jokainen on muokannut tapaani tehdä työtä. Sellainen työ saa välittämään työnsä laadusta, koska kukaan muu ei välttämättä huomaa sitä, minkä itse ohittaa.", // TODO(review)
+        "Arvostan laadukasta työtä, selkeää suuntaa ja toimivaa yhteistyötä. Sen sijaan että murehtisin, miten tekoäly muuttaa suunnittelua, toimin käytännönläheisesti: käytän työkaluja, jotka ovat järkeviä, kehitän prosessiani jatkuvasti ja rakennan edelleen toimivia tuotekokemuksia.", // TODO(review)
       ],
-      linkedin: "Connect on LinkedIn",
+      linkedin: "Ota yhteyttä LinkedInissä", // TODO(review)
     },
-    /** Phone only (Figma "How I think"): the two newest posts as round links. */
+    /** Vain puhelimessa: kaksi uusinta kirjoitusta pyöreinä linkkeinä. */
     think: {
-      title: "How I think",
-      subtitle: "Notes on design systems, AI and how teams build products.",
-      allPosts: "All posts",
+      title: "Näin ajattelen", // TODO(review)
+      subtitle: "Muistiinpanoja design systemeistä, tekoälystä ja siitä, miten tiimit rakentavat tuotteita.", // TODO(review)
+      allPosts: "Kaikki kirjoitukset", // TODO(review)
     },
     working: {
-      title: "Working with me",
-      subtitle: "What it is like to work together.",
+      title: "Yhteistyö kanssani", // TODO(review)
+      subtitle: "Millaista kanssani on tehdä töitä.", // TODO(review)
       rows: [
-        { title: "I'll push back, respectfully.", body: "If something won't work for users or developers, I'll say so early. I always explain the reason, not just share an opinion." },
-        { title: "I'll make the coffee and bring the snacks.", body: "Good work happens in a good mood. I like keeping the atmosphere light, even during crunch time." },
-        { title: "I'll notice the details that matter.", body: "Not every detail needs attention, but the ones that affect trust or usability always get mine." },
-        { title: "I'll ask for feedback early, not just at the end.", body: "I'd rather show a rough version early than a polished one too late to change." },
-        { title: "I'll speak up for both the user and the developer building it.", body: "Good design has to work for the person using it and the person building it. I try not to forget either side." },
+        { title: "Sanon vastaan tarvittaessa, kunnioittavasti.", body: "Jos jokin ei toimi käyttäjille tai kehittäjille, sanon sen ajoissa. Perustelen aina syyn enkä vain kerro mielipidettäni." }, // TODO(review)
+        { title: "Keitän kahvit ja tuon naposteltavaa.", body: "Hyvä työ syntyy hyvässä mielialassa. Pidän ilmapiirin kevyenä myös kiireisinä aikoina." }, // TODO(review)
+        { title: "Huomaan yksityiskohdat, joilla on merkitystä.", body: "Kaikki yksityiskohdat eivät vaadi huomiota, mutta ne, jotka vaikuttavat luottamukseen tai käytettävyyteen, saavat aina huomioni." }, // TODO(review)
+        { title: "Pyydän palautetta ajoissa, en vasta lopussa.", body: "Näytän mieluummin keskeneräisen version ajoissa kuin viimeistellyn liian myöhään muutettavaksi." }, // TODO(review)
+        { title: "Puhun sekä käyttäjän että tuotetta rakentavan kehittäjän puolesta.", body: "Hyvän suunnittelun pitää toimia sekä käyttäjälle että rakentajalle. Yritän olla unohtamatta kumpaakaan." }, // TODO(review)
       ],
     },
   },
 
   footer: {
-    credit: "Designed & built by Berit. Powered by Claude and Vercel.",
+    credit: "Suunnitellut ja rakentanut Berit. Toteutettu Clauden ja Vercelin avulla.",
   },
 
   caseStudy: {
-    backLink: "Back to work",
-    breadcrumbEyebrow: "Case study",
-    liveProject: "Visit live project ↗",
-    role: "Role:",
-    focus: "Focus:",
-    readingTime: "~{min} min read",
-    startingPointEyebrow: "The brief",
-    watchVideo: "Watch the walkthrough",
-    startingPoint: "Starting Point",
-    aboutProject: "About the project",
-    screensToc: "Examples of UI-screens",
-    selectedScreens: "Selected screens",
-    screensNote: "Desktop and mobile, one platform",
-    screensHeading: "Examples of UI screens",
-    prevScreenshot: "Previous screenshot",
-    nextScreenshot: "Next screenshot",
-    zoomIn: "Zoom in",
-    zoomOut: "Zoom out",
-    close: "Close ✕",
-    swipeHint: "‹ swipe to see more ›",
+    backLink: "Takaisin töihin",
+    breadcrumbEyebrow: "Asiakasprojekti",
+    liveProject: "Katso toimiva projekti ↗",
+    role: "Rooli:",
+    focus: "Painopiste:",
+    readingTime: "~{min} min lukuaika",
+    startingPointEyebrow: "Toimeksianto",
+    watchVideo: "Katso esittely",
+    startingPoint: "Lähtötilanne",
+    aboutProject: "Tietoa projektista",
+    screensToc: "Esimerkkejä käyttöliittymänäkymistä",
+    selectedScreens: "Valittuja näkymiä",
+    screensNote: "Työpöytä ja mobiili, yksi alusta",
+    screensHeading: "Esimerkkejä käyttöliittymänäkymistä",
+    prevScreenshot: "Edellinen kuvakaappaus",
+    nextScreenshot: "Seuraava kuvakaappaus",
+    zoomIn: "Lähennä",
+    zoomOut: "Loitonna",
+    close: "Sulje ✕",
+    swipeHint: "‹ pyyhkäise nähdäksesi lisää ›",
     story: {
-      tldr: "TL;DR",
-      background: "Background",
-      problem: "The challenge",
-      constraints: "What made it hard",
-      process: "Process",
-      shipped: "What shipped",
-      impact: "Impact",
-      reflections: "Reflections",
-      enlarge: "Open larger: {caption}",
+      tldr: "Lyhyesti",
+      background: "Tausta",
+      problem: "Haaste",
+      constraints: "Mikä teki siitä vaikeaa",
+      process: "Prosessi",
+      shipped: "Mitä julkaistiin",
+      impact: "Vaikutus",
+      reflections: "Opit",
+      enlarge: "Avaa suurempana: {caption}",
     },
-    impactEyebrow: "Results",
-    impact: "The Impact",
-    startedEyebrow: "Background",
-    started: "How it started",
-    challengesEyebrow: "The hard parts",
-    challenges: "Challenges & Problem-Solving",
-    differentlyEyebrow: "In hindsight",
-    differently: "What I would do differently",
-    otherEyebrow: "Keep reading",
-    other: "Other case studies",
-    viewCaseStudy: "View case study →",
-    backToMain: "Back to main page",
-    glance: { eyebrow: "At a glance", heading: "The short version", problem: "The problem", role: "My role", decisions: "Decisions I made", outcome: "The outcome" },
-    onThisPage: "On this page",
-    navigateTo: "Navigate to...",
-    showMore: "Show more",
-    showLess: "Show less",
+    impactEyebrow: "Tulokset",
+    impact: "Vaikutus",
+    startedEyebrow: "Tausta",
+    started: "Näin kaikki alkoi",
+    challengesEyebrow: "Vaikeat kohdat",
+    challenges: "Haasteet ja ongelmanratkaisu",
+    differentlyEyebrow: "Jälkiviisaana",
+    differently: "Mitä tekisin toisin",
+    otherEyebrow: "Lue lisää",
+    other: "Muut asiakasprojektit",
+    viewCaseStudy: "Lue asiakasprojekti →",
+    backToMain: "Takaisin etusivulle",
+    glance: { eyebrow: "Lyhyesti", heading: "Tiivistettynä", problem: "Ongelma", role: "Roolini", decisions: "Ratkaisu ja toteutus", outcome: "Lopputulos" },
+    onThisPage: "Tällä sivulla",
+    navigateTo: "Siirry kohtaan…",
+    showMore: "Näytä lisää",
+    showLess: "Näytä vähemmän",
   },
 
   blog: {
-    eyebrow: "Blog",
-    heading: ["Notes on design & ", "change"],
+    eyebrow: "Blogi",
+    heading: ["Muistiinpanoja suunnittelusta ja ", "muutoksesta"],
     intro:
-      "Writing on UX, product design and bringing AI into organizations, drawn from the projects I've worked on.",
-    postsLabel: "Posts",
-    filterLabel: "Filter posts by topic",
-    allPosts: "All posts",
-    countAll: "{count} posts",
-    countTopic: "{count} posts about {topic}",
-    noPosts: "No posts yet — check back soon.",
-    topics: "Topics",
-    readPost: "Read the post",
-    seriesPart: "Part {part}",
-    seriesPartOf: "Part {part} of {total}",
-    readingTime: "~{min} min read",
-    updated: "Updated",
-    series: "Series",
-    youAreHere: "(you are here)",
-    intro_toc: "Introduction",
-    keepReading: "Keep reading",
-    moreFromBlog: "More from the blog",
-    backToAll: "Back to all posts",
-    share: "Share",
-    opensNewTab: " (opens in a new tab)",
-    copyLink: "Copy link",
-    linkCopied: "Link copied",
-    copyFailed: "Couldn't copy — copy the address from the address bar",
-    more: "More…",
-    diagram: "Diagram",
-    ladderRung: "rung",
+      "Kirjoituksia UX-suunnittelusta, tuotesuunnittelusta ja tekoälyn tuomisesta organisaatioihin, tekemieni projektien pohjalta.",
+    postsLabel: "Kirjoitukset",
+    filterLabel: "Rajaa kirjoituksia aiheen mukaan",
+    allPosts: "Kaikki kirjoitukset",
+    countAll: "{count} kirjoitusta",
+    countTopic: "{count} kirjoitusta aiheesta {topic}",
+    noPosts: "Kirjoituksia ei vielä ole, palaa pian uudelleen.",
+    topics: "Aiheet",
+    readPost: "Lue kirjoitus",
+    seriesPart: "Osa {part}",
+    seriesPartOf: "Osa {part}/{total}",
+    readingTime: "~{min} min lukuaika",
+    updated: "Päivitetty",
+    series: "Sarja",
+    youAreHere: "(olet tässä)",
+    intro_toc: "Johdanto",
+    keepReading: "Lue lisää",
+    moreFromBlog: "Lisää blogista",
+    backToAll: "Takaisin kaikkiin kirjoituksiin",
+    share: "Jaa",
+    opensNewTab: " (avautuu uuteen välilehteen)",
+    copyLink: "Kopioi linkki",
+    linkCopied: "Linkki kopioitu",
+    copyFailed: "Kopiointi ei onnistunut. Kopioi osoite selaimen osoiterivistä.",
+    more: "Lisää…",
+    diagram: "Kaavio",
+    ladderRung: "porras",
     okr: {
-      objective: "Objective",
-      objectiveQuestion: "Where are we heading?",
-      measuredBy: "measured by key results",
-      keyResults: "Key results",
-      keyResultsQuestion: "How do we know we got there?",
-      keyResultsHint: "A number you can check",
-      achievedThrough: "achieved through initiatives",
-      initiatives: "Initiatives",
-      initiativesQuestion: "What do we do about it?",
-      initiativesHint: "Can change along the way",
+      objective: "Tavoite",
+      objectiveQuestion: "Mihin olemme menossa?",
+      measuredBy: "mitataan avaintuloksilla",
+      keyResults: "Avaintulokset",
+      keyResultsQuestion: "Mistä tiedämme päässeemme perille?",
+      keyResultsHint: "Luku, jonka voi tarkistaa",
+      achievedThrough: "saavutetaan toimenpiteillä",
+      initiatives: "Toimenpiteet",
+      initiativesQuestion: "Mitä teemme sen eteen?",
+      initiativesHint: "Voivat muuttua matkan varrella",
     },
   },
 };
