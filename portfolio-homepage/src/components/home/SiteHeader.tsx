@@ -25,7 +25,7 @@ export default function SiteHeader({
   copy: Copy;
   switchHref: string;
   /** The page the header is on; `home` links to its own sections with plain anchors. */
-  current: "home" | "about";
+  current: "home" | "about" | "blog";
 }) {
   const { header, common } = copy;
   const [open, setOpen] = useState(false);
@@ -66,16 +66,17 @@ export default function SiteHeader({
 
   return (
     <header className="intro-stage relative" style={{ "--stage-delay": ".35s" } as React.CSSProperties}>
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-2 lg:gap-4">
         <Link
           href={homePath(locale)}
           aria-label={header.home}
-          className="flex min-h-11 items-center gap-[14px] rounded-chrome p-1 text-[#20170D] lg:gap-[17px] lg:p-[5px]"
+          className="flex min-h-11 min-w-0 items-center gap-[10px] rounded-chrome p-1 sm:gap-[14px] text-[#20170D] lg:gap-[17px] lg:p-[5px]"
         >
-          <LogoMark className="h-[41px] w-auto shrink-0 lg:h-[49px]" />
+          <LogoMark className="h-[36px] w-auto shrink-0 sm:h-[41px] lg:h-[49px]" />
           <span className="flex flex-col">
-            <span className="whitespace-nowrap font-display text-[14.3px] font-bold leading-5 tracking-[0.06em] lg:text-[17px] lg:leading-6">Berit Alasmäki</span>
-            <span className="whitespace-nowrap text-[8.8px] uppercase leading-[12px] tracking-[0.27em] lg:text-[10.5px] lg:font-bold">{header.role}</span>
+            <span className="whitespace-nowrap font-display text-[13px] font-bold leading-5 tracking-[0.04em] sm:text-[14.3px] sm:tracking-[0.06em] lg:text-[17px] lg:leading-6">Berit Alasmäki</span>
+            {/* A longer role (Finnish) gets tighter spacing so the Menu button keeps its room on a phone. */}
+            <span className={`whitespace-nowrap text-[8.8px] uppercase leading-[12px] lg:text-[10.5px] lg:font-bold ${header.role.length > 16 ? "tracking-[0.14em] lg:tracking-[0.2em]" : "tracking-[0.27em]"}`}>{header.role}</span>
           </span>
         </Link>
 
@@ -95,7 +96,7 @@ export default function SiteHeader({
           aria-expanded={open}
           aria-controls="home-menu"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex min-h-11 items-center gap-[7px] rounded-pill border-[1.5px] border-rule-strong bg-white px-4 font-display text-[13px] font-bold uppercase tracking-[0.1em] text-ink lg:hidden"
+          className="inline-flex min-h-11 items-center gap-[7px] shrink-0 rounded-pill border-[1.5px] border-rule-strong bg-white px-3 font-display text-[12px] font-bold uppercase tracking-[0.06em] text-ink sm:px-4 sm:text-[13px] sm:tracking-[0.1em] lg:hidden"
         >
           <svg viewBox="0 0 18 18" aria-hidden="true" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
             {open ? <path d="M4 4l10 10M14 4 4 14" /> : <path d="M2.5 5.5h13M2.5 9h13M2.5 12.5h13" />}

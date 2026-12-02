@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BackToTop from "@/components/BackToTop";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
+import Contact from "@/components/home/Contact";
+import HomeShell from "@/components/home/HomeShell";
+import SiteHeader from "@/components/home/SiteHeader";
 import Reveal from "@/components/Reveal";
 import TableOfContents, { type TocItem } from "@/components/case-study/TableOfContents";
 import BlogBody from "@/components/blog/BlogBody";
@@ -120,24 +121,24 @@ export default async function BlogPostPage({
           ],
         }}
       />
-      <Header
-        locale={locale}
-        copy={{ header: t.header, common: t.common, site: t.site }}
-        switchHref={translation ? postPath(other, translation.slug) : blogPath(other)}
-        backHref={blogPath(locale)}
-        backLabel={t.header.backToBlog}
-      />
-      <main className="px-gutter pt-6 pb-24">
+      <HomeShell page="blog">
+        <SiteHeader
+          locale={locale}
+          copy={{ header: t.header, common: t.common }}
+          switchHref={translation ? postPath(other, translation.slug) : blogPath(other)}
+          current="blog"
+        />
+        <main id="main" tabIndex={-1} className="flex flex-col gap-[clamp(48px,5vw,64px)] outline-none">
         <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] gap-x-16">
           <TableOfContents items={tocItems} title={t.caseStudy.onThisPage} navigateLabel={t.caseStudy.navigateTo} />
 
           <div className="min-w-0 flex flex-col gap-[clamp(48px,5vw,64px)]">
             <article id="post-article" aria-labelledby="post-title" className="flex flex-col gap-[clamp(48px,5vw,64px)]">
               <Reveal>
-                <header id="post-intro" className="border-t border-rule pt-[clamp(32px,4vw,48px)] flex flex-col gap-6">
-                  <p className="font-mono-label text-mono-label uppercase text-muted m-0">
-                    <Link href={blogPath(locale)} data-sound="back" className="hover:text-ink focus-visible:text-ink">
-                      {b.eyebrow}
+                <header id="post-intro" className="flex flex-col gap-5 pt-[clamp(8px,2vw,24px)]">
+                  <p className="m-0 font-display text-[11px] leading-[14px] font-bold tracking-[0.08em] text-accent-dark uppercase">
+                    <Link href={blogPath(locale)} data-sound="back" className="inline-flex min-h-11 items-center text-muted hover:text-ink focus-visible:text-ink lg:min-h-0">
+                      ← {b.eyebrow}
                     </Link>
                     {post.series && (
                       <>
@@ -146,11 +147,11 @@ export default async function BlogPostPage({
                       </>
                     )}
                   </p>
-                  <h1 id="post-title" className="m-0 text-hero max-w-prose-cs">
+                  <h1 id="post-title" className="m-0 max-w-prose-cs font-display text-[36px] leading-[42px] font-bold tracking-[-0.03em] text-ink lg:text-[clamp(40px,4vw,56px)] lg:leading-[1.05]">
                     {post.title}
                   </h1>
                   {post.series?.subtitle && (
-                    <p className="m-0 text-sub-h4 text-accent-dark">{post.series.subtitle}</p>
+                    <p className="m-0 font-display text-[18px] leading-[26px] font-bold text-accent-dark">{post.series.subtitle}</p>
                   )}
                   <PostMeta post={post} locale={locale} copy={b} />
                   <p className="m-0 max-w-prose-cs text-lead text-body">{post.excerpt}</p>
@@ -160,14 +161,14 @@ export default async function BlogPostPage({
               </Reveal>
 
               <Reveal>
-                <div className="rounded-card glass p-card-pad">
+                <div className="rounded-[32px] border border-rule-strong bg-white/90 p-6 lg:p-10">
                   <BlogBody blocks={post.body} copy={b} />
                 </div>
               </Reveal>
 
               {series.length > 1 && (
                 <Reveal>
-                  <nav aria-labelledby="series-heading" className="rounded-card glass p-card-pad">
+                  <nav aria-labelledby="series-heading" className="rounded-[32px] border border-rule-strong bg-white/90 p-6 lg:p-10">
                     <p className="font-mono-label text-mono-label uppercase text-muted m-0">{b.series}</p>
                     <h2 id="series-heading" className="mt-4 m-0 text-card-h3 text-ink">
                       {post.series?.name}
@@ -202,7 +203,7 @@ export default async function BlogPostPage({
               )}
 
               <Reveal>
-                <div className="border-t border-rule pt-8">
+                <div className="border-t border-rule-strong pt-8">
                   <ShareLinks title={post.title} copy={b} />
                 </div>
               </Reveal>
@@ -217,7 +218,7 @@ export default async function BlogPostPage({
                   </h2>
                   <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-grid-gap items-stretch">
                     {related.map((more) => (
-                      <PostCard key={more.slug} post={more} locale={locale} copy={b} headingLevel="h3" />
+                      <PostCard key={more.slug} post={more} locale={locale} copy={b} headingLevel="h3" variant="home" />
                     ))}
                   </div>
                 </section>
@@ -225,8 +226,9 @@ export default async function BlogPostPage({
             )}
           </div>
         </div>
-      </main>
-      <Footer copy={{ footer: t.footer, site: t.site }} />
+          <Contact copy={t.contactHome} name={t.site.name} role={t.header.role} />
+        </main>
+      </HomeShell>
       <BackToTop label={t.common.backToTop} />
     </>
   );

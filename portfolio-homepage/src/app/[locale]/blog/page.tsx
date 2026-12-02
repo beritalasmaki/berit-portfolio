@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import BackToTop from "@/components/BackToTop";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
-import Reveal from "@/components/Reveal";
+import Contact from "@/components/home/Contact";
+import HomeShell from "@/components/home/HomeShell";
+import SiteHeader from "@/components/home/SiteHeader";
 import PostList, { PostGrid } from "@/components/blog/PostList";
 import { getAllTags, getPosts } from "@/data/blog";
 import { siteUrl } from "@/data/site";
@@ -67,38 +67,28 @@ export default async function BlogIndexPage({ params }: { params: Promise<{ loca
           ],
         }}
       />
-      <Header
-        locale={locale}
-        copy={{ header: t.header, common: t.common, site: t.site }}
-        switchHref={blogPath(other)}
-      />
-      <main className="px-gutter pt-6 pb-24">
-        <div className="flex flex-col gap-[clamp(48px,5vw,64px)]">
-          <Reveal>
-            <section aria-labelledby="blog-title" className="border-t border-rule pt-[clamp(32px,4vw,48px)]">
-              <p className="font-mono-label text-mono-label uppercase text-muted m-0">{t.blog.eyebrow}</p>
-              <h1 id="blog-title" className="mt-4 m-0 text-hero max-w-prose-cs">
-                {t.blog.heading[0]}
-                <span className="text-accent-hero">{t.blog.heading[1]}</span>
-              </h1>
-              <p className="mt-6 mb-0 max-w-prose-cs text-lead text-body">{t.blog.intro}</p>
-            </section>
-          </Reveal>
-
-          <Reveal>
-            <section aria-label={t.blog.postsLabel}>
-              {/* `PostList` reads the `?tag=` filter from the URL
-                  (`useSearchParams`), which bails the page out of static
-                  rendering below the nearest Suspense boundary; the fallback
-                  is the unfiltered list, so the page never renders empty. */}
-              <Suspense fallback={<PostGrid posts={posts} locale={locale} copy={t.blog} />}>
-                <PostList posts={posts} tags={tags} locale={locale} copy={t.blog} />
-              </Suspense>
-            </section>
-          </Reveal>
-        </div>
-      </main>
-      <Footer copy={{ footer: t.footer, site: t.site }} />
+      <HomeShell page="blog">
+        <SiteHeader locale={locale} copy={{ header: t.header, common: t.common }} switchHref={blogPath(other)} current="blog" />
+        <main id="main" tabIndex={-1} className="flex flex-col gap-[clamp(48px,5vw,64px)] outline-none">
+          <section aria-labelledby="blog-title" className="flex flex-col gap-6 pt-[clamp(24px,4vw,56px)]">
+            <h1 id="blog-title" className="m-0 font-display text-[44px] leading-[48px] font-bold tracking-[-0.03em] text-ink lg:text-[clamp(52px,5vw,72px)] lg:leading-none">
+              {t.blog.heading[0]}
+              {t.blog.heading[1]}
+            </h1>
+            <p className="m-0 max-w-[760px] text-[18px] leading-[29px] text-body">{t.blog.intro}</p>
+          </section>
+          <section aria-label={t.blog.postsLabel}>
+            {/* `PostList` reads the `?tag=` filter from the URL
+                (`useSearchParams`), which bails the page out of static
+                rendering below the nearest Suspense boundary; the fallback
+                is the unfiltered list, so the page never renders empty. */}
+            <Suspense fallback={<PostGrid posts={posts} locale={locale} copy={t.blog} variant="home" />}>
+              <PostList posts={posts} tags={tags} locale={locale} copy={t.blog} variant="home" />
+            </Suspense>
+          </section>
+          <Contact copy={t.contactHome} name={t.site.name} role={t.header.role} />
+        </main>
+      </HomeShell>
       <BackToTop label={t.common.backToTop} />
     </>
   );
