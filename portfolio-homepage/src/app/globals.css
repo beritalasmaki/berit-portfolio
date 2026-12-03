@@ -840,3 +840,31 @@ html[data-intro="flying"] .intro {
 @media (prefers-reduced-motion: reduce) {
   .hero-scroll { animation: none; }
 }
+
+/* Image viewer: dimmed + blurred backdrop, floating panel, soft slides. */
+@keyframes lb-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lb-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes lb-pop-in { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes lb-pop-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.97) translateY(6px); } }
+@keyframes lb-slide-next { from { opacity: 0; transform: translateX(28px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes lb-slide-prev { from { opacity: 0; transform: translateX(-28px) scale(0.985); } to { opacity: 1; transform: none; } }
+.lb-backdrop { animation: lb-fade-in 260ms ease-out both; }
+.lb-backdrop.lb-closing { animation: lb-fade-out 220ms ease-in both; }
+.lb-panel { animation: lb-pop-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.lb-closing .lb-panel { animation: lb-pop-out 220ms ease-in both; }
+.lb-chrome { animation: lb-fade-in 400ms ease-out 120ms both; }
+.lb-closing .lb-chrome { animation: lb-fade-out 160ms ease-in both; }
+.lb-slide-next { animation: lb-slide-next 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.lb-slide-prev { animation: lb-slide-prev 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .lb-backdrop, .lb-panel, .lb-chrome, .lb-slide-next, .lb-slide-prev { animation: none; }
+}
+
+/* Glass elements don't blur under another backdrop-filter, so they stay
+   sharp over the viewer's blurred backdrop: fade them out while it is open. */
+body:has(.lb-backdrop) .glass-button-ink,
+body:has(.lb-backdrop) .glass-dock {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}

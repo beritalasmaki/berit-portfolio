@@ -8,20 +8,24 @@ import type { Dictionary } from "@/i18n/dictionaries";
 const FOCUSABLE_SELECTOR =
   'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
 
-// Click-to-zoom levels for the expanded image: opens at 60% of its actual
-// (natural) pixel size, click to jump to 100% (true size, may need to
-// scroll to see the whole thing), click again to return to 60%.
-const ZOOM_LEVELS = [0.6, 1] as const;
-
 // Horizontal distance (px) a touch has to travel before it counts as a
 // swipe rather than a tap or a slightly-crooked vertical scroll.
 const SWIPE_THRESHOLD = 50;
 
+// Length of the closing animation; keep in step with `lb-out` in globals.css.
+const CLOSE_MS = 220;
+
+const GLASS_STATIC =
+  "border border-white/30 bg-white/15 text-white shadow-[0_8px_30px_rgba(0,0,0,0.25)] backdrop-blur-xl backdrop-saturate-150";
+const GLASS = `${GLASS_STATIC} transition-[background-color,transform] duration-200 hover:bg-white/30 focus-visible:bg-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-95`;
+
 /**
- * The full-screen screenshot viewer, shared by the old one-block gallery and
- * the story layout's in-text figures. Mounted only while open: mounting locks
- * body scroll and moves focus into the dialog, unmounting gives focus back to
- * `returnFocusRef` (the thumbnail that opened it).
+ * The screenshot viewer, shared by the gallery, the story figures and the
+ * Figma case layout. A floating panel over a dimmed, blurred page: the image
+ * is fitted to the screen (so it is as sharp as its source allows), clicking
+ * it shows it at full size, and moving between images cross-fades and slides.
+ * Mounted only while open: mounting locks body scroll and moves focus into
+ * the dialog, unmounting gives focus back to `returnFocusRef`.
  */
 export default function Lightbox({
   images,
@@ -39,30 +43,31 @@ export default function Lightbox({
   copy: Dictionary["caseStudy"];
 }) {
   const [zoomed, setZoomed] = useState(false);
-  // Click-to-zoom is desktop-only: on a touch-sized viewport the tap would
-  // fight pinch-zoom and scroll.
-  const [isDesktop, setIsDesktop] = useState(true);
+  const [closing, setClosing] = useState(false);
+  // Which way the last step went, for the slide direction of the next image.
+  const [direction, setDirection] = useState<1 | -1>(1);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const closeTimer = useRef<number | undefined>(undefined);
   const current = images[index];
-  const zoom = ZOOM_LEVELS[zoomed ? 1 : 0];
-  const close = onClose;
+  const many = images.length > 1;
 
-  useEffect(() => {
-    const query = window.matchMedia("(min-width: 768px)");
-    function onChange() {
-      setIsDesktop(query.matches);
-    }
-    onChange();
-    query.addEventListener("change", onChange);
-    return () => query.removeEventListener("change", onChange);
-  }, []);
+  const close = useCallback(() => {
+    if (closing) return;
+    setClosing(true);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    closeTimer.current = window.setTimeout(onClose, reduce ? 0 : CLOSE_MS);
+  }, [closing, onClose]);
+
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
   const step = useCallback(
     (delta: number) => {
-      onIndexChange((index + delta + images.length) % images.length);
+      if (images.length < 2) return;
+      setDirection(delta > 0 ? 1 : -1);
       setZoomed(false);
+      onIndexChange((index + delta + images.length) % images.length);
     },
     [index, images.length, onIndexChange]
   );
@@ -76,7 +81,7 @@ export default function Lightbox({
   function onTouchEnd(event: React.TouchEvent) {
     const start = touchStartRef.current;
     touchStartRef.current = null;
-    if (!start || images.length < 2) return;
+    if (!start || !many || zoomed) return;
     const touch = event.changedTouches[0];
     const dx = touch.clientX - start.x;
     const dy = touch.clientY - start.y;
@@ -132,122 +137,111 @@ export default function Lightbox({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-[clamp(16px,4vw,48px)] cursor-zoom-out"
-      style={{ background: "rgba(34, 34, 34, 0.8)" }}
+      className={`lb-backdrop fixed inset-0 z-[60] flex cursor-zoom-out flex-col items-center justify-center bg-[#1a1612]/40 backdrop-blur-2xl backdrop-saturate-150 ${closing ? "lb-closing" : ""}`}
       onClick={close}
     >
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label={current.caption}
-        className="relative flex max-w-[92vw] max-h-[92vh] flex-col gap-4 cursor-auto"
+        aria-label={current.caption || current.alt}
+        className="lb-panel relative flex h-full w-full cursor-auto flex-col items-center justify-center px-4 pb-24 pt-16 sm:px-[clamp(24px,5vw,72px)]"
         onClick={(event) => event.stopPropagation()}
       >
-        {/* gap-2 on mobile, and the caption truncates rather than
-            running `whitespace-nowrap` past the edge: at 390px a long
-            caption plus the counter plus the controls overflowed the
-            toolbar and cut the Close button in half. */}
-        <div className="shrink-0 flex items-center justify-between gap-2 sm:gap-6 rounded-chrome bg-ink px-4 py-2">
-          <p className="font-mono-label text-mono-label uppercase text-white m-0 min-w-0 truncate">
-            {current.caption}
-            {images.length > 1 && (
-              <span className="text-white/60">
-                {" "}
-                · {index + 1}/{images.length}
-              </span>
-            )}
-          </p>
-          <div className="flex items-center gap-2 shrink-0">
-            {/* Arrows are desktop chrome only. On touch, swiping the
-                image replaces them (see onTouchEnd) — keeping them would
-                mean either an overflowing toolbar or a squeezed caption,
-                and they are the least necessary control of the three
-                once swipe exists. Keyboard users still have ←/→. */}
-            {images.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => step(-1)}
-                  aria-label={copy.prevScreenshot}
-                  className="hidden sm:block text-[13px] font-semibold uppercase tracking-[0.06em] text-white border border-white rounded-pill py-2 px-4 whitespace-nowrap transition-[background-color,color] duration-200 ease-linear hover:bg-white hover:text-ink focus-visible:bg-white focus-visible:text-ink focus-visible:outline-white"
-                >
-                  ‹
-                </button>
-                <button
-                  type="button"
-                  onClick={() => step(1)}
-                  aria-label={copy.nextScreenshot}
-                  className="hidden sm:block text-[13px] font-semibold uppercase tracking-[0.06em] text-white border border-white rounded-pill py-2 px-4 whitespace-nowrap transition-[background-color,color] duration-200 ease-linear hover:bg-white hover:text-ink focus-visible:bg-white focus-visible:text-ink focus-visible:outline-white"
-                >
-                  ›
-                </button>
-              </>
-            )}
-            <button
-              ref={closeButtonRef}
-              type="button"
-              onClick={close}
-              className="text-[13px] font-semibold uppercase tracking-[0.06em] text-white border border-white rounded-pill py-2 px-4 whitespace-nowrap transition-[background-color,color] duration-200 ease-linear hover:bg-white hover:text-ink focus-visible:bg-white focus-visible:text-ink focus-visible:outline-white"
-            >
-              {copy.close}
-            </button>
-          </div>
-        </div>
-        {/* Click-to-zoom: 60% (fit-ish, whole image visible) <-> 100%
-            (true pixel size, scrolls if it doesn't fit). A real <button>,
-            not a div, so it's reachable in the Tab order the focus trap
-            above already walks. Desktop only — on mobile the image just
-            renders at one fit-to-width size with no toggle. */}
-        <div className="min-h-0 flex-1 overflow-auto" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-          {isDesktop ? (
+        {/* The image area. Clicking empty space around the image closes the
+            viewer; clicking the image itself toggles full size. */}
+        <div
+          className={`flex min-h-0 w-full flex-1 items-center justify-center ${zoomed ? "overflow-auto" : "overflow-visible"}`}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) close();
+          }}
+        >
+          <div
+            key={current.src}
+            className={`${direction === 1 ? "lb-slide-next" : "lb-slide-prev"} ${zoomed ? "m-auto" : "max-h-full max-w-full"}`}
+          >
             <button
               type="button"
               onClick={() => setZoomed((z) => !z)}
               aria-label={zoomed ? copy.zoomOut : copy.zoomIn}
-              className={`block ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"}`}
+              className={`block max-h-full max-w-full rounded-[18px] outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"}`}
             >
               <Image
                 src={current.src}
                 alt={current.alt}
                 width={current.width}
                 height={current.height}
-                // Higher than the default 75: these are UI screenshots
-                // with small text, more sensitive to compression softness
-                // than a photo, and this is the one place on the site
-                // people are meant to look closely at fine detail.
+                // UI screenshots with small text: the highest quality, and a
+                // size hint that asks for the full-screen version.
                 quality={95}
-                style={{ width: current.width * zoom, height: current.height * zoom }}
-                className="block rounded-chrome bg-white shadow-lightbox"
+                sizes={zoomed ? `${current.width}px` : "(min-width: 1024px) 80vw, 96vw"}
+                style={zoomed ? { width: current.width, maxWidth: "none", height: "auto" } : undefined}
+                className={`block rounded-[18px] bg-white shadow-[0_30px_80px_-20px_rgba(0,0,0,0.55)] ${zoomed ? "" : "h-auto max-h-[calc(100vh-176px)] w-auto max-w-full"}`}
               />
             </button>
-          ) : (
-            <Image
-              src={current.src}
-              alt={current.alt}
-              width={current.width}
-              height={current.height}
-              quality={95}
-              sizes="92vw"
-              style={{ width: "100%", height: "auto" }}
-              className="block rounded-chrome bg-white shadow-lightbox"
-            />
+          </div>
+        </div>
+      </div>
+
+      {/* Floating glass controls */}
+      <button
+        ref={closeButtonRef}
+        type="button"
+        onClick={close}
+        aria-label={copy.close}
+        className={`lb-chrome absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full sm:right-6 sm:top-6 ${GLASS}`}
+      >
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <path d="M3 3l10 10M13 3L3 13" />
+        </svg>
+      </button>
+
+      <div
+        className="lb-chrome pointer-events-none absolute inset-x-0 bottom-5 flex justify-center px-4 sm:bottom-7"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div className={`pointer-events-auto flex max-w-full items-center gap-1 rounded-full py-1.5 pl-2 pr-2 ${GLASS_STATIC}`}>
+          {many && (
+            <button
+              type="button"
+              onClick={() => step(-1)}
+              aria-label={copy.prevScreenshot}
+              className={`hidden h-11 w-11 shrink-0 items-center justify-center rounded-full text-[20px] leading-none transition-colors duration-200 hover:bg-white/25 focus-visible:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:inline-flex`}
+            >
+              ‹
+            </button>
+          )}
+          <p className="m-0 min-w-0 truncate px-3 text-center font-display text-[13px] font-semibold tracking-[0.02em] text-white">
+            {current.caption || current.alt}
+            {many && (
+              <span className="text-white/70">
+                {"  ·  "}
+                {index + 1} / {images.length}
+              </span>
+            )}
+          </p>
+          {many && (
+            <button
+              type="button"
+              onClick={() => step(1)}
+              aria-label={copy.nextScreenshot}
+              className={`hidden h-11 w-11 shrink-0 items-center justify-center rounded-full text-[20px] leading-none transition-colors duration-200 hover:bg-white/25 focus-visible:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:inline-flex`}
+            >
+              ›
+            </button>
           )}
         </div>
-        {/* Swipe is invisible until tried, and on mobile it's the only
-            way to reach the other screenshots now that the arrows are
-            gone, so it gets an explicit label. aria-hidden: the counter
-            in the toolbar already tells assistive tech where it is, and
-            keyboard/SR users move with ←/→ rather than by swiping. */}
-        {images.length > 1 && (
-          <p
-            aria-hidden="true"
-            className="sm:hidden shrink-0 m-0 text-center font-mono-label text-mono-label uppercase text-white/60"
-          >
-            {copy.swipeHint}
-          </p>
-        )}
       </div>
+      {/* Swipe is invisible until tried, and on a phone it is the only way
+          to reach the other screenshots, so it gets an explicit label.
+          aria-hidden: the counter already tells assistive tech where it is. */}
+      {many && (
+        <p aria-hidden="true" className="lb-chrome pointer-events-none absolute inset-x-0 bottom-[84px] m-0 text-center text-[11px] font-bold uppercase tracking-[0.08em] text-white/70 sm:hidden">
+          {copy.swipeHint}
+        </p>
+      )}
     </div>
   );
 }
