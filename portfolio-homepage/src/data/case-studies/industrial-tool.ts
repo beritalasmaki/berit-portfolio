@@ -1,3 +1,4 @@
+import { industrialFigma } from "./industrial-figma";
 import type { CaseStudy, GalleryImage } from "./types";
 
 
@@ -445,4 +446,5 @@ export const industrialTool: CaseStudy = {
   },
 
   methods: ["User interviews", "Co-design workshops", "Usability testing", "Discovery research"],
+  figma: industrialFigma,
 };

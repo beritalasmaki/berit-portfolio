@@ -10,12 +10,12 @@ export const FIGMA_SECTION_IDS = ["situation", "vision", "progress", "design-sys
  */
 export function figmaSections(
   copy: Dictionary["caseStudy"],
-  figma?: { designSystem?: unknown; accessibility?: unknown }
+  figma?: { designSystem?: unknown; toolShift?: unknown; accessibility?: unknown }
 ): { id: string; label: string }[] {
   return FIGMA_SECTION_IDS.map((id, i) => ({ id, label: copy.fig.nav[i] })).filter(
     (s) =>
       !figma ||
-      (s.id !== "design-system" || figma.designSystem !== undefined) &&
+      (s.id !== "design-system" || figma.designSystem !== undefined || figma.toolShift !== undefined) &&
       (s.id !== "accessibility" || figma.accessibility !== undefined)
   );
 }

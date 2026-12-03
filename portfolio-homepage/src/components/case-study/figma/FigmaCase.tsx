@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { CaseFigma, CaseStudy, FigmaStep } from "@/data/case-studies";
 import type { Dictionary } from "@/i18n/dictionaries";
+import BeforeAfter from "./BeforeAfter";
 import FigmaAccordion from "./FigmaAccordion";
 import FigmaFigures from "./FigmaFigures";
 import FigmaNav from "./FigmaNav";
@@ -75,6 +76,7 @@ function Step({ step, copy }: { step: FigmaStep; copy: Dictionary["caseStudy"] }
         <h3 className="m-0 font-display text-[22px] font-medium leading-[28px] text-ink lg:text-[24px]">{step.title}</h3>
         <p className="m-0 max-w-[800px] text-[16px] leading-[26px] text-body lg:text-[17px]">{step.text}</p>
       </div>
+      {step.compare && <BeforeAfter {...step.compare} />}
       {step.modes && (
         <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 sm:gap-5">
           {step.modes.map((mode) => (
@@ -384,6 +386,34 @@ export default function FigmaCase({
             </div>
           </Section>
 
+          {/* 04 Design system, short form */}
+          {f.toolShift && (
+            <Section id="design-system" heading={f.toolShift.heading}>
+              <p className={`${LEAD} mt-4`}>{f.toolShift.lead}</p>
+              <div className="mt-4 flex flex-col gap-4">
+                {f.toolShift.paragraphs.map((p) => (
+                  <p key={p} className={BODY}>
+                    {p}
+                  </p>
+                ))}
+              </div>
+              <div className="mt-10 flex flex-col gap-4">
+                <p className={LABEL}>{f.toolShift.label}</p>
+                <ul className="m-0 flex list-none flex-wrap items-center gap-3 p-0">
+                  {f.toolShift.from.map((tool) => (
+                    <li key={tool} className="rounded-pill border border-rule-strong bg-white px-5 py-2.5 font-display text-[15px] font-bold text-muted line-through decoration-2">
+                      {tool}
+                    </li>
+                  ))}
+                  <li aria-hidden="true" className="px-1 text-[20px] text-accent-dark">
+                    →
+                  </li>
+                  <li className="rounded-pill bg-accent px-5 py-2.5 font-display text-[15px] font-bold text-ink">{f.toolShift.to}</li>
+                </ul>
+              </div>
+            </Section>
+          )}
+
           {/* 04 Design system */}
           {ds && (
             <Section id="design-system" heading={ds.heading}>
@@ -503,6 +533,14 @@ export default function FigmaCase({
             <ul className={`m-0 mt-10 grid list-none grid-cols-1 gap-8 p-0 text-center ${f.outcome.results.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
               {f.outcome.results.map((r) => (
                 <li key={r.label} className="flex flex-col items-center gap-3">
+                  {r.work && (
+                    <>
+                      <span className="rounded-pill border border-rule-strong bg-white px-4 py-1.5 font-display text-[12px] font-bold uppercase tracking-[0.06em] text-ink">{r.work}</span>
+                      <span aria-hidden="true" className="text-[18px] text-accent-dark">↓</span>
+                      <span className="max-w-[260px] text-[15px] leading-[22px] text-body">{r.enabled}</span>
+                      <span aria-hidden="true" className="text-[18px] text-accent-dark">↓</span>
+                    </>
+                  )}
                   <span className="font-display text-[40px] font-bold leading-[42px] text-ink">{r.value}</span>
                   <span className="max-w-[240px] text-[14px] leading-5 text-body">{r.label}</span>
                 </li>

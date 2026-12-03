@@ -397,6 +397,15 @@ export type CaseFigma = {
     };
     readMore: { label: string; links: { kind: string; title: string; href: string; display: string }[] };
   };
+  /** A simpler design system section: a short story and a "from many tools to one" strip. */
+  toolShift?: {
+    heading: string;
+    lead: string;
+    paragraphs: string[];
+    label: string;
+    from: string[];
+    to: string;
+  };
   accessibility?: {
     heading: string;
     lead: string;
@@ -409,7 +418,8 @@ export type CaseFigma = {
     heading: string;
     lead: string;
     text: string;
-    results: { value: string; label: string }[];
+    /** `work` and `enabled` (both or neither) draw a chain above the number: work, then what it enabled. */
+    results: { value: string; label: string; work?: string; enabled?: string }[];
     quote?: string;
     quoteSource?: string;
     impact: { title: string; body: string }[];
@@ -446,6 +456,8 @@ export type FigmaStep = {
   text: string;
   /** Rows of figures; each row's items line up at equal height. */
   figures?: { images: GalleryImage[]; caption: string; video?: FigmaVideoData }[];
+  /** A before/after slider shown under the text. */
+  compare?: { before: GalleryImage; after: GalleryImage; beforeLabel: string; afterLabel: string; dragLabel: string; sliderLabel: string };
   /** Two modes side by side with the screenshot below (view / edit). */
   modes?: { label: string; text: string; tone: "view" | "edit" }[];
 };

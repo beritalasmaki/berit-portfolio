@@ -1,3 +1,4 @@
+import { industrialFigmaFi } from "../industrial-figma";
 import { alertShots as enAlertShots, autosaveShots as enAutosaveShots, calcShots as enCalcShots, industrialTool as en, widgetBefore } from "../industrial-tool";
 import type { CaseStudy, GalleryImage } from "../types";
 import { localizeGallery } from "./helpers";
@@ -373,4 +374,5 @@ export const industrialToolFi: CaseStudy = {
   },
 
   methods: ["Käyttäjähaastattelut", "Yhteissuunnittelun työpajat", "Käytettävyystestaus", "Esitutkimus"],
+  figma: industrialFigmaFi,
 };
