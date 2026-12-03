@@ -24,7 +24,7 @@ export const educationFigma: CaseFigma = {
     { label: "Industry", lines: ["Public education", "Municipalities", "Schools"] },
     { label: "Application", lines: ["Complex workflows", "Student and staff records", "Messaging", "Daily school tools"] },
   ],
-  deviceMockup: true,
+  deviceMockup: { prefix: "edu", scrollWidth: 2000, scrollHeight: 2287 },
   heroImage: img("edu-hero.png", 1800, 988, {
     alt: "The platform's timetable and course offering on desktop, with a student record in the administration service on a mobile device on top of it",
     caption: "",
@@ -253,7 +253,7 @@ export const educationFigmaFi: CaseFigma = {
     { label: "Ala", lines: ["Julkinen koulutus", "Kunnat", "Koulut"] },
     { label: "Sovellus", lines: ["Monimutkaiset työnkulut", "Oppilas- ja henkilöstötiedot", "Viestintä", "Koulupäivän työkalut"] },
   ],
-  deviceMockup: true,
+  deviceMockup: { prefix: "edu", scrollWidth: 2000, scrollHeight: 2287 },
   heroImage: img("edu-hero.png", 1800, 988, {
     alt: "Alustan lukujärjestys ja kurssitarjonta työpöydällä sekä sen päällä oppilastiedot mobiilinäkymässä",
     caption: "",

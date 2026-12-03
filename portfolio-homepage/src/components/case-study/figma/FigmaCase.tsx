@@ -266,64 +266,67 @@ export default function FigmaCase({
             </div>
           ))}
         </dl>
-        {f.heroVideo ? <HeroVideo video={f.heroVideo} playLabel={fig.playDemo} videoLabel={fig.videoLabel} /> : !f.deviceMockup ? (
-        <figure className="m-0">
-          <Image
-            src={f.heroImage.src}
-            alt={f.heroImage.alt}
-            width={f.heroImage.width}
-            height={f.heroImage.height}
-            priority
-            quality={90}
-            sizes="(min-width: 1280px) 1166px, 92vw"
-            className="h-auto w-full"
-          />
-        </figure>
-        ) : (
-        // Laptop and iPhone mock-up with the real screens placed inside. On a
-        // phone the two devices are shown one under the other instead, so
-        // the screens stay readable.
-        <figure className="m-0">
-          <ScrollingScreen
-            className="hidden w-full sm:block"
-            frameSrc="/case/edu-hero-frame.webp"
-            frameWidth={2270}
-            frameHeight={1170}
-            screen={{ left: 7.753, top: 5.47, width: 65.11, height: 80.51 }}
-            screenSrc="/case/edu-hero-scroll.webp"
-            screenWidth={2000}
-            screenHeight={2287}
-            alt={f.heroImage.alt}
-            sizes="(min-width: 1280px) 1166px, 92vw"
-            priority
-          />
-          <div className="flex flex-col items-center gap-6 sm:hidden">
+        {f.deviceMockup ? (
+          // Laptop and iPhone mock-up with the real screens placed inside. On a
+          // phone the two devices are shown one under the other instead, so
+          // the screens stay readable.
+          <figure className="m-0">
             <ScrollingScreen
-              className="w-full"
-              frameSrc="/case/edu-hero-laptop-frame.webp"
-              frameWidth={1834}
+              className="hidden w-full sm:block"
+              frameSrc={`/case/${f.deviceMockup.prefix}-hero-frame.webp`}
+              frameWidth={2270}
               frameHeight={1170}
-              screen={{ left: 10.69, top: 4.62, width: 80.59, height: 80.51 }}
-              screenSrc="/case/edu-hero-scroll.webp"
-              screenWidth={2000}
-              screenHeight={2287}
+              screen={{ left: 7.753, top: 5.47, width: 65.11, height: 80.51 }}
+              screenSrc={`/case/${f.deviceMockup.prefix}-hero-scroll.webp`}
+              screenWidth={f.deviceMockup.scrollWidth}
+              screenHeight={f.deviceMockup.scrollHeight}
               alt={f.heroImage.alt}
-              sizes="92vw"
+              sizes="(min-width: 1280px) 1166px, 92vw"
               priority
             />
-            <Image
-              src="/case/edu-hero-iphone.webp"
-              alt=""
-              width={444}
-              height={850}
-              priority
-              quality={90}
-              sizes="52vw"
-              className="h-auto w-[52%]"
-            />
-          </div>
-        </figure>
+            <div className="flex flex-col items-center gap-6 sm:hidden">
+              <ScrollingScreen
+                className="w-full"
+                frameSrc="/case/edu-hero-laptop-frame.webp"
+                frameWidth={1834}
+                frameHeight={1170}
+                screen={{ left: 10.69, top: 4.62, width: 80.59, height: 80.51 }}
+                screenSrc={`/case/${f.deviceMockup.prefix}-hero-scroll.webp`}
+                screenWidth={f.deviceMockup.scrollWidth}
+                screenHeight={f.deviceMockup.scrollHeight}
+                alt={f.heroImage.alt}
+                sizes="92vw"
+                priority
+              />
+              <Image
+                src={`/case/${f.deviceMockup.prefix}-hero-iphone.webp`}
+                alt=""
+                width={444}
+                height={850}
+                priority
+                quality={90}
+                sizes="52vw"
+                className="h-auto w-[52%]"
+              />
+            </div>
+          </figure>
+        ) : (
+          !f.heroVideo && (
+            <figure className="m-0">
+              <Image
+                src={f.heroImage.src}
+                alt={f.heroImage.alt}
+                width={f.heroImage.width}
+                height={f.heroImage.height}
+                priority
+                quality={90}
+                sizes="(min-width: 1280px) 1166px, 92vw"
+                className="h-auto w-full"
+              />
+            </figure>
+          )
         )}
+        {f.heroVideo && <HeroVideo video={f.heroVideo} playLabel={fig.playDemo} videoLabel={fig.videoLabel} />}
         <section aria-labelledby="glance-h" className="flex flex-col gap-4">
           <h2 id="glance-h" className={LABEL}>
             {fig.atGlance}

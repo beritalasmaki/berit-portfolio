@@ -22,6 +22,7 @@ export const environmentalFigma: CaseFigma = {
     { label: "Application", lines: ["Maps and tables", "Data analytics", "Sample tracking"] },
   ],
   // Only the alt text of the hero is used: the hero is the walkthrough video.
+  deviceMockup: { prefix: "env", scrollWidth: 2000, scrollHeight: 2630 },
   heroImage: img("syke-water-map.png", 1800, 1205, {
     alt: "Water monitoring prototype with a map of monitoring sites",
     caption: "",
@@ -152,6 +153,7 @@ export const environmentalFigmaFi: CaseFigma = {
     { label: "Ala", lines: ["Ympäristötutkimus", "Seurantadata"] },
     { label: "Sovellus", lines: ["Kartat ja taulukot", "Data-analytiikka", "Näytteiden seuranta"] },
   ],
+  deviceMockup: { prefix: "env", scrollWidth: 2000, scrollHeight: 2630 },
   heroImage: img("syke-water-map.png", 1800, 1205, {
     alt: "Vesien seurannan prototyyppi, jossa on kartta seurantapaikoista",
     caption: "",
