@@ -826,11 +826,12 @@ html[data-intro="flying"] .intro {
 
 /* Scroll through a screenshot inside a device mock-up, as a browser window
    showing only part of the page: rest, scroll down, rest, scroll back up. The
-   image is shown 120% wide, so the UI looks larger and the page does not fit
-   at once. -52% of its own height reaches most of the page. */
+   screenshot is shown at full width (nothing cut off at the sides); the page
+   is taller than the screen, so it scrolls. -45% of its own height is most
+   of the page. */
 @keyframes hero-scroll {
   0%, 7% { transform: translate3d(0, 0, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
-  45%, 55% { transform: translate3d(0, -52%, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+  45%, 55% { transform: translate3d(0, -45%, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
   93%, 100% { transform: translate3d(0, 0, 0); }
 }
 .hero-scroll {

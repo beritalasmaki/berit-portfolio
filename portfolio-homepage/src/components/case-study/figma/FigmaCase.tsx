@@ -268,9 +268,9 @@ export default function FigmaCase({
           <ScrollingScreen
             className="hidden w-full sm:block"
             frameSrc="/case/edu-hero-frame.webp"
-            frameWidth={3116}
-            frameHeight={1344}
-            screen={{ left: 9.5, top: 12.2, width: 47.43, height: 70.09 }}
+            frameWidth={2270}
+            frameHeight={1170}
+            screen={{ left: 7.753, top: 5.47, width: 65.11, height: 80.51 }}
             screenSrc="/case/edu-hero-scroll.webp"
             screenWidth={2000}
             screenHeight={2287}
