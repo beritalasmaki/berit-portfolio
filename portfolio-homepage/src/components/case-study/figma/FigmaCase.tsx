@@ -265,7 +265,7 @@ export default function FigmaCase({
           height={f.heroImage.height}
           priority
           sizes="(min-width: 1280px) 1166px, 92vw"
-          className="block h-auto w-full rounded-[28px] border border-rule-strong"
+          className="block h-auto w-full rounded-[28px] border border-rule-strong max-sm:aspect-[4/5] max-sm:object-cover max-sm:object-left-top"
         />
         <section aria-labelledby="glance-h" className="flex flex-col gap-4">
           <h2 id="glance-h" className={LABEL}>
@@ -298,7 +298,7 @@ export default function FigmaCase({
           </Section>
 
           {/* 02 Vision */}
-          <Section id="vision" heading={f.vision.heading} icon={{ src: "/case/fig-lightbulb.png", width: 62, height: 67 }}>
+          <Section id="vision" heading={f.vision.heading} icon={{ src: "/case/fig-lightbulb.svg", width: 62, height: 67 }}>
             <p className={`${LEAD} mt-4 max-w-[760px]`}>{f.vision.lead}</p>
             <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-5 p-0 sm:grid-cols-2">
               {f.vision.cards.map((c) => (
@@ -438,7 +438,7 @@ export default function FigmaCase({
           </Section>
 
           {/* 06 Outcome */}
-          <Section id="outcome" heading={f.outcome.heading} icon={{ src: "/case/fig-diamond.png", width: 62, height: 67 }}>
+          <Section id="outcome" heading={f.outcome.heading} icon={{ src: "/case/fig-diamond.svg", width: 62, height: 67 }}>
             <p className={`${LEAD} mt-4`}>{f.outcome.lead}</p>
             <p className={`${BODY} mt-4`}>{f.outcome.text}</p>
             <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-8 p-0 text-center sm:grid-cols-3">

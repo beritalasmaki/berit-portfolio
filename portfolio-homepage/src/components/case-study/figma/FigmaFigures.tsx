@@ -54,7 +54,7 @@ export default function FigmaFigures({
               aria-label={fmt(copy.story.enlarge, { caption: image.caption || caption })}
               className={`group relative block w-full min-w-0 cursor-zoom-in overflow-hidden rounded-[24px] border border-rule-strong bg-white outline-none transition-shadow duration-200 hover:shadow-[0_8px_28px_rgba(164,91,11,0.14)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
                 tall ? "max-sm:mx-auto max-sm:max-w-[280px]" : ""
-              }`}
+              } ${images.length === 1 && ratio > 1.5 ? "max-sm:!aspect-[4/3]" : ""}`}
               style={{ flex: `${ratio} 1 0%`, aspectRatio: `${ratio}` }}
             >
               <Image
