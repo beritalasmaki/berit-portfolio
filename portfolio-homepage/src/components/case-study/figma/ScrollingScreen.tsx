@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * A device mock-up whose screen is a hole in the frame image, with a tall
@@ -32,9 +35,32 @@ export default function ScrollingScreen({
   sizes: string;
   priority?: boolean;
 }) {
+  // Starts from the top once the whole screen is in view.
+  const ref = useRef<HTMLDivElement>(null);
+  const [play, setPlay] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setPlay(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setPlay(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.9 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div className={`relative ${className}`} style={{ aspectRatio: `${frameWidth} / ${frameHeight}` }}>
       <div
+        ref={ref}
         className="absolute overflow-hidden bg-white"
         style={{ left: `${screen.left}%`, top: `${screen.top}%`, width: `${screen.width}%`, height: `${screen.height}%` }}
       >
@@ -47,7 +73,8 @@ export default function ScrollingScreen({
           sizes={sizes}
           priority={priority}
           aria-hidden="true"
-          className="hero-scroll block h-auto w-full max-w-none will-change-transform"
+          style={{ width: "122%", marginLeft: "-1%", animationPlayState: play ? "running" : "paused" }}
+          className="hero-scroll block h-auto max-w-none will-change-transform"
         />
       </div>
       <Image

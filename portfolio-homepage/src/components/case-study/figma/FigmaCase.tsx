@@ -272,8 +272,8 @@ export default function FigmaCase({
             frameHeight={1344}
             screen={{ left: 9.5, top: 12.2, width: 47.43, height: 70.09 }}
             screenSrc="/case/edu-hero-scroll.webp"
-            screenWidth={1500}
-            screenHeight={1716}
+            screenWidth={2000}
+            screenHeight={2287}
             alt={f.heroImage.alt}
             sizes="(min-width: 1280px) 1166px, 92vw"
             priority
@@ -286,8 +286,8 @@ export default function FigmaCase({
               frameHeight={1170}
               screen={{ left: 10.69, top: 4.62, width: 80.59, height: 80.51 }}
               screenSrc="/case/edu-hero-scroll.webp"
-              screenWidth={1500}
-              screenHeight={1716}
+              screenWidth={2000}
+              screenHeight={2287}
               alt={f.heroImage.alt}
               sizes="92vw"
               priority

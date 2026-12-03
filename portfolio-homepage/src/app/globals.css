@@ -825,15 +825,15 @@ html[data-intro="flying"] .intro {
 }
 
 /* Slow scroll through a screenshot inside a device mock-up: rest, glide down,
-   rest, glide back up. -38% of the image's own height is about the first
-   two-thirds of the page. */
+   rest, glide back up. The image is shown 122% wide (zoomed in), so -50%
+   of its own height is most of the page. */
 @keyframes hero-scroll {
-  0%, 14% { transform: translate3d(0, 0, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
-  48%, 62% { transform: translate3d(0, -38%, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+  0%, 6% { transform: translate3d(0, 0, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+  48%, 62% { transform: translate3d(0, -50%, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
   96%, 100% { transform: translate3d(0, 0, 0); }
 }
 .hero-scroll {
-  animation: hero-scroll 22s infinite;
+  animation: hero-scroll 24s infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-scroll { animation: none; }
