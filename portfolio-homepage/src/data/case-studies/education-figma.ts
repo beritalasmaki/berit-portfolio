@@ -108,7 +108,6 @@ export const educationFigma: CaseFigma = {
           {
             images: [img("edu-student-list.png", 926, 708, { alt: "Student list with search, filters and a table of students", caption: "Student list" })],
             caption: "Student list: search, filters and a table built from the same components",
-            video: { src: "/case/video/education-student-list-demo.mp4", width: 1440, height: 1000, label: "Screen recording: filtering the student list and opening a student's details", caption: "Demo: filtering the student list and opening a student's details" },
           },
         ],
       },
@@ -338,7 +337,6 @@ export const educationFigmaFi: CaseFigma = {
           {
             images: [img("edu-student-list.png", 926, 708, { alt: "Opiskelijalista, jossa on haku, suodattimet ja opiskelijataulukko", caption: "Opiskelijalista" })],
             caption: "Opiskelijalista: haku, suodattimet ja samoista komponenteista rakennettu taulukko",
-            video: { src: "/case/video/education-student-list-demo.mp4", width: 1440, height: 1000, label: "Näytön tallenne: opiskelijalistan suodatus ja oppilaan tietojen avaaminen", caption: "Esittely: opiskelijalistan suodatus ja oppilaan tietojen avaaminen" },
           },
         ],
       },
