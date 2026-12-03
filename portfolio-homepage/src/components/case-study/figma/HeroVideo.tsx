@@ -50,7 +50,7 @@ export default function HeroVideo({
         <div className={laptop ? "relative min-h-0 flex-1" : "contents"}>
         <video
           ref={ref}
-          className={laptop ? "block h-full w-full object-contain" : "block h-auto w-full"}
+          className={laptop ? "block h-full w-full object-cover object-top" : "block h-auto w-full"}
           controls={started}
           playsInline
           preload="metadata"
