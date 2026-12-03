@@ -18,6 +18,7 @@ export default function CaseFrame({
   switchHref,
   backLabel,
   trailing,
+  bare,
   sections,
   sectionsCopy,
   children,
@@ -28,15 +29,31 @@ export default function CaseFrame({
   backLabel: string;
   /** Right end of the back-link row, e.g. a "Next use case" link. */
   trailing?: ReactNode;
+  /** Drop the site top bar (the Figma case layout has none): only the back row and the language switch remain. */
+  bare?: boolean;
   /** Sections of a long page, for the phone dock's jump button. */
   sections?: { id: string; label: string }[];
   sectionsCopy?: { short: string; title: string };
   children: ReactNode;
 }) {
+  const backRow = (
+    <div className="flex flex-wrap items-center gap-x-6">
+      <Link
+        href={homePath(locale, "case-studies")}
+        data-sound="back"
+        className="inline-flex min-h-11 items-center self-start font-display text-[11px] font-bold tracking-[0.08em] text-muted uppercase outline-none hover:text-ink focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      >
+        ← {backLabel}
+      </Link>
+      {trailing}
+    </div>
+  );
+
   return (
     <HomeShell page="home">
-      <SiteHeader locale={locale} copy={{ header: t.header, common: t.common }} switchHref={switchHref} current="work" sections={sections} sectionsCopy={sectionsCopy} />
+      <SiteHeader locale={locale} copy={{ header: t.header, common: t.common }} switchHref={switchHref} current="work" sections={sections} sectionsCopy={sectionsCopy} bare={bare ? backRow : undefined} />
       <main id="main" tabIndex={-1} className="flex flex-col gap-[clamp(48px,5vw,64px)] outline-none">
+        {!bare && (
         <div className="-mb-4 flex flex-wrap items-center justify-between gap-x-6">
           <Link
             href={homePath(locale, "case-studies")}
@@ -47,6 +64,7 @@ export default function CaseFrame({
           </Link>
           {trailing}
         </div>
+        )}
         {children}
         <Contact copy={t.contactHome} name={t.site.name} role={t.header.role} />
       </main>

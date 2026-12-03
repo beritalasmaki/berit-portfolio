@@ -260,33 +260,48 @@ export default function FigmaCase({
             </div>
           ))}
         </dl>
-        {/* Two device frames instead of one overlapping screenshot, so the
-            phone reads as its own screen. The app's top bars are cropped
-            out of both. */}
-        <div className="flex items-end justify-center gap-[4%] rounded-[28px] max-sm:flex-col max-sm:items-center max-sm:gap-5 max-sm:px-4 max-sm:py-5 border border-rule-strong bg-[#fff4e6] px-[4%] pb-[4%] pt-[5%] lg:gap-8 lg:px-12 lg:pb-12 lg:pt-12">
-          <div className="min-w-0 flex-[100_1_0%] overflow-hidden rounded-[10px] max-sm:w-full max-sm:flex-none border-[5px] border-ink bg-ink shadow-[0_18px_40px_-20px_rgba(34,34,34,0.45)] lg:rounded-[16px] lg:border-[8px]">
-            <Image
-              src="/case/edu-hero-desktop.png"
-              alt={f.heroImage.alt}
-              width={1800}
-              height={1125}
-              priority
-              quality={90}
-              sizes="(min-width: 1280px) 760px, 62vw"
-              className="block h-auto w-full rounded-[4px] bg-white lg:rounded-[8px]"
-            />
+        {/* Two real-proportion devices: a 16:10 laptop (1440x900 viewport) and
+            an iPhone (393x852 pt). Each screen is cropped to exactly that
+            ratio so the screenshot fills it. */}
+        <div className="flex items-end justify-center gap-[5%] rounded-[28px] border border-rule-strong bg-[#fff4e6] px-[5%] pb-[5%] pt-[6%] max-sm:flex-col max-sm:items-center max-sm:gap-8 max-sm:px-4 max-sm:py-6 lg:gap-10 lg:px-14 lg:pb-14 lg:pt-14">
+          {/* Laptop */}
+          <div className="min-w-0 flex-[100_1_0%] max-sm:w-full max-sm:flex-none">
+            <div className="rounded-t-[2.4%/3.8%] bg-[#1d1d1f] p-[1.1%] pb-[1.3%] shadow-[0_24px_50px_-28px_rgba(34,34,34,0.55)]">
+              <div className="relative overflow-hidden rounded-[0.6%/1%] bg-white">
+                <Image
+                  src="/case/edu-hero-desktop.png"
+                  alt={f.heroImage.alt}
+                  width={1800}
+                  height={1125}
+                  priority
+                  quality={90}
+                  sizes="(min-width: 1280px) 800px, 90vw"
+                  className="block h-auto w-full"
+                />
+                <span aria-hidden="true" className="absolute left-1/2 top-[0.8%] h-[1.2%] w-[0.6%] -translate-x-1/2 rounded-full bg-[#1d1d1f]/70" />
+              </div>
+            </div>
+            <div aria-hidden="true" className="relative mx-[-3.2%] h-[2.6vw] max-h-[15px] min-h-[8px] rounded-b-[14px] bg-gradient-to-b from-[#d9d9dc] to-[#b9b9bd] shadow-[0_8px_14px_-10px_rgba(0,0,0,0.5)]">
+              <span className="absolute left-1/2 top-0 h-[40%] w-[14%] -translate-x-1/2 rounded-b-[8px] bg-[#9d9da1]" />
+            </div>
           </div>
-          <div className="w-[26%] min-w-0 shrink-0 max-sm:w-[56%] overflow-hidden rounded-[14px] border-[4px] border-ink bg-ink shadow-[0_18px_40px_-20px_rgba(34,34,34,0.45)] lg:w-[24%] lg:rounded-[30px] lg:border-[8px]">
-            <Image
-              src="/case/edu-hero-phone.png"
-              alt=""
-              width={875}
-              height={1330}
-              priority
-              quality={90}
-              sizes="(min-width: 1280px) 280px, (min-width: 640px) 26vw, 56vw"
-              className="block h-auto w-full rounded-[8px] bg-white lg:rounded-[22px]"
-            />
+          {/* iPhone */}
+          <div className="w-[22%] shrink-0 [container-type:inline-size] max-sm:w-[58%] lg:w-[21%]">
+            <div className="bg-[#1d1d1f] p-[3.2cqw] shadow-[0_24px_50px_-28px_rgba(34,34,34,0.55)] ring-1 ring-black/40" style={{ borderRadius: "15.5cqw" }}>
+              <div className="relative overflow-hidden bg-white" style={{ borderRadius: "12.5cqw" }}>
+                <Image
+                  src="/case/edu-hero-phone.png"
+                  alt=""
+                  width={845}
+                  height={1832}
+                  priority
+                  quality={90}
+                  sizes="(min-width: 1280px) 240px, (min-width: 640px) 22vw, 58vw"
+                  className="block h-auto w-full"
+                />
+                <span aria-hidden="true" className="absolute left-1/2 top-[1.3%] aspect-[124/36] w-[31.5%] -translate-x-1/2 rounded-full bg-black" />
+              </div>
+            </div>
           </div>
         </div>
         <section aria-labelledby="glance-h" className="flex flex-col gap-4">

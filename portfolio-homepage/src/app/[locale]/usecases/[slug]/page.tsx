@@ -141,6 +141,7 @@ export default async function CaseStudyPage({
         t={t}
         switchHref={caseStudyPath(other, study.slug)}
         backLabel={cs.backLink}
+        bare={Boolean(study.figma)}
         sections={study.figma ? figmaSections(cs) : undefined}
         sectionsCopy={study.figma ? { short: cs.fig.sectionsShort, title: cs.fig.pageNav } : undefined}
         trailing={

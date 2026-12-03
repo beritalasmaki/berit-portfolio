@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AboutIcon, BlogIcon, CaseStudiesIcon, MailIcon } from "@/components/icons";
 import type { Locale } from "@/i18n/config";
@@ -23,6 +23,7 @@ export default function SiteHeader({
   current,
   sections,
   sectionsCopy,
+  bare,
 }: {
   locale: Locale;
   copy: Copy;
@@ -32,6 +33,8 @@ export default function SiteHeader({
   /** On a long page: its sections, for a "jump to" button in the phone dock. */
   sections?: { id: string; label: string }[];
   sectionsCopy?: { short: string; title: string };
+  /** No site top bar: just this row (back link etc.) plus the language switch. The phone dock stays. */
+  bare?: ReactNode;
 }) {
   const { header, common } = copy;
   const [open, setOpen] = useState(false);
@@ -108,7 +111,13 @@ export default function SiteHeader({
 
   return (
     <header className="intro-stage relative" style={{ "--stage-delay": ".35s" } as React.CSSProperties}>
-      <div className="flex items-center justify-between gap-2 lg:gap-4">
+      {bare !== undefined && (
+        <div className="flex flex-wrap items-center justify-between gap-x-6">
+          {bare}
+          <LanguageSwitch languages={languages} />
+        </div>
+      )}
+      <div className={`flex items-center justify-between gap-2 lg:gap-4 ${bare !== undefined ? "hidden" : ""}`}>
         <Link
           href={homePath(locale)}
           aria-label={header.home}
@@ -147,7 +156,7 @@ export default function SiteHeader({
         </button>
       </div>
 
-      {open && (
+      {open && bare === undefined && (
         <nav
           id="home-menu"
           aria-label={common.primaryNav}
