@@ -24,6 +24,7 @@ export default function SiteHeader({
   sections,
   sectionsCopy,
   bare,
+  bareEnd,
 }: {
   locale: Locale;
   copy: Copy;
@@ -35,6 +36,8 @@ export default function SiteHeader({
   sectionsCopy?: { short: string; title: string };
   /** No site top bar: just this row (back link etc.) plus the language switch. The phone dock stays. */
   bare?: ReactNode;
+  /** Right end of the bare row, shown just left of the language switch. */
+  bareEnd?: ReactNode;
 }) {
   const { header, common } = copy;
   const [open, setOpen] = useState(false);
@@ -114,7 +117,10 @@ export default function SiteHeader({
       {bare !== undefined && (
         <div className="flex flex-wrap items-center justify-between gap-x-6">
           {bare}
-          <LanguageSwitch languages={languages} />
+          <div className="ml-auto flex items-center gap-4">
+            {bareEnd}
+            <LanguageSwitch languages={languages} />
+          </div>
         </div>
       )}
       <div className={`flex items-center justify-between gap-2 lg:gap-4 ${bare !== undefined ? "hidden" : ""}`}>

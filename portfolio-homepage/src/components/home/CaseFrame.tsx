@@ -45,13 +45,12 @@ export default function CaseFrame({
       >
         ← {backLabel}
       </Link>
-      {trailing}
     </div>
   );
 
   return (
     <HomeShell page="home">
-      <SiteHeader locale={locale} copy={{ header: t.header, common: t.common }} switchHref={switchHref} current="work" sections={sections} sectionsCopy={sectionsCopy} bare={bare ? backRow : undefined} />
+      <SiteHeader locale={locale} copy={{ header: t.header, common: t.common }} switchHref={switchHref} current="work" sections={sections} sectionsCopy={sectionsCopy} bare={bare ? backRow : undefined} bareEnd={bare ? trailing : undefined} />
       <main id="main" tabIndex={-1} className="flex flex-col gap-[clamp(48px,5vw,64px)] outline-none">
         {!bare && (
         <div className="-mb-4 flex flex-wrap items-center justify-between gap-x-6">
