@@ -24,7 +24,7 @@ export const educationFigma: CaseFigma = {
     { label: "Industry", lines: ["Public education", "Municipalities", "Schools"] },
     { label: "Application", lines: ["Complex workflows", "Student and staff records", "Messaging", "Daily school tools"] },
   ],
-  heroImage: img("edu-hero.png", 1166, 640, {
+  heroImage: img("edu-hero.png", 1800, 988, {
     alt: "The platform's timetable and course offering on desktop, with a student record in the administration service on a mobile device on top of it",
     caption: "",
   }),
@@ -83,7 +83,7 @@ export const educationFigma: CaseFigma = {
           {
             images: [
               img("edu-process-admission.jpg", 1125, 844, { alt: "Whiteboard sketch of student admission: how the learner ID, the guardian's application form, the learner profile and the admission decision connect", caption: "Student admission, mapped before design" }),
-              img("edu-detail.png", 553, 731, { alt: "Student administration detail view", caption: "Student details" }),
+              img("edu-detail.png", 1800, 2441, { alt: "Student administration detail view", caption: "Student details" }),
             ],
             caption: "Mapping the admission process",
           },
@@ -99,14 +99,14 @@ export const educationFigma: CaseFigma = {
         figures: [
           {
             images: [
-              img("edu-timetable.png", 553, 623, { alt: "Timetable and course offering in view mode", caption: "View mode" }),
-              img("edu-timetable-edit.png", 553, 623, { alt: "Timetable and course offering in edit mode, with the Save selections button highlighted", caption: "Edit mode" }),
+              img("edu-timetable.png", 1800, 2059, { alt: "Timetable and course offering in view mode", caption: "View mode" }),
+              img("edu-timetable-edit.png", 1800, 2099, { alt: "Timetable and course offering in edit mode, with the Save selections button highlighted", caption: "Edit mode" }),
             ],
             caption: "Timetable and course offering in view mode and in edit mode",
             video: { src: "/case/video/education-timetable-demo.mp4", width: 1440, height: 1000, label: "Screen recording: choosing a course in edit mode and saving the selections", caption: "Demo: choosing a course in edit mode and saving the selections" },
           },
           {
-            images: [img("edu-student-list.png", 926, 708, { alt: "Student list with search, filters and a table of students", caption: "Student list" })],
+            images: [img("edu-student-list.png", 1800, 1376, { alt: "Student list with search, filters and a table of students", caption: "Student list" })],
             caption: "Student list: search, filters and a table built from the same components",
           },
         ],
@@ -117,9 +117,9 @@ export const educationFigma: CaseFigma = {
         figures: [
           {
             images: [
-              img("edu-fig-m1.png", 295, 575, { alt: "The teacher's home view on a phone: today's events and students needing attention", caption: "Dashboard" }),
-              img("edu-fig-m2.png", 295, 575, { alt: "A student's personal details on a phone", caption: "Detail" }),
-              img("edu-fig-m3.png", 295, 575, { alt: "The student tabs menu open on a phone", caption: "Menu" }),
+              img("edu-fig-m1.png", 885, 1725, { alt: "The teacher's home view on a phone: today's events and students needing attention", caption: "Dashboard" }),
+              img("edu-fig-m2.png", 885, 1725, { alt: "A student's personal details on a phone", caption: "Detail" }),
+              img("edu-fig-m3.png", 885, 1725, { alt: "The student tabs menu open on a phone", caption: "Menu" }),
             ],
             caption: "Dashboard, detail and menu on mobile",
           },
@@ -134,7 +134,7 @@ export const educationFigma: CaseFigma = {
         text: "The platform launched in five municipalities in spring 2026, with a wider school rollout from autumn.",
         figures: [
           {
-            images: [img("edu-fig-daily.png", 926, 520, { alt: "The teacher's daily view: today's timetable, today's events and quick links", caption: "The daily view for teachers" })],
+            images: [img("edu-fig-daily.png", 1800, 1011, { alt: "The teacher's daily view: today's timetable, today's events and quick links", caption: "The daily view for teachers" })],
             caption: "The daily view for teachers",
           },
         ],
@@ -253,7 +253,7 @@ export const educationFigmaFi: CaseFigma = {
     { label: "Ala", lines: ["Julkinen koulutus", "Kunnat", "Koulut"] },
     { label: "Sovellus", lines: ["Monimutkaiset työnkulut", "Oppilas- ja henkilöstötiedot", "Viestintä", "Koulupäivän työkalut"] },
   ],
-  heroImage: img("edu-hero.png", 1166, 640, {
+  heroImage: img("edu-hero.png", 1800, 988, {
     alt: "Alustan lukujärjestys ja kurssitarjonta työpöydällä sekä sen päällä oppilastiedot mobiilinäkymässä",
     caption: "",
   }),
@@ -312,7 +312,7 @@ export const educationFigmaFi: CaseFigma = {
           {
             images: [
               img("edu-process-admission.jpg", 1125, 844, { alt: "Oppilaaksioton luonnos valkotaululla: miten oppijatunnus, huoltajan lomake, oppijan profiili ja päätös liittyvät toisiinsa", caption: "Oppilaaksiotto kuvattiin ennen suunnittelua" }),
-              img("edu-detail.png", 553, 731, { alt: "Oppilashallinnon tarkempi näkymä", caption: "Oppilaan tiedot" }),
+              img("edu-detail.png", 1800, 2441, { alt: "Oppilashallinnon tarkempi näkymä", caption: "Oppilaan tiedot" }),
             ],
             caption: "Oppilaaksioton prosessin kartoitus",
           },
@@ -328,14 +328,14 @@ export const educationFigmaFi: CaseFigma = {
         figures: [
           {
             images: [
-              img("edu-timetable.png", 553, 623, { alt: "Lukujärjestys ja kurssitarjonta katselutilassa", caption: "Katselutila" }),
-              img("edu-timetable-edit.png", 553, 623, { alt: "Lukujärjestys ja kurssitarjonta muokkaustilassa, Tallenna valinnat -painike korostettuna", caption: "Muokkaustila" }),
+              img("edu-timetable.png", 1800, 2059, { alt: "Lukujärjestys ja kurssitarjonta katselutilassa", caption: "Katselutila" }),
+              img("edu-timetable-edit.png", 1800, 2099, { alt: "Lukujärjestys ja kurssitarjonta muokkaustilassa, Tallenna valinnat -painike korostettuna", caption: "Muokkaustila" }),
             ],
             caption: "Lukujärjestys ja kurssitarjonta katselu- ja muokkaustilassa",
             video: { src: "/case/video/education-timetable-demo.mp4", width: 1440, height: 1000, label: "Näytön tallenne: kurssin valinta muokkaustilassa ja valintojen tallennus", caption: "Esittely: kurssin valinta muokkaustilassa ja valintojen tallennus" },
           },
           {
-            images: [img("edu-student-list.png", 926, 708, { alt: "Opiskelijalista, jossa on haku, suodattimet ja opiskelijataulukko", caption: "Opiskelijalista" })],
+            images: [img("edu-student-list.png", 1800, 1376, { alt: "Opiskelijalista, jossa on haku, suodattimet ja opiskelijataulukko", caption: "Opiskelijalista" })],
             caption: "Opiskelijalista: haku, suodattimet ja samoista komponenteista rakennettu taulukko",
           },
         ],
@@ -346,9 +346,9 @@ export const educationFigmaFi: CaseFigma = {
         figures: [
           {
             images: [
-              img("edu-fig-m1.png", 295, 575, { alt: "Opettajan etusivu puhelimella: päivän tapahtumat ja huomiota tarvitsevat oppilaat", caption: "Etusivu" }),
-              img("edu-fig-m2.png", 295, 575, { alt: "Oppilaan henkilötiedot puhelimella", caption: "Tiedot" }),
-              img("edu-fig-m3.png", 295, 575, { alt: "Oppilaan välilehtivalikko avattuna puhelimella", caption: "Valikko" }),
+              img("edu-fig-m1.png", 885, 1725, { alt: "Opettajan etusivu puhelimella: päivän tapahtumat ja huomiota tarvitsevat oppilaat", caption: "Etusivu" }),
+              img("edu-fig-m2.png", 885, 1725, { alt: "Oppilaan henkilötiedot puhelimella", caption: "Tiedot" }),
+              img("edu-fig-m3.png", 885, 1725, { alt: "Oppilaan välilehtivalikko avattuna puhelimella", caption: "Valikko" }),
             ],
             caption: "Etusivu, tiedot ja valikko mobiilissa",
           },
@@ -363,7 +363,7 @@ export const educationFigmaFi: CaseFigma = {
         text: "Palvelu otettiin käyttöön viidessä kunnassa kevään 2026 alusta, ja laajempi käyttöönotto kouluissa alkoi syksyllä.",
         figures: [
           {
-            images: [img("edu-fig-daily.png", 926, 520, { alt: "Opettajan päivänäkymä: päivän lukujärjestys, päivän tapahtumat ja pikalinkit", caption: "Opettajan päivänäkymä" })],
+            images: [img("edu-fig-daily.png", 1800, 1011, { alt: "Opettajan päivänäkymä: päivän lukujärjestys, päivän tapahtumat ja pikalinkit", caption: "Opettajan päivänäkymä" })],
             caption: "Opettajan päivänäkymä",
           },
         ],

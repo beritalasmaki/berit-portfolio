@@ -61,6 +61,7 @@ export default function FigmaFigures({
                 src={image.src}
                 alt={image.alt}
                 fill
+                quality={90}
                 sizes={images.length === 1 ? "(min-width: 1024px) 926px, 92vw" : "(min-width: 1024px) 460px, 92vw"}
                 className="object-cover object-top"
               />

@@ -266,6 +266,7 @@ export default function FigmaCase({
           width={f.heroImage.width}
           height={f.heroImage.height}
           priority
+          quality={90}
           sizes="(min-width: 1280px) 1166px, 92vw"
           className="block h-auto w-full rounded-[28px] border border-rule-strong max-sm:aspect-[4/5] max-sm:object-cover max-sm:object-left-top"
         />
