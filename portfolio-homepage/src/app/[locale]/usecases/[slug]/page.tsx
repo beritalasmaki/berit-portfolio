@@ -4,6 +4,7 @@ import Link from "next/link";
 import BackToTop from "@/components/BackToTop";
 import FigmaCase from "@/components/case-study/figma/FigmaCase";
 import FigmaNext from "@/components/case-study/figma/FigmaNext";
+import { figmaSections } from "@/components/case-study/figma/sections";
 import CaseFrame from "@/components/home/CaseFrame";
 import AccordionSection from "@/components/case-study/AccordionSection";
 import CaseStudyGlance from "@/components/case-study/CaseStudyGlance";
@@ -140,6 +141,8 @@ export default async function CaseStudyPage({
         t={t}
         switchHref={caseStudyPath(other, study.slug)}
         backLabel={cs.backLink}
+        sections={study.figma ? figmaSections(cs) : undefined}
+        sectionsCopy={study.figma ? { short: cs.fig.sectionsShort, title: cs.fig.pageNav } : undefined}
         trailing={
           study.figma && (
             <Link

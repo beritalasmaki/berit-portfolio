@@ -25,6 +25,7 @@ export type {
   CaseStory,
   CaseFigma,
   FigmaStep,
+  FigmaVideoData,
   StorySection,
   StoryStep,
   StoryFigureSet,

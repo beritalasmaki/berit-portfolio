@@ -18,6 +18,8 @@ export default function CaseFrame({
   switchHref,
   backLabel,
   trailing,
+  sections,
+  sectionsCopy,
   children,
 }: {
   locale: Locale;
@@ -26,11 +28,14 @@ export default function CaseFrame({
   backLabel: string;
   /** Right end of the back-link row, e.g. a "Next use case" link. */
   trailing?: ReactNode;
+  /** Sections of a long page, for the phone dock's jump button. */
+  sections?: { id: string; label: string }[];
+  sectionsCopy?: { short: string; title: string };
   children: ReactNode;
 }) {
   return (
     <HomeShell page="home">
-      <SiteHeader locale={locale} copy={{ header: t.header, common: t.common }} switchHref={switchHref} current="work" />
+      <SiteHeader locale={locale} copy={{ header: t.header, common: t.common }} switchHref={switchHref} current="work" sections={sections} sectionsCopy={sectionsCopy} />
       <main id="main" tabIndex={-1} className="flex flex-col gap-[clamp(48px,5vw,64px)] outline-none">
         <div className="-mb-4 flex flex-wrap items-center justify-between gap-x-6">
           <Link

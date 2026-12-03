@@ -413,11 +413,21 @@ export type CaseFigma = {
   learnings: { heading: string; items: { title: string; body: string }[] };
 };
 
+/** A short screen recording shown under a row of screenshots. */
+export type FigmaVideoData = {
+  src: string;
+  /** Accessible name. */
+  label: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
 export type FigmaStep = {
   title: string;
   text: string;
   /** Rows of figures; each row's items line up at equal height. */
-  figures?: { images: GalleryImage[]; caption: string }[];
+  figures?: { images: GalleryImage[]; caption: string; video?: FigmaVideoData }[];
   /** Two modes side by side with the screenshot below (view / edit). */
   modes?: { label: string; text: string; tone: "view" | "edit" }[];
 };

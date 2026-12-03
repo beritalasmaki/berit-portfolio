@@ -6,6 +6,8 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import FigmaAccordion from "./FigmaAccordion";
 import FigmaFigures from "./FigmaFigures";
 import FigmaNav from "./FigmaNav";
+import FigmaVideo from "./FigmaVideo";
+import { figmaSections } from "./sections";
 
 /*
  * The case study page from the Figma "Use case Education" frame: hero with
@@ -19,8 +21,6 @@ const LEAD = "m-0 font-display text-[19px] font-bold leading-[26px] text-ink lg:
 const BODY = "m-0 max-w-[800px] text-[16px] leading-[26px] text-ink lg:text-[17px]";
 const BAR = <span aria-hidden="true" className="block h-1 w-7 rounded-[2px] bg-accent" />;
 
-/** Section ids, in the order of the nav. */
-const IDS = ["situation", "vision", "progress", "design-system", "accessibility", "outcome", "learnings"] as const;
 
 function Section({
   id,
@@ -84,13 +84,15 @@ function Step({ step, copy }: { step: FigmaStep; copy: Dictionary["caseStudy"] }
         </ul>
       )}
       {step.figures?.map((row) => (
-        <FigmaFigures
-          key={row.caption}
-          images={row.images}
-          caption={row.caption}
-          copy={copy}
-          aspect={row.images.length === 1 && row.images[0].width / row.images[0].height > 1.5 ? 926 / 520 : undefined}
-        />
+        <div key={row.caption} className="flex flex-col gap-6">
+          <FigmaFigures
+            images={row.images}
+            caption={row.caption}
+            copy={copy}
+            aspect={row.images.length === 1 && row.images[0].width / row.images[0].height > 1.5 ? 926 / 520 : undefined}
+          />
+          {row.video && <FigmaVideo video={row.video} playLabel={copy.fig.playDemo} />}
+        </div>
       ))}
     </div>
   );
@@ -232,7 +234,7 @@ export default function FigmaCase({
   const f = study.figma;
   if (!f) return null;
   const fig = copy.fig;
-  const nav = IDS.map((id, i) => ({ id, label: fig.nav[i] }));
+  const nav = figmaSections(copy);
 
   return (
     <div className="flex flex-col gap-[clamp(48px,6vw,88px)]">

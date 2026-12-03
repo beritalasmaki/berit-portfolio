@@ -569,6 +569,8 @@ export const en = {
       nextUseCase: "Next use case",
       nextPrefix: "Next:",
       viewUseCase: "View use case",
+      sectionsShort: "Sections",
+      playDemo: "Play the demo",
       pageNav: "On this page",
       nav: ["Situation", "Vision", "Progress", "Design system", "Accessibility", "Outcome", "Learnings"],
     },

@@ -569,6 +569,8 @@ export const fi: Dictionary = {
       nextUseCase: "Seuraava case",
       nextPrefix: "Seuraava:",
       viewUseCase: "Katso case",
+      sectionsShort: "Osiot",
+      playDemo: "Toista esittely",
       pageNav: "Tällä sivulla",
       nav: ["Lähtötilanne", "Visio", "Eteneminen", "Design system", "Saavutettavuus", "Tulos", "Opit"],
     },
