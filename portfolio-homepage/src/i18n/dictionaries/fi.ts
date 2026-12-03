@@ -570,6 +570,7 @@ export const fi: Dictionary = {
       nextPrefix: "Seuraava:",
       viewUseCase: "Katso case",
       sectionsShort: "Osiot",
+      videoLabel: "VIDEO",
       playDemo: "Toista esittely",
       pageNav: "Tällä sivulla",
       nav: ["Lähtötilanne", "Visio", "Eteneminen", "Design system", "Saavutettavuus", "Tulos", "Opit"],

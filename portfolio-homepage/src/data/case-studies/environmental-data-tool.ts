@@ -1,3 +1,4 @@
+import { environmentalFigma } from "./environmental-figma";
 import type { CaseStudy } from "./types";
 
 export const environmentalDataTool: CaseStudy = {
@@ -145,4 +146,5 @@ export const environmentalDataTool: CaseStudy = {
   ],
 
   methods: ["Lightweight discovery", "Co-design workshops", "Usability testing", "Lean Design"],
+  figma: environmentalFigma,
 };

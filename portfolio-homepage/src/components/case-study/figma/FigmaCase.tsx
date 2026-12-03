@@ -8,6 +8,7 @@ import FigmaFigures from "./FigmaFigures";
 import FigmaNav from "./FigmaNav";
 import ScrollingScreen from "./ScrollingScreen";
 import FigmaVideo from "./FigmaVideo";
+import HeroVideo from "./HeroVideo";
 import { figmaSections } from "./sections";
 
 /*
@@ -114,7 +115,7 @@ const TAG_STYLE = [
 ];
 const TEAL = "text-[#0d5c63]";
 
-function AtomicBlock({ data }: { data: CaseFigma["designSystem"]["atomic"] }) {
+function AtomicBlock({ data }: { data: NonNullable<CaseFigma["designSystem"]>["atomic"] }) {
   const s = data.sample;
   const practice = (text: string) => (
     <div className="mt-auto flex flex-col gap-2 border-t border-rule-strong pt-4">
@@ -184,7 +185,7 @@ function AtomicBlock({ data }: { data: CaseFigma["designSystem"]["atomic"] }) {
   );
 }
 
-const ICON_PATHS: Record<CaseFigma["accessibility"]["principles"][number]["icon"], ReactNode> = {
+const ICON_PATHS: Record<NonNullable<CaseFigma["accessibility"]>["principles"][number]["icon"], ReactNode> = {
   contrast: (
     <>
       <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="2" />
@@ -235,14 +236,16 @@ export default function FigmaCase({
   const f = study.figma;
   if (!f) return null;
   const fig = copy.fig;
-  const nav = figmaSections(copy);
+  const nav = figmaSections(copy, f);
+  const ds = f.designSystem;
+  const acc = f.accessibility;
 
   return (
     <div className="flex flex-col gap-[clamp(48px,6vw,88px)]">
       {/* Hero */}
       <header className="flex flex-col gap-10 lg:gap-12">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-14">
-          <h1 className="m-0 font-display text-[clamp(40px,4.5vw,58px)] font-medium leading-[1.0] tracking-[-0.01em] text-ink text-balance">
+          <h1 className="m-0 font-display text-[clamp(40px,4.5vw,58px)] font-medium leading-[1.0] tracking-[-0.01em] text-ink text-balance [overflow-wrap:anywhere] [hyphens:auto]">
             {study.title}
           </h1>
           <p className="m-0 font-display text-[18px] font-medium leading-[27px] text-body lg:pt-2 lg:text-[22px] lg:leading-[29px]">{f.lead}</p>
@@ -251,7 +254,7 @@ export default function FigmaCase({
           {f.meta.map((m) => (
             <div key={m.label} className="flex min-w-0 flex-col gap-2">
               <dt className={LABEL}>{m.label}</dt>
-              <dd className="m-0 text-[15px] leading-5 text-ink lg:text-[16px]">
+              <dd className="m-0 [overflow-wrap:anywhere] [hyphens:auto] text-[15px] leading-5 text-ink lg:text-[16px]">
                 {m.lines.map((line) => (
                   <span key={line} className="block">
                     {line}
@@ -261,9 +264,10 @@ export default function FigmaCase({
             </div>
           ))}
         </dl>
-        {/* Laptop and iPhone mock-up with the real screens placed inside. On a
-            phone the two devices are shown one under the other instead, so
-            the screens stay readable. */}
+        {f.heroVideo ? <HeroVideo video={f.heroVideo} playLabel={fig.playDemo} videoLabel={fig.videoLabel} /> : (
+        // Laptop and iPhone mock-up with the real screens placed inside. On a
+        // phone the two devices are shown one under the other instead, so
+        // the screens stay readable.
         <figure className="m-0">
           <ScrollingScreen
             className="hidden w-full sm:block"
@@ -304,11 +308,12 @@ export default function FigmaCase({
             />
           </div>
         </figure>
+        )}
         <section aria-labelledby="glance-h" className="flex flex-col gap-4">
           <h2 id="glance-h" className={LABEL}>
             {fig.atGlance}
           </h2>
-          <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3 lg:gap-5">
+          <ul className={`m-0 grid list-none grid-cols-1 gap-4 p-0 lg:gap-5 ${f.glance.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
             {f.glance.map((g) => (
               <li key={g.label} className={`${CARD} flex flex-col gap-3 p-6`}>
                 {BAR}
@@ -367,19 +372,20 @@ export default function FigmaCase({
           </Section>
 
           {/* 04 Design system */}
-          <Section id="design-system" heading={f.designSystem.heading}>
-            <p className={`${LEAD} mt-4`}>{f.designSystem.lead}</p>
+          {ds && (
+            <Section id="design-system" heading={ds.heading}>
+            <p className={`${LEAD} mt-4`}>{ds.lead}</p>
             <div className="mt-4 flex flex-col gap-4">
-              {f.designSystem.paragraphs.map((p) => (
+              {ds.paragraphs.map((p) => (
                 <p key={p} className={BODY}>
                   {p}
                 </p>
               ))}
             </div>
             <div className="mt-10 flex flex-col gap-4">
-              <p className={LABEL}>{f.designSystem.flowLabel}</p>
+              <p className={LABEL}>{ds.flowLabel}</p>
               <ol className="m-0 flex list-none flex-col gap-4 p-0 lg:flex-row lg:items-stretch lg:gap-3">
-                {f.designSystem.flow.map((item, i, all) => {
+                {ds.flow.map((item, i, all) => {
                   const last = i === all.length - 1;
                   return (
                     <li key={item.title} className="flex min-w-0 flex-col gap-3 lg:flex-1 lg:flex-row lg:items-stretch">
@@ -399,16 +405,16 @@ export default function FigmaCase({
                 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#FC890C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="shrink-0">
                   <path d="M15 9a6 6 0 11-2-4.5M15 2v3.5h-3.5" />
                 </svg>
-                {f.designSystem.loop}
+                {ds.loop}
               </p>
             </div>
             <div className="mt-10">
-              <AtomicBlock data={f.designSystem.atomic} />
+              <AtomicBlock data={ds.atomic} />
             </div>
             <div className="mt-10 flex flex-col gap-4">
-              <p className={LABEL}>{f.designSystem.readMore.label}</p>
+              <p className={LABEL}>{ds.readMore.label}</p>
               <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3">
-                {f.designSystem.readMore.links.map((link) => {
+                {ds.readMore.links.map((link) => {
                   const inner = (
                     <>
                       <span className="flex items-start justify-between gap-3">
@@ -439,19 +445,21 @@ export default function FigmaCase({
               </ul>
             </div>
           </Section>
+          )}
 
           {/* 05 Accessibility */}
-          <Section id="accessibility" heading={f.accessibility.heading}>
-            <p className={`${LEAD} mt-4`}>{f.accessibility.lead}</p>
+          {acc && (
+            <Section id="accessibility" heading={acc.heading}>
+            <p className={`${LEAD} mt-4`}>{acc.lead}</p>
             <div className="mt-4 flex flex-col gap-4">
-              {f.accessibility.paragraphs.map((p) => (
+              {acc.paragraphs.map((p) => (
                 <p key={p} className={BODY}>
                   {p}
                 </p>
               ))}
             </div>
             <ul className="m-0 mt-8 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
-              {f.accessibility.principles.map((p) => (
+              {acc.principles.map((p) => (
                 <li key={p.title} className={`${CARD} flex flex-col gap-3 p-5`}>
                   <span aria-hidden="true" className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#fff1df] text-accent">
                     <svg width="22" height="22" viewBox="0 0 24 24">
@@ -468,17 +476,18 @@ export default function FigmaCase({
                 <path d="M5 12.5l4.5 4.5L19 7.5" />
               </svg>
               <div className="flex flex-col gap-1">
-                <p className={LABEL}>{f.accessibility.resultLabel}</p>
-                <p className="m-0 font-display text-[18px] font-bold leading-[27px] text-ink lg:text-[22px] lg:leading-[28px]">{f.accessibility.result}</p>
+                <p className={LABEL}>{acc.resultLabel}</p>
+                <p className="m-0 font-display text-[18px] font-bold leading-[27px] text-ink lg:text-[22px] lg:leading-[28px]">{acc.result}</p>
               </div>
             </div>
           </Section>
+          )}
 
           {/* 06 Outcome */}
           <Section id="outcome" heading={f.outcome.heading} icon={{ src: "/case/fig-diamond.svg", width: 62, height: 67 }}>
             <p className={`${LEAD} mt-4`}>{f.outcome.lead}</p>
             <p className={`${BODY} mt-4`}>{f.outcome.text}</p>
-            <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-8 p-0 text-center sm:grid-cols-3">
+            <ul className={`m-0 mt-10 grid list-none grid-cols-1 gap-8 p-0 text-center ${f.outcome.results.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
               {f.outcome.results.map((r) => (
                 <li key={r.label} className="flex flex-col items-center gap-3">
                   <span className="font-display text-[40px] font-bold leading-[42px] text-ink">{r.value}</span>
@@ -486,11 +495,13 @@ export default function FigmaCase({
                 </li>
               ))}
             </ul>
+            {f.outcome.quote && (
             <figure className="m-0 mt-10 flex flex-col gap-3 rounded-[28px] border border-rule-strong bg-white px-6 py-7 lg:px-10">
               <blockquote className="m-0 font-serif text-[24px] leading-[34px] text-ink lg:text-[32px] lg:leading-[42px]">{f.outcome.quote}</blockquote>
               <figcaption className={LABEL}>{f.outcome.quoteSource}</figcaption>
             </figure>
-            <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-8 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            )}
+            <ul className={`m-0 mt-10 grid list-none grid-cols-1 gap-8 p-0 sm:grid-cols-2 lg:gap-5 ${f.outcome.impact.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
               {f.outcome.impact.map((c) => (
                 <li key={c.title} className="flex flex-col gap-3">
                   {BAR}

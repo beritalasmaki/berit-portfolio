@@ -570,6 +570,7 @@ export const en = {
       nextPrefix: "Next:",
       viewUseCase: "View use case",
       sectionsShort: "Sections",
+      videoLabel: "VIDEO",
       playDemo: "Play the demo",
       pageNav: "On this page",
       nav: ["Situation", "Vision", "Progress", "Design system", "Accessibility", "Outcome", "Learnings"],

@@ -347,6 +347,8 @@ export type CaseFigma = {
   /** Four columns under the hero, label + lines. */
   meta: { label: string; lines: string[] }[];
   heroImage: GalleryImage;
+  /** When set, the hero is this walkthrough video (poster + play button) instead of the device mock-up. */
+  heroVideo?: FigmaHeroVideo;
   glance: { label: string; text: string }[];
   situation: {
     heading: string;
@@ -365,7 +367,7 @@ export type CaseFigma = {
     info: { label: string; text: string }[];
     steps: FigmaStep[];
   };
-  designSystem: {
+  designSystem?: {
     heading: string;
     lead: string;
     paragraphs: string[];
@@ -393,7 +395,7 @@ export type CaseFigma = {
     };
     readMore: { label: string; links: { kind: string; title: string; href: string; display: string }[] };
   };
-  accessibility: {
+  accessibility?: {
     heading: string;
     lead: string;
     paragraphs: string[];
@@ -406,11 +408,25 @@ export type CaseFigma = {
     lead: string;
     text: string;
     results: { value: string; label: string }[];
-    quote: string;
-    quoteSource: string;
+    quote?: string;
+    quoteSource?: string;
     impact: { title: string; body: string }[];
   };
   learnings: { heading: string; items: { title: string; body: string }[] };
+};
+
+/** The walkthrough that fills the hero of a study without a device mock-up. */
+export type FigmaHeroVideo = {
+  src: string;
+  poster: string;
+  /** Accessible name. */
+  label: string;
+  /** Running time shown in the label bar, e.g. "0:34". */
+  duration: string;
+  /** Short description in the label bar. */
+  summary: string;
+  width: number;
+  height: number;
 };
 
 /** A short screen recording shown under a row of screenshots. */

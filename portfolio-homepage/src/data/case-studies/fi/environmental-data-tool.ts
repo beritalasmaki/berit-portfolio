@@ -1,3 +1,4 @@
+import { environmentalFigmaFi } from "../environmental-figma";
 import { environmentalDataTool as en } from "../environmental-data-tool";
 import type { CaseStudy } from "../types";
 import { localizeGallery } from "./helpers";
@@ -134,4 +135,5 @@ export const environmentalDataToolFi: CaseStudy = {
   ],
 
   methods: ["Kevyt kartoitus", "Yhteissuunnittelun työpajat", "Käytettävyystestaus", "Lean-suunnittelu"],
+  figma: environmentalFigmaFi,
 };
