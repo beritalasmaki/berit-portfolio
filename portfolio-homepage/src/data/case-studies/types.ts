@@ -349,6 +349,8 @@ export type CaseFigma = {
   heroImage: GalleryImage;
   /** When set, the hero is this walkthrough video (poster + play button) instead of the device mock-up. */
   heroVideo?: FigmaHeroVideo;
+  /** Show the laptop + phone mock-up with the scrolling screen (used by the Education page). */
+  deviceMockup?: boolean;
   glance: { label: string; text: string }[];
   situation: {
     heading: string;

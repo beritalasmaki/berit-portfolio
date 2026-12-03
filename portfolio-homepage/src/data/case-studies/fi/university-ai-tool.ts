@@ -1,3 +1,4 @@
+import { universityFigmaFi } from "../university-figma";
 import { universityAiTool as en } from "../university-ai-tool";
 import type { CaseStudy } from "../types";
 import { localizeGallery } from "./helpers";
@@ -135,4 +136,5 @@ export const universityAiToolFi: CaseStudy = {
   ],
 
   methods: ["Asiakaspolkujen kartoitus", "Käyttäjähaastattelut", "Yhteissuunnittelun työpajat", "Käytettävyystestaus"],
+  figma: universityFigmaFi,
 };

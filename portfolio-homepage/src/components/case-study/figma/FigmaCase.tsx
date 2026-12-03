@@ -264,7 +264,20 @@ export default function FigmaCase({
             </div>
           ))}
         </dl>
-        {f.heroVideo ? <HeroVideo video={f.heroVideo} playLabel={fig.playDemo} videoLabel={fig.videoLabel} /> : (
+        {f.heroVideo ? <HeroVideo video={f.heroVideo} playLabel={fig.playDemo} videoLabel={fig.videoLabel} /> : !f.deviceMockup ? (
+        <figure className="m-0">
+          <Image
+            src={f.heroImage.src}
+            alt={f.heroImage.alt}
+            width={f.heroImage.width}
+            height={f.heroImage.height}
+            priority
+            quality={90}
+            sizes="(min-width: 1280px) 1166px, 92vw"
+            className="h-auto w-full"
+          />
+        </figure>
+        ) : (
         // Laptop and iPhone mock-up with the real screens placed inside. On a
         // phone the two devices are shown one under the other instead, so
         // the screens stay readable.
