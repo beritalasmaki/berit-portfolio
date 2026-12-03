@@ -824,13 +824,13 @@ html[data-intro="flying"] .intro {
   .loop-fade, .loop-orb-halo { animation: none; }
 }
 
-/* Slow scroll through a screenshot inside a device mock-up: rest, glide down,
-   rest, glide back up. The image is shown 122% wide (zoomed in), so -50%
-   of its own height is most of the page. */
+/* Slow scroll through a screenshot inside a device mock-up. It starts at full
+   width so the app's navigation is fully visible, then zooms in a little
+   while it glides down: rest, glide down, rest, glide back. */
 @keyframes hero-scroll {
-  0%, 6% { transform: translate3d(0, 0, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
-  48%, 62% { transform: translate3d(0, -50%, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
-  96%, 100% { transform: translate3d(0, 0, 0); }
+  0%, 8% { transform: translate3d(0, 0, 0) scale(1); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+  50%, 62% { transform: translate3d(0, -50%, 0) scale(1.22); animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1); }
+  96%, 100% { transform: translate3d(0, 0, 0) scale(1); }
 }
 .hero-scroll {
   animation: hero-scroll 24s infinite;
