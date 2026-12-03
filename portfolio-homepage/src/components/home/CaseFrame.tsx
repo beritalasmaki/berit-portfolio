@@ -17,25 +17,31 @@ export default function CaseFrame({
   t,
   switchHref,
   backLabel,
+  trailing,
   children,
 }: {
   locale: Locale;
   t: Dictionary;
   switchHref: string;
   backLabel: string;
+  /** Right end of the back-link row, e.g. a "Next use case" link. */
+  trailing?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <HomeShell page="home">
       <SiteHeader locale={locale} copy={{ header: t.header, common: t.common }} switchHref={switchHref} current="work" />
       <main id="main" tabIndex={-1} className="flex flex-col gap-[clamp(48px,5vw,64px)] outline-none">
-        <Link
-          href={homePath(locale, "case-studies")}
-          data-sound="back"
-          className="-mb-4 inline-flex min-h-11 items-center self-start font-display text-[11px] font-bold tracking-[0.08em] text-muted uppercase outline-none hover:text-ink focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-        >
-          ← {backLabel}
-        </Link>
+        <div className="-mb-4 flex flex-wrap items-center justify-between gap-x-6">
+          <Link
+            href={homePath(locale, "case-studies")}
+            data-sound="back"
+            className="inline-flex min-h-11 items-center self-start font-display text-[11px] font-bold tracking-[0.08em] text-muted uppercase outline-none hover:text-ink focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            ← {backLabel}
+          </Link>
+          {trailing}
+        </div>
         {children}
         <Contact copy={t.contactHome} name={t.site.name} role={t.header.role} />
       </main>

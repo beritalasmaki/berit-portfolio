@@ -23,6 +23,8 @@ export type {
   Finding,
   ProseSection,
   CaseStory,
+  CaseFigma,
+  FigmaStep,
   StorySection,
   StoryStep,
   StoryFigureSet,

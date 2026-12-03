@@ -562,6 +562,16 @@ export const fi: Dictionary = {
   },
 
   caseStudy: {
+    fig: {
+      atGlance: "Pähkinänkuoressa",
+      openAll: "Avaa kaikki",
+      closeAll: "Sulje kaikki",
+      nextUseCase: "Seuraava case",
+      nextPrefix: "Seuraava:",
+      viewUseCase: "Katso case",
+      pageNav: "Tällä sivulla",
+      nav: ["Lähtötilanne", "Visio", "Eteneminen", "Design system", "Saavutettavuus", "Tulos", "Opit"],
+    },
     backLink: "Takaisin töihin",
     breadcrumbEyebrow: "Asiakasprojekti",
     liveProject: "Katso toimiva projekti ↗",

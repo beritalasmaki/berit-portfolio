@@ -333,7 +333,96 @@ export type CaseStudyFullContent = {
   story?: CaseStory;
 };
 
-export type CaseStudy = CaseStudySummary & Partial<CaseStudyFullContent>;
+/**
+ * The case study page as designed in Figma ("Use case Education"): a hero with
+ * meta facts and a screenshot, "At a glance" cards, then numbered sections in
+ * a wide column next to a sticky page nav. A study with `figma` set is
+ * rendered by that layout; the others keep the story layout.
+ */
+export type CaseFigma = {
+  /** The study shown in the "Next use case" card at the end. */
+  nextSlug: CaseStudySlug;
+  /** Right of the title in the hero. */
+  lead: string;
+  /** Four columns under the hero, label + lines. */
+  meta: { label: string; lines: string[] }[];
+  heroImage: GalleryImage;
+  glance: { label: string; text: string }[];
+  situation: {
+    heading: string;
+    lead: string;
+    text: string;
+    rows: { title: string; body: string }[];
+  };
+  vision: {
+    heading: string;
+    lead: string;
+    cards: { label: string; text: string }[];
+  };
+  progress: {
+    heading: string;
+    lead: string;
+    info: { label: string; text: string }[];
+    steps: FigmaStep[];
+  };
+  designSystem: {
+    heading: string;
+    lead: string;
+    paragraphs: string[];
+    flowLabel: string;
+    flow: { title: string; body: string }[];
+    loop: string;
+    atomic: {
+      label: string;
+      intro: string;
+      inPractice: string;
+      levels: { tag: string; blurb: string; practice: string; note?: string }[];
+      next: string;
+      /** Texts inside the redrawn Student details card. */
+      sample: {
+        label: string;
+        lastName: string;
+        textField: string;
+        button: string;
+        readOnly: string;
+        title: string;
+        notice: string;
+        fields: { label: string; value: string }[];
+        cardNote: string;
+      };
+    };
+    readMore: { label: string; links: { kind: string; title: string; href: string; display: string }[] };
+  };
+  accessibility: {
+    heading: string;
+    lead: string;
+    paragraphs: string[];
+    principles: { icon: "contrast" | "info" | "compass" | "eye" | "type" | "pencil" | "person" | "clipboard"; title: string; body: string }[];
+    resultLabel: string;
+    result: string;
+  };
+  outcome: {
+    heading: string;
+    lead: string;
+    text: string;
+    results: { value: string; label: string }[];
+    quote: string;
+    quoteSource: string;
+    impact: { title: string; body: string }[];
+  };
+  learnings: { heading: string; items: { title: string; body: string }[] };
+};
+
+export type FigmaStep = {
+  title: string;
+  text: string;
+  /** Rows of figures; each row's items line up at equal height. */
+  figures?: { images: GalleryImage[]; caption: string }[];
+  /** Two modes side by side with the screenshot below (view / edit). */
+  modes?: { label: string; text: string; tone: "view" | "edit" }[];
+};
+
+export type CaseStudy = CaseStudySummary & Partial<CaseStudyFullContent> & { figma?: CaseFigma };
 
 /** True when a case study has its full detail content written. */
 export function hasFullContent(

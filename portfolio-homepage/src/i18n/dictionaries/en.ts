@@ -562,6 +562,16 @@ export const en = {
   },
 
   caseStudy: {
+    fig: {
+      atGlance: "At a glance",
+      openAll: "Open all",
+      closeAll: "Close all",
+      nextUseCase: "Next use case",
+      nextPrefix: "Next:",
+      viewUseCase: "View use case",
+      pageNav: "On this page",
+      nav: ["Situation", "Vision", "Progress", "Design system", "Accessibility", "Outcome", "Learnings"],
+    },
     backLink: "Back to work",
     breadcrumbEyebrow: "Case study",
     liveProject: "Visit live project ↗",

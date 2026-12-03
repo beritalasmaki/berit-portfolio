@@ -1,3 +1,4 @@
+import { educationFigma } from "./education-figma";
 import type { CaseStudy, GalleryImage } from "./types";
 
 const gallery: GalleryImage[] = [
@@ -205,6 +206,7 @@ export const educationPlatform: CaseStudy = {
   methods: ["User interviews", "Co-design workshops", "Usability testing", "Discovery research", "Journey Mapping"],
 
   categoryTag: "Public Sector Education System",
+  figma: educationFigma,
   story: {
     facts: [
       { label: "Role", value: ["UX & Product Designer", "Later Lead Designer"] },

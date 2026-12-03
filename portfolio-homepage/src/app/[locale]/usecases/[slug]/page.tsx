@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import BackToTop from "@/components/BackToTop";
+import FigmaCase from "@/components/case-study/figma/FigmaCase";
+import FigmaNext from "@/components/case-study/figma/FigmaNext";
 import CaseFrame from "@/components/home/CaseFrame";
 import AccordionSection from "@/components/case-study/AccordionSection";
 import CaseStudyGlance from "@/components/case-study/CaseStudyGlance";
@@ -132,7 +135,28 @@ export default async function CaseStudyPage({
           ],
         }}
       />
-      <CaseFrame locale={locale} t={t} switchHref={caseStudyPath(other, study.slug)} backLabel={cs.backLink}>
+      <CaseFrame
+        locale={locale}
+        t={t}
+        switchHref={caseStudyPath(other, study.slug)}
+        backLabel={cs.backLink}
+        trailing={
+          study.figma && (
+            <Link
+              href={caseStudyPath(locale, study.figma.nextSlug)}
+              className="inline-flex min-h-11 items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.08em] text-muted outline-none hover:text-ink focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              {cs.fig.nextUseCase} →
+            </Link>
+          )
+        }
+      >
+        {study.figma ? (
+          <>
+            <FigmaCase study={study} copy={cs} />
+            <FigmaNext locale={locale} slug={study.figma.nextSlug} copy={cs.fig} />
+          </>
+        ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] gap-x-16">
           <TableOfContents items={tocItems} title={cs.onThisPage} navigateLabel={cs.navigateTo} />
 
@@ -251,6 +275,7 @@ export default async function CaseStudyPage({
             </Reveal>
           </div>
         </div>
+        )}
       </CaseFrame>
       <BackToTop label={t.common.backToTop} />
     </>
