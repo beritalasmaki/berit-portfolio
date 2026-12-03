@@ -30,7 +30,6 @@ export const educationFigma: CaseFigma = {
   }),
   glance: [
     { label: "Problem", text: "Outdated school systems were hard to use, and seven municipalities needed one service instead of many separate ones." },
-    { label: "My role", text: "UX and visual design, user research, the UI kit and accessibility. Lead Designer in the final year." },
     { label: "Solutions", text: "Co-designed workflows, one UI kit for three teams and several vendors, and a mobile experience that works." },
     { label: "Outcome", text: "Pilot users called it easy to use, logical and modern. Live in five municipalities since spring 2026." },
   ],
@@ -99,8 +98,8 @@ export const educationFigma: CaseFigma = {
         figures: [
           {
             images: [
-              img("edu-timetable.png", 1800, 2059, { alt: "Timetable and course offering in view mode", caption: "View mode" }),
-              img("edu-timetable-edit.png", 1800, 2099, { alt: "Timetable and course offering in edit mode, with the Save selections button highlighted", caption: "Edit mode" }),
+              img("edu-timetable.png", 1416, 988, { alt: "Timetable and course offering in view mode", caption: "View mode" }),
+              img("edu-timetable-edit.png", 1416, 988, { alt: "Timetable and course offering in edit mode, with the Save selections button highlighted", caption: "Edit mode" }),
             ],
             caption: "Timetable and course offering in view mode and in edit mode",
             video: { src: "/case/video/education-timetable-demo.mp4", width: 1440, height: 1000, label: "Screen recording: choosing a course in edit mode and saving the selections", caption: "Demo: choosing a course in edit mode and saving the selections" },
@@ -259,7 +258,6 @@ export const educationFigmaFi: CaseFigma = {
   }),
   glance: [
     { label: "Ongelma", text: "Vanhat koulujärjestelmät olivat hankalia käyttää, ja seitsemän kuntaa tarvitsi useiden erillisten palvelujen tilalle yhden." },
-    { label: "Roolini", text: "UX- ja visuaalinen suunnittelu, käyttäjätutkimus, UI Kit ja saavutettavuus. Viimeisenä vuonna johtava suunnittelija." },
     { label: "Ratkaisut", text: "Yhdessä suunnitellut työnkulut, yksi UI Kit kolmelle tiimille ja usealle toimittajalle sekä mobiilikokemus, joka toimii." },
     { label: "Tulos", text: "Pilottikäyttäjät kuvasivat palvelua helppokäyttöiseksi, loogiseksi ja moderniksi. Käytössä viidessä kunnassa kevään 2026 alusta." },
   ],
@@ -328,8 +326,8 @@ export const educationFigmaFi: CaseFigma = {
         figures: [
           {
             images: [
-              img("edu-timetable.png", 1800, 2059, { alt: "Lukujärjestys ja kurssitarjonta katselutilassa", caption: "Katselutila" }),
-              img("edu-timetable-edit.png", 1800, 2099, { alt: "Lukujärjestys ja kurssitarjonta muokkaustilassa, Tallenna valinnat -painike korostettuna", caption: "Muokkaustila" }),
+              img("edu-timetable.png", 1416, 988, { alt: "Lukujärjestys ja kurssitarjonta katselutilassa", caption: "Katselutila" }),
+              img("edu-timetable-edit.png", 1416, 988, { alt: "Lukujärjestys ja kurssitarjonta muokkaustilassa, Tallenna valinnat -painike korostettuna", caption: "Muokkaustila" }),
             ],
             caption: "Lukujärjestys ja kurssitarjonta katselu- ja muokkaustilassa",
             video: { src: "/case/video/education-timetable-demo.mp4", width: 1440, height: 1000, label: "Näytön tallenne: kurssin valinta muokkaustilassa ja valintojen tallennus", caption: "Esittely: kurssin valinta muokkaustilassa ja valintojen tallennus" },

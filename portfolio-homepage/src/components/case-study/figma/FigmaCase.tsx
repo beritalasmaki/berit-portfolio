@@ -100,7 +100,7 @@ function Step({ step, copy }: { step: FigmaStep; copy: Dictionary["caseStudy"] }
 
 function ArrowRight() {
   return (
-    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#FC890C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="hidden shrink-0 lg:block">
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#FC890C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="hidden shrink-0 self-center lg:block">
       <path d="M4 11h13M12 6l5 5-5 5" />
     </svg>
   );
@@ -250,7 +250,7 @@ export default function FigmaCase({
           {f.meta.map((m) => (
             <div key={m.label} className="flex min-w-0 flex-col gap-2">
               <dt className={LABEL}>{m.label}</dt>
-              <dd className="m-0 text-[16px] leading-5 text-ink lg:text-[18px]">
+              <dd className="m-0 text-[15px] leading-5 text-ink lg:text-[16px]">
                 {m.lines.map((line) => (
                   <span key={line} className="block">
                     {line}
@@ -260,21 +260,40 @@ export default function FigmaCase({
             </div>
           ))}
         </dl>
-        <Image
-          src={f.heroImage.src}
-          alt={f.heroImage.alt}
-          width={f.heroImage.width}
-          height={f.heroImage.height}
-          priority
-          quality={90}
-          sizes="(min-width: 1280px) 1166px, 92vw"
-          className="block h-auto w-full rounded-[28px] border border-rule-strong max-sm:aspect-[4/5] max-sm:object-cover max-sm:object-left-top"
-        />
+        {/* Two device frames instead of one overlapping screenshot, so the
+            phone reads as its own screen. The app's top bars are cropped
+            out of both. */}
+        <div className="flex items-end justify-center gap-[4%] rounded-[28px] max-sm:flex-col max-sm:items-center max-sm:gap-5 max-sm:px-4 max-sm:py-5 border border-rule-strong bg-[#fff4e6] px-[4%] pb-[4%] pt-[5%] lg:gap-8 lg:px-12 lg:pb-12 lg:pt-12">
+          <div className="min-w-0 flex-[100_1_0%] overflow-hidden rounded-[10px] max-sm:w-full max-sm:flex-none border-[5px] border-ink bg-ink shadow-[0_18px_40px_-20px_rgba(34,34,34,0.45)] lg:rounded-[16px] lg:border-[8px]">
+            <Image
+              src="/case/edu-hero-desktop.png"
+              alt={f.heroImage.alt}
+              width={1800}
+              height={1125}
+              priority
+              quality={90}
+              sizes="(min-width: 1280px) 760px, 62vw"
+              className="block h-auto w-full rounded-[4px] bg-white lg:rounded-[8px]"
+            />
+          </div>
+          <div className="w-[26%] min-w-0 shrink-0 max-sm:w-[56%] overflow-hidden rounded-[14px] border-[4px] border-ink bg-ink shadow-[0_18px_40px_-20px_rgba(34,34,34,0.45)] lg:w-[24%] lg:rounded-[30px] lg:border-[8px]">
+            <Image
+              src="/case/edu-hero-phone.png"
+              alt=""
+              width={875}
+              height={1330}
+              priority
+              quality={90}
+              sizes="(min-width: 1280px) 280px, (min-width: 640px) 26vw, 56vw"
+              className="block h-auto w-full rounded-[8px] bg-white lg:rounded-[22px]"
+            />
+          </div>
+        </div>
         <section aria-labelledby="glance-h" className="flex flex-col gap-4">
           <h2 id="glance-h" className={LABEL}>
             {fig.atGlance}
           </h2>
-          <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-3 lg:gap-5">
             {f.glance.map((g) => (
               <li key={g.label} className={`${CARD} flex flex-col gap-3 p-6`}>
                 {BAR}
@@ -348,7 +367,7 @@ export default function FigmaCase({
                 {f.designSystem.flow.map((item, i, all) => {
                   const last = i === all.length - 1;
                   return (
-                    <li key={item.title} className="flex min-w-0 flex-col gap-3 lg:flex-1 lg:flex-row lg:items-center">
+                    <li key={item.title} className="flex min-w-0 flex-col gap-3 lg:flex-1 lg:flex-row lg:items-stretch">
                       <div className={`flex w-full flex-1 flex-col gap-3 rounded-[24px] p-5 ${last ? "bg-ink" : "border border-rule-strong bg-white"}`}>
                         <span aria-hidden="true" className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-accent font-display text-[13px] font-bold text-ink">
                           {last ? "✓" : i + 1}
