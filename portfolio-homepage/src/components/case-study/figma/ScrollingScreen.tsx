@@ -73,8 +73,8 @@ export default function ScrollingScreen({
           sizes={sizes}
           priority={priority}
           aria-hidden="true"
-          style={{ animationPlayState: play ? "running" : "paused" }}
-          className="hero-scroll block h-auto w-full max-w-none origin-top will-change-transform"
+          style={{ width: "120%", animationPlayState: play ? "running" : "paused" }}
+          className="hero-scroll block h-auto max-w-none will-change-transform"
         />
       </div>
       <Image
