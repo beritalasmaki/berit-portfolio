@@ -260,50 +260,43 @@ export default function FigmaCase({
             </div>
           ))}
         </dl>
-        {/* Two real-proportion devices: a 16:10 laptop (1440x900 viewport) and
-            an iPhone (393x852 pt). Each screen is cropped to exactly that
-            ratio so the screenshot fills it. */}
-        <div className="flex items-end justify-center gap-[5%] rounded-[28px] border border-rule-strong bg-[#fff4e6] px-[5%] pb-[5%] pt-[6%] max-sm:flex-col max-sm:items-center max-sm:gap-8 max-sm:px-4 max-sm:py-6 lg:gap-10 lg:px-14 lg:pb-14 lg:pt-14">
-          {/* Laptop */}
-          <div className="min-w-0 flex-[100_1_0%] max-sm:w-full max-sm:flex-none">
-            <div className="rounded-t-[2.4%/3.8%] bg-[#1d1d1f] p-[1.1%] pb-[1.3%] shadow-[0_24px_50px_-28px_rgba(34,34,34,0.55)]">
-              <div className="relative overflow-hidden rounded-[0.6%/1%] bg-white">
-                <Image
-                  src="/case/edu-hero-desktop.png"
-                  alt={f.heroImage.alt}
-                  width={1800}
-                  height={1125}
-                  priority
-                  quality={90}
-                  sizes="(min-width: 1280px) 800px, 90vw"
-                  className="block h-auto w-full"
-                />
-                <span aria-hidden="true" className="absolute left-1/2 top-[0.8%] h-[1.2%] w-[0.6%] -translate-x-1/2 rounded-full bg-[#1d1d1f]/70" />
-              </div>
-            </div>
-            <div aria-hidden="true" className="relative mx-[-3.2%] h-[2.6vw] max-h-[15px] min-h-[8px] rounded-b-[14px] bg-gradient-to-b from-[#d9d9dc] to-[#b9b9bd] shadow-[0_8px_14px_-10px_rgba(0,0,0,0.5)]">
-              <span className="absolute left-1/2 top-0 h-[40%] w-[14%] -translate-x-1/2 rounded-b-[8px] bg-[#9d9da1]" />
-            </div>
+        {/* Laptop and iPhone mock-up with the real screens placed inside. On a
+            phone the two devices are shown one under the other instead, so
+            the screens stay readable. */}
+        <figure className="m-0">
+          <Image
+            src="/case/edu-hero-mockup.webp"
+            alt={f.heroImage.alt}
+            width={3116}
+            height={1344}
+            priority
+            quality={90}
+            sizes="(min-width: 1280px) 1166px, 92vw"
+            className="hidden h-auto w-full sm:block"
+          />
+          <div className="flex flex-col items-center gap-6 sm:hidden">
+            <Image
+              src="/case/edu-hero-laptop.webp"
+              alt={f.heroImage.alt}
+              width={1834}
+              height={1170}
+              priority
+              quality={90}
+              sizes="92vw"
+              className="h-auto w-full"
+            />
+            <Image
+              src="/case/edu-hero-iphone.webp"
+              alt=""
+              width={444}
+              height={850}
+              priority
+              quality={90}
+              sizes="52vw"
+              className="h-auto w-[52%]"
+            />
           </div>
-          {/* iPhone */}
-          <div className="w-[22%] shrink-0 [container-type:inline-size] max-sm:w-[58%] lg:w-[21%]">
-            <div className="bg-[#1d1d1f] p-[3.2cqw] shadow-[0_24px_50px_-28px_rgba(34,34,34,0.55)] ring-1 ring-black/40" style={{ borderRadius: "15.5cqw" }}>
-              <div className="relative overflow-hidden bg-white" style={{ borderRadius: "12.5cqw" }}>
-                <Image
-                  src="/case/edu-hero-phone.png"
-                  alt=""
-                  width={845}
-                  height={1832}
-                  priority
-                  quality={90}
-                  sizes="(min-width: 1280px) 240px, (min-width: 640px) 22vw, 58vw"
-                  className="block h-auto w-full"
-                />
-                <span aria-hidden="true" className="absolute left-1/2 top-[1.3%] aspect-[124/36] w-[31.5%] -translate-x-1/2 rounded-full bg-black" />
-              </div>
-            </div>
-          </div>
-        </div>
+        </figure>
         <section aria-labelledby="glance-h" className="flex flex-col gap-4">
           <h2 id="glance-h" className={LABEL}>
             {fig.atGlance}
