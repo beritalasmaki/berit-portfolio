@@ -8,7 +8,7 @@ import HomeBackdrop, { type BackdropPage } from "./HomeBackdrop";
  */
 export default function HomeShell({ children, page = "home" }: { children: ReactNode; page?: BackdropPage }) {
   return (
-    <div className="home-page relative isolate overflow-x-clip bg-[#fffaf4] px-[clamp(12px,5.56vw,80px)] py-[clamp(36px,5vw,72px)]">
+    <div className="home-page relative isolate overflow-x-clip bg-[#fffaf4] px-[clamp(12px,5.56vw,80px)] py-[clamp(36px,5vw,72px)] max-lg:pb-[calc(clamp(36px,5vw,72px)+96px)]">
       <HomeBackdrop page={page} />
       <div
         className="home-panel mx-auto flex max-w-[1280px] flex-col gap-[clamp(72px,6.67vw,96px)] rounded-[clamp(32px,3.89vw,56px)] border border-rule-strong px-[clamp(22px,3.89vw,56px)] pb-[clamp(38px,5vw,72px)] pt-[clamp(22px,3.89vw,56px)]"

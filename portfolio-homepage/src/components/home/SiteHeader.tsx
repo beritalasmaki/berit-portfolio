@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AboutIcon, BlogIcon, CaseStudiesIcon, MailIcon } from "@/components/icons";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -30,6 +31,10 @@ export default function SiteHeader({
   const { header, common } = copy;
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  // The bottom nav is portalled to <body>: the header's entrance animation
+  // leaves a transform on it, which would turn `fixed` into "fixed inside the header".
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   // On the home page the sections are plain anchors; elsewhere they go via the home path.
   const section = (id: string) => (current === "home" ? `#${id}` : homePath(locale, id));
@@ -122,6 +127,35 @@ export default function SiteHeader({
           </div>
         </nav>
       )}
+
+      {mounted &&
+        createPortal(
+          <nav
+            aria-label={common.primaryNav}
+            className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center px-4 pb-[max(12px,env(safe-area-inset-bottom))] lg:hidden"
+          >
+            <ul className="glass-dock pointer-events-auto m-0 flex list-none gap-1 rounded-[32px] p-[6px]">
+              {items.map(({ id, label, href, Icon }) => {
+                const active = id === (current === "home" ? "work" : current);
+                return (
+                  <li key={id}>
+                    <a
+                      href={href}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex min-h-[56px] min-w-[68px] flex-col items-center justify-center gap-[3px] rounded-[26px] px-2 font-display text-[11px] font-bold leading-[14px] tracking-[0.02em] outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ink ${
+                        active ? "glass-dock-active text-accent-dark" : "text-ink"
+                      }`}
+                    >
+                      <Icon className="!h-[22px] !w-[22px]" />
+                      {label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>,
+          document.body
+        )}
     </header>
   );
 }

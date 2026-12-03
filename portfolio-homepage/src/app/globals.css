@@ -397,6 +397,38 @@
       0 8px 24px rgba(34, 34, 34, 0.05);
   }
 
+  /* The phone bottom nav: a floating liquid-glass dock. A fairly opaque
+     warm-white fill with a strong blur and saturation lift lets the page's
+     colour glow through while the icons and labels stay legible; a bright
+     top edge and an inner highlight give it the glass rim. The active item
+     sits on a lighter glass pill of its own. */
+  .glass-dock {
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.5), rgb(255 248 239 / 0.56)),
+      rgb(255 251 245 / 0.4);
+    -webkit-backdrop-filter: blur(22px) saturate(190%);
+    backdrop-filter: blur(22px) saturate(190%);
+    border: 1px solid rgb(255 255 255 / 0.85);
+    box-shadow:
+      0 10px 30px rgba(34, 34, 34, 0.14),
+      0 2px 6px rgba(34, 34, 34, 0.06),
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      inset 0 -1px 0 rgb(255 255 255 / 0.35);
+  }
+  .glass-dock-active {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.7));
+    box-shadow:
+      0 2px 8px rgba(34, 34, 34, 0.1),
+      inset 0 1px 0 #fff;
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-dock {
+      background: #fffaf4;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
   /* The footer's frost: a warm taupe tint, a shade deeper than the header's
      cream so the page's end reads as its own band, but kept see-through.
      At 60% fill with a 20px blur it read as a solid slab, and over the
