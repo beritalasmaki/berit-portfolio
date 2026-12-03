@@ -441,6 +441,8 @@ export type FigmaHeroVideo = {
   height: number;
   /** Play it inside a laptop screen instead of a plain video frame. */
   inLaptop?: boolean;
+  /** Address shown in the drawn browser bar of the laptop. */
+  browserUrl?: string;
   /** With `inLaptop`: also show the phone from `<prefix>-hero-frame.webp` / `<prefix>-hero-iphone.webp` beside (desktop) or below (phone) the laptop. */
   phonePrefix?: string;
 };

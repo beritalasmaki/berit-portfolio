@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import BrowserBar from "./BrowserBar";
 import { useRef, useState } from "react";
 import type { FigmaHeroVideo } from "@/data/case-studies";
 
@@ -41,10 +42,12 @@ export default function HeroVideo({
         <div
           className={
             laptop
-              ? `absolute overflow-hidden bg-ink left-[10.69%] top-[4.62%] h-[80.51%] w-[80.59%] ${phone ? "sm:left-[7.753%] sm:top-[5.47%] sm:w-[65.11%]" : ""}`
+              ? `absolute flex flex-col overflow-hidden bg-ink [container-type:inline-size] left-[10.69%] top-[4.62%] h-[80.51%] w-[80.59%] ${phone ? "sm:left-[7.753%] sm:top-[5.47%] sm:w-[65.11%]" : ""}`
               : "contents"
           }
         >
+        {laptop && <BrowserBar url={video.browserUrl ?? "example.com"} />}
+        <div className={laptop ? "relative min-h-0 flex-1" : "contents"}>
         <video
           ref={ref}
           className={laptop ? "block h-full w-full object-contain" : "block h-auto w-full"}
@@ -82,6 +85,7 @@ export default function HeroVideo({
             </p>
           </>
         )}
+        </div>
         </div>
         {laptop && (
           <>
