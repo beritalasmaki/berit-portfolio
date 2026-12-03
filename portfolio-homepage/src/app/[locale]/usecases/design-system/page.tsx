@@ -5,7 +5,8 @@ import { notFound } from "next/navigation";
 import BackToTop from "@/components/BackToTop";
 import CaseFrame from "@/components/home/CaseFrame";
 import Reveal from "@/components/Reveal";
-import TableOfContents, { type TocItem } from "@/components/case-study/TableOfContents";
+import FigmaNav from "@/components/case-study/figma/FigmaNav";
+import FigmaNext from "@/components/case-study/figma/FigmaNext";
 import {
   AtomicTiers,
   Card,
@@ -20,8 +21,6 @@ import {
   ResolutionOrder,
   Section,
 } from "@/components/ds-use-case/parts";
-import CaseStudyThumbnail from "@/components/case-study/CaseStudyThumbnail";
-import { getCaseStudy } from "@/data/case-studies";
 import { caseStudyPath } from "@/data/case-studies/slugs";
 import { siteUrl } from "@/data/site";
 import { isLocale, type Locale } from "@/i18n/config";
@@ -53,7 +52,7 @@ const blogSlug = "how-to-start-design-system-work";
 
 const img = (name: string) => `/ds/usecase/${name}`;
 
-const toc: TocItem[] = [
+const toc = [
   { id: "why", label: "Why I built it" },
   { id: "parts", label: "Parts" },
   { id: "atomic", label: "Atomic Design" },
@@ -62,8 +61,6 @@ const toc: TocItem[] = [
   { id: "sync", label: "Sync" },
   { id: "multi-brand", label: "Multi-brand" },
   { id: "success", label: "Measuring success" },
-  { id: "explore", label: "Explore" },
-  { id: "next", label: "Next use case" },
 ];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -85,8 +82,8 @@ const chip =
 function Meta({ label, items }: { label: string; items: string[] }) {
   return (
     <div className="flex flex-col gap-2">
-      <dt className="font-mono-label text-mono-label uppercase text-muted">{label}</dt>
-      <dd className="m-0 flex flex-col text-body-sm text-ink">
+      <dt className="m-0 font-display text-[11px] font-bold uppercase leading-[14px] tracking-[0.08em] text-muted">{label}</dt>
+      <dd className="m-0 flex flex-col text-[15px] leading-5 text-ink lg:text-[16px]">
         {items.map((item) => (
           <span key={item}>{item}</span>
         ))}
@@ -101,7 +98,7 @@ function ExternalCard({ href, title: t, sub }: { href: string; title: string; su
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col gap-2 rounded-card border border-rule bg-white p-card-pad focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
+      className="group flex flex-col gap-2 rounded-[28px] border border-rule-strong bg-white/85 p-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink"
     >
       <span className="text-body-em font-bold text-ink decoration-accent underline-offset-4 group-hover:underline">
         {t}
@@ -120,7 +117,6 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
   const t = getDictionary(locale);
   const cs = t.caseStudy;
   const path = workPath(locale, slug);
-  const next = getCaseStudy(locale, "education-platform")!;
 
   return (
     <>
@@ -147,19 +143,32 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
           ],
         }}
       />
-      <CaseFrame locale={locale} t={t} switchHref={homePath("fi")} backLabel="Back to start page">
-        <div className="grid grid-cols-1 gap-x-16 lg:grid-cols-[280px_minmax(0,1fr)]">
-          <TableOfContents items={toc} title={cs.onThisPage} navigateLabel={cs.navigateTo} />
-
-          <div className="flex min-w-0 flex-col gap-[clamp(48px,5vw,64px)]">
+      <CaseFrame
+        locale={locale}
+        t={t}
+        switchHref={homePath("fi")}
+        backLabel="Back to start page"
+        bare
+        sections={toc}
+        sectionsCopy={{ short: cs.fig.sectionsShort, title: cs.fig.pageNav }}
+        trailing={
+          <Link
+            href={caseStudyPath(locale, "education-platform")}
+            className="inline-flex min-h-11 items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.08em] text-muted outline-none hover:text-ink focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          >
+            {cs.fig.nextUseCase} →
+          </Link>
+        }
+      >
+        <div className="flex flex-col gap-[clamp(48px,6vw,88px)]">
             {/* Hero */}
             <Reveal>
-              <header className="flex flex-col gap-8">
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-grid-gap-lg">
-                  <h1 className="m-0 text-hero text-ink text-balance">{title}</h1>
-                  <p className="m-0 self-end text-lead text-body text-pretty">{description}</p>
+              <header className="flex flex-col gap-10 lg:gap-12">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-14">
+                  <h1 className="m-0 font-display text-[clamp(40px,4.5vw,58px)] font-medium leading-[1.0] tracking-[-0.01em] text-ink text-balance">{title}</h1>
+                  <p className="m-0 font-display text-[18px] font-medium leading-[27px] text-body lg:pt-2 lg:text-[22px] lg:leading-[29px]">{description}</p>
                 </div>
-                <dl className="m-0 grid grid-cols-1 gap-6 border-t border-rule pt-6 sm:grid-cols-2 lg:grid-cols-4">
+                <dl className="m-0 grid grid-cols-1 gap-6 border-t border-rule-strong pt-6 sm:grid-cols-2 lg:grid-cols-4">
                   <Meta label="Role" items={["Own project", "Designer and front-end developer"]} />
                   <Meta
                     label="My responsibilities"
@@ -209,6 +218,9 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
               </header>
             </Reveal>
 
+            <div className="grid grid-cols-1 gap-x-0 lg:grid-cols-[240px_minmax(0,1fr)]">
+            <FigmaNav items={toc} title={cs.fig.pageNav} />
+            <div className="flex min-w-0 flex-col gap-[clamp(48px,6vw,88px)]">
             <Reveal>
               <Section
                 id="why"
@@ -417,11 +429,11 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
             </Reveal>
 
             <Reveal>
-              <section id="explore" aria-labelledby="explore-heading" className="flex flex-col gap-6 border-t border-rule pt-10">
-                <h2 id="explore-heading" className="m-0 font-mono-label text-mono-label uppercase text-accent-dark">
+              <section id="explore" aria-labelledby="explore-heading" className="flex flex-col gap-6 border-t border-dashed border-rule-strong pt-11">
+                <h2 id="explore-heading" className="m-0 font-display text-[11px] font-bold uppercase leading-[14px] tracking-[0.08em] text-muted">
                   Explore the design system
                 </h2>
-                <div className="grid grid-cols-1 gap-grid-gap md:grid-cols-3">
+                <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
                   <ExternalCard href={siteUrlDs} title="Design system example site" sub="design-system-use-case.vercel.app" />
                   <ExternalCard href={figmaUrl} title="UI kit in Figma" sub="Design System by Berit" />
                   <ExternalCard
@@ -432,38 +444,10 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
                 </div>
               </section>
             </Reveal>
+            </div>
+            </div>
 
-            <Reveal>
-              <section id="next" aria-labelledby="next-heading" className="border-t border-rule pt-10">
-                <h2 id="next-heading" className="sr-only">
-                  Next use case
-                </h2>
-                <article data-ripple className="glass overflow-hidden rounded-card">
-                  <Link
-                    href={caseStudyPath(locale, "education-platform")}
-                    data-sound="open"
-                    className="group flex flex-col md:flex-row md:items-stretch focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-[-2px]"
-                  >
-                    <div className="md:w-2/5 md:shrink-0">
-                      <CaseStudyThumbnail study={next} sizes="(min-width: 768px) 30vw, 100vw" />
-                    </div>
-                    <div className="flex flex-1 flex-col justify-center gap-4 p-card-pad">
-                      <p className="m-0 text-card-h3 text-ink decoration-accent underline-offset-4 group-hover:underline">
-                        Next: Municipal Education System
-                      </p>
-                      <p className="m-0 text-body-lg text-body">
-                        Seven municipalities&apos; school systems brought together into one platform
-                      </p>
-                      <span className="self-start whitespace-nowrap border-b border-accent pb-2 text-nav font-semibold text-ink transition-[border-color] duration-200 ease-linear group-hover:border-accent-dark">
-                        View use case →
-                      </span>
-                    </div>
-                  </Link>
-                </article>
-              </section>
-            </Reveal>
-
-          </div>
+            <FigmaNext locale={locale} slug="education-platform" copy={cs.fig} />
         </div>
       </CaseFrame>
       <BackToTop label={t.common.backToTop} />
