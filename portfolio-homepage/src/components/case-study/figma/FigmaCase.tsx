@@ -6,6 +6,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import FigmaAccordion from "./FigmaAccordion";
 import FigmaFigures from "./FigmaFigures";
 import FigmaNav from "./FigmaNav";
+import ScrollingScreen from "./ScrollingScreen";
 import FigmaVideo from "./FigmaVideo";
 import { figmaSections } from "./sections";
 
@@ -264,26 +265,32 @@ export default function FigmaCase({
             phone the two devices are shown one under the other instead, so
             the screens stay readable. */}
         <figure className="m-0">
-          <Image
-            src="/case/edu-hero-mockup.webp"
+          <ScrollingScreen
+            className="hidden w-full sm:block"
+            frameSrc="/case/edu-hero-frame.webp"
+            frameWidth={3116}
+            frameHeight={1344}
+            screen={{ left: 9.5, top: 12.2, width: 47.43, height: 70.09 }}
+            screenSrc="/case/edu-hero-scroll.webp"
+            screenWidth={1500}
+            screenHeight={1716}
             alt={f.heroImage.alt}
-            width={3116}
-            height={1344}
-            priority
-            quality={90}
             sizes="(min-width: 1280px) 1166px, 92vw"
-            className="hidden h-auto w-full sm:block"
+            priority
           />
           <div className="flex flex-col items-center gap-6 sm:hidden">
-            <Image
-              src="/case/edu-hero-laptop.webp"
+            <ScrollingScreen
+              className="w-full"
+              frameSrc="/case/edu-hero-laptop-frame.webp"
+              frameWidth={1834}
+              frameHeight={1170}
+              screen={{ left: 10.69, top: 4.62, width: 80.59, height: 80.51 }}
+              screenSrc="/case/edu-hero-scroll.webp"
+              screenWidth={1500}
+              screenHeight={1716}
               alt={f.heroImage.alt}
-              width={1834}
-              height={1170}
-              priority
-              quality={90}
               sizes="92vw"
-              className="h-auto w-full"
+              priority
             />
             <Image
               src="/case/edu-hero-iphone.webp"
