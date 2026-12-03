@@ -1,4 +1,5 @@
 import { educationPlatform as en, processShots } from "../education-platform";
+import { educationFigmaFi } from "../education-figma";
 import type { CaseStudy, GalleryImage } from "../types";
 import { localizeGallery } from "./helpers";
 
@@ -165,6 +166,7 @@ export const educationPlatformFi: CaseStudy = {
   ],
 
   categoryTag: "Julkisen sektorin koulutusjärjestelmä",
+  figma: educationFigmaFi,
   story: {
     facts: [
       { label: "Rooli", value: ["UX- ja tuotesuunnittelija", "Myöhemmin Lead Designer"] },

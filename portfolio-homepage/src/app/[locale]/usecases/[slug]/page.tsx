@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import BackToTop from "@/components/BackToTop";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
+import FigmaCase from "@/components/case-study/figma/FigmaCase";
+import FigmaNext from "@/components/case-study/figma/FigmaNext";
+import { figmaSections } from "@/components/case-study/figma/sections";
+import CaseFrame from "@/components/home/CaseFrame";
 import AccordionSection from "@/components/case-study/AccordionSection";
 import CaseStudyGlance from "@/components/case-study/CaseStudyGlance";
 import CaseStudyHero from "@/components/case-study/CaseStudyHero";
@@ -133,14 +136,31 @@ export default async function CaseStudyPage({
           ],
         }}
       />
-      <Header
+      <CaseFrame
         locale={locale}
-        copy={{ header: t.header, common: t.common, site: t.site }}
+        t={t}
         switchHref={caseStudyPath(other, study.slug)}
-        backHref={homePath(locale)}
         backLabel={cs.backLink}
-      />
-      <main className="px-gutter pt-6 pb-24">
+        bare={Boolean(study.figma)}
+        sections={study.figma ? figmaSections(cs) : undefined}
+        sectionsCopy={study.figma ? { short: cs.fig.sectionsShort, title: cs.fig.pageNav } : undefined}
+        trailing={
+          study.figma && (
+            <Link
+              href={caseStudyPath(locale, study.figma.nextSlug)}
+              className="inline-flex min-h-11 items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.08em] text-muted outline-none hover:text-ink focus-visible:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              {cs.fig.nextUseCase} →
+            </Link>
+          )
+        }
+      >
+        {study.figma ? (
+          <>
+            <FigmaCase study={study} copy={cs} />
+            <FigmaNext locale={locale} slug={study.figma.nextSlug} copy={cs.fig} />
+          </>
+        ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[280px_minmax(0,1fr)] gap-x-16">
           <TableOfContents items={tocItems} title={cs.onThisPage} navigateLabel={cs.navigateTo} />
 
@@ -259,8 +279,8 @@ export default async function CaseStudyPage({
             </Reveal>
           </div>
         </div>
-      </main>
-      <Footer copy={{ footer: t.footer, site: t.site }} />
+        )}
+      </CaseFrame>
       <BackToTop label={t.common.backToTop} />
     </>
   );

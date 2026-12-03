@@ -397,6 +397,38 @@
       0 8px 24px rgba(34, 34, 34, 0.05);
   }
 
+  /* The phone bottom nav: a floating liquid-glass dock. A fairly opaque
+     warm-white fill with a strong blur and saturation lift lets the page's
+     colour glow through while the icons and labels stay legible; a bright
+     top edge and an inner highlight give it the glass rim. The active item
+     sits on a lighter glass pill of its own. */
+  .glass-dock {
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.5), rgb(255 248 239 / 0.56)),
+      rgb(255 251 245 / 0.4);
+    -webkit-backdrop-filter: blur(22px) saturate(190%);
+    backdrop-filter: blur(22px) saturate(190%);
+    border: 1px solid rgb(255 255 255 / 0.85);
+    box-shadow:
+      0 10px 30px rgba(34, 34, 34, 0.14),
+      0 2px 6px rgba(34, 34, 34, 0.06),
+      inset 0 1px 0 rgb(255 255 255 / 0.9),
+      inset 0 -1px 0 rgb(255 255 255 / 0.35);
+  }
+  .glass-dock-active {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.7));
+    box-shadow:
+      0 2px 8px rgba(34, 34, 34, 0.1),
+      inset 0 1px 0 #fff;
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass-dock {
+      background: #fffaf4;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
   /* The footer's frost: a warm taupe tint, a shade deeper than the header's
      cream so the page's end reads as its own band, but kept see-through.
      At 60% fill with a 20px blur it read as a solid slab, and over the
@@ -790,4 +822,49 @@ html[data-intro="flying"] .intro {
 @media (prefers-reduced-motion: reduce) {
   .loop-soft { transition: none; }
   .loop-fade, .loop-orb-halo { animation: none; }
+}
+
+/* Scroll through a screenshot inside a device mock-up, as a browser window
+   showing only part of the page: rest, scroll down, rest, scroll back up. The
+   screenshot is shown at full width (nothing cut off at the sides); the page
+   is taller than the screen, so it scrolls. -45% of its own height is most
+   of the page. */
+@keyframes hero-scroll {
+  0%, 7% { transform: translate3d(0, 0, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+  45%, 55% { transform: translate3d(0, -45%, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+  93%, 100% { transform: translate3d(0, 0, 0); }
+}
+.hero-scroll {
+  animation: hero-scroll 15s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll { animation: none; }
+}
+
+/* Image viewer: dimmed + blurred backdrop, floating panel, soft slides. */
+@keyframes lb-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes lb-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes lb-pop-in { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes lb-pop-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.97) translateY(6px); } }
+@keyframes lb-slide-next { from { opacity: 0; transform: translateX(28px) scale(0.985); } to { opacity: 1; transform: none; } }
+@keyframes lb-slide-prev { from { opacity: 0; transform: translateX(-28px) scale(0.985); } to { opacity: 1; transform: none; } }
+.lb-backdrop { animation: lb-fade-in 260ms ease-out both; }
+.lb-backdrop.lb-closing { animation: lb-fade-out 220ms ease-in both; }
+.lb-panel { animation: lb-pop-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.lb-closing .lb-panel { animation: lb-pop-out 220ms ease-in both; }
+.lb-chrome { animation: lb-fade-in 400ms ease-out 120ms both; }
+.lb-closing .lb-chrome { animation: lb-fade-out 160ms ease-in both; }
+.lb-slide-next { animation: lb-slide-next 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.lb-slide-prev { animation: lb-slide-prev 380ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .lb-backdrop, .lb-panel, .lb-chrome, .lb-slide-next, .lb-slide-prev { animation: none; }
+}
+
+/* Glass elements don't blur under another backdrop-filter, so they stay
+   sharp over the viewer's blurred backdrop: fade them out while it is open. */
+body:has(.lb-backdrop) .glass-button-ink,
+body:has(.lb-backdrop) .glass-dock {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
 }

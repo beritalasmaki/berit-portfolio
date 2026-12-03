@@ -3,9 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BackToTop from "@/components/BackToTop";
-import ContactSection from "@/components/ContactSection";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
+import CaseFrame from "@/components/home/CaseFrame";
 import Reveal from "@/components/Reveal";
 import TableOfContents, { type TocItem } from "@/components/case-study/TableOfContents";
 import {
@@ -149,14 +147,7 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
           ],
         }}
       />
-      <Header
-        locale={locale}
-        copy={{ header: t.header, common: t.common, site: t.site }}
-        switchHref={homePath("fi")}
-        backHref={homePath(locale)}
-        backLabel="Back to start page"
-      />
-      <main className="px-gutter pt-6 pb-24">
+      <CaseFrame locale={locale} t={t} switchHref={homePath("fi")} backLabel="Back to start page">
         <div className="grid grid-cols-1 gap-x-16 lg:grid-cols-[280px_minmax(0,1fr)]">
           <TableOfContents items={toc} title={cs.onThisPage} navigateLabel={cs.navigateTo} />
 
@@ -472,11 +463,9 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
               </section>
             </Reveal>
 
-            <ContactSection copy={t.contact} />
           </div>
         </div>
-      </main>
-      <Footer copy={{ footer: t.footer, site: t.site }} />
+      </CaseFrame>
       <BackToTop label={t.common.backToTop} />
     </>
   );

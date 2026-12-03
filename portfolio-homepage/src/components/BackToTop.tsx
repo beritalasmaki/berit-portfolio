@@ -37,7 +37,7 @@ export default function BackToTop({ label }: { label: string }) {
       // that keeps the name identical at both sizes instead of vanishing
       // along with the text.
       aria-label={label}
-      className={`fixed bottom-6 right-6 z-40 inline-flex items-center justify-center gap-2 glass-button-ink rounded-pill text-[13px] font-semibold uppercase tracking-[0.04em] text-white whitespace-nowrap h-12 w-12 sm:h-auto sm:w-auto sm:px-4 sm:py-4 hover:text-white focus-visible:text-white focus-visible:outline-white ${
+      className={`fixed bottom-[104px] right-4 lg:bottom-6 lg:right-6 z-40 inline-flex items-center justify-center gap-2 glass-button-ink rounded-pill text-[13px] font-semibold uppercase tracking-[0.04em] text-white whitespace-nowrap h-12 w-12 sm:h-auto sm:w-auto sm:px-4 sm:py-4 hover:text-white focus-visible:text-white focus-visible:outline-white ${
         visible ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
       aria-hidden={!visible}

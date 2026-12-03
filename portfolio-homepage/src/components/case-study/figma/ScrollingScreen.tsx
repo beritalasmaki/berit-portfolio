@@ -1,0 +1,92 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
+/**
+ * A device mock-up whose screen is a hole in the frame image, with a tall
+ * screenshot behind it that scrolls slowly down and back (`hero-scroll` in
+ * globals.css). Reads as someone scrolling through the page; stands still for
+ * people who prefer reduced motion.
+ */
+export default function ScrollingScreen({
+  frameSrc,
+  frameWidth,
+  frameHeight,
+  screen,
+  screenSrc,
+  screenWidth,
+  screenHeight,
+  alt,
+  className = "",
+  sizes,
+  priority,
+}: {
+  frameSrc: string;
+  frameWidth: number;
+  frameHeight: number;
+  /** Where the screen sits in the frame, as percentages of the frame. */
+  screen: { left: number; top: number; width: number; height: number };
+  screenSrc: string;
+  screenWidth: number;
+  screenHeight: number;
+  alt: string;
+  className?: string;
+  sizes: string;
+  priority?: boolean;
+}) {
+  // Starts from the top once the whole screen is in view.
+  const ref = useRef<HTMLDivElement>(null);
+  const [play, setPlay] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setPlay(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setPlay(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.9 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div className={`relative ${className}`} style={{ aspectRatio: `${frameWidth} / ${frameHeight}` }}>
+      <div
+        ref={ref}
+        className="absolute overflow-hidden bg-white"
+        style={{ left: `${screen.left}%`, top: `${screen.top}%`, width: `${screen.width}%`, height: `${screen.height}%` }}
+      >
+        <Image
+          src={screenSrc}
+          alt=""
+          width={screenWidth}
+          height={screenHeight}
+          quality={90}
+          sizes={sizes}
+          priority={priority}
+          aria-hidden="true"
+          style={{ animationPlayState: play ? "running" : "paused" }}
+          className="hero-scroll block h-auto w-full max-w-none will-change-transform"
+        />
+      </div>
+      <Image
+        src={frameSrc}
+        alt={alt}
+        width={frameWidth}
+        height={frameHeight}
+        quality={90}
+        sizes={sizes}
+        priority={priority}
+        className="pointer-events-none absolute inset-0 h-full w-full"
+      />
+    </div>
+  );
+}

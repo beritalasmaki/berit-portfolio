@@ -15,7 +15,7 @@ const START_DELAY = 900;
  * intro is out of the way. The final values are in the server HTML, screen
  * readers get only those, and with reduced motion nothing rolls.
  */
-export default function Stats({ copy }: { copy: Dictionary["hero"] }) {
+export default function Stats({ copy, compact = false }: { copy: Dictionary["hero"]; compact?: boolean }) {
   const stats = copy.stats;
   const [values, setValues] = useState<number[] | null>(null);
   const [progress, setProgress] = useState<number[]>(() => stats.map(() => 1));
@@ -58,9 +58,49 @@ export default function Stats({ copy }: { copy: Dictionary["hero"] }) {
     };
   }, [stats]);
 
+  if (compact) {
+    // Old-site style: one running line, numbers in accent-dark, labels in
+    // ink, small decorative dots between items; wraps between items.
+    return (
+      <section aria-label={copy.statsLabel}>
+        <ul className="m-0 flex list-none flex-wrap items-center gap-x-3 gap-y-1 p-0 font-display text-[16px] font-semibold leading-[24px] text-ink lg:text-[18px]">
+          {stats.map((stat, i) => {
+            const p = parse(stat.value);
+            const rolling = values !== null && p !== null;
+            const places = p ? String(p.target).length : 0;
+            return (
+              <li key={stat.label} className="flex items-center gap-3">
+                {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent" />}
+                <span className="whitespace-nowrap">
+                  <span className="tabular-nums text-accent-dark">
+                    <span className="sr-only">{stat.value}</span>
+                    {rolling ? (
+                      <span aria-hidden="true" className="inline-flex select-none items-center" style={{ opacity: ease(Math.min(progress[i] / 0.6, 1)) }}>
+                        {p.prefix}
+                        {Array.from({ length: places }, (_, k) => places - 1 - k).map((place) => (
+                          <Fragment key={place}>
+                            <Digit value={values[i]} place={place} />
+                          </Fragment>
+                        ))}
+                        {p.suffix}
+                      </span>
+                    ) : (
+                      <span aria-hidden="true">{stat.value}</span>
+                    )}
+                  </span>{" "}
+                  {stat.label}
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    );
+  }
+
   return (
-    <section aria-label={copy.statsLabel} className="intro-stage" style={{ "--stage-delay": ".7s" } as React.CSSProperties}>
-      <ul className="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-6 p-0 pt-6 lg:grid-cols-3 lg:gap-8">
+    <section aria-label={copy.statsLabel} className={compact ? undefined : "intro-stage"} style={compact ? undefined : ({ "--stage-delay": ".7s" } as React.CSSProperties)}>
+      <ul className={`m-0 grid list-none p-0 ${compact ? "grid-cols-3 gap-x-4 border-t border-rule-strong pt-5" : "grid-cols-2 gap-x-4 gap-y-6 pt-6 lg:grid-cols-3 lg:gap-8"}`}>
         {stats.map((stat, i) => {
           const p = parse(stat.value);
           const rolling = values !== null && p !== null;
@@ -68,11 +108,11 @@ export default function Stats({ copy }: { copy: Dictionary["hero"] }) {
           return (
             <li key={stat.label} className="flex flex-col gap-1">
               <span
-                className="font-display text-[32px] font-bold leading-[38px] tracking-[-0.01em] text-ink tabular-nums lg:text-[52px] lg:leading-[58px] lg:tracking-[-0.015em]"
+                className={`font-display font-bold tracking-[-0.01em] text-ink tabular-nums ${compact ? "text-[26px] leading-[30px] lg:text-[32px] lg:leading-[36px]" : "text-[32px] leading-[38px] lg:text-[52px] lg:leading-[58px] lg:tracking-[-0.015em]"}`}
               >
                 <span className="sr-only">{stat.value}</span>
                 {rolling ? (
-                  <span aria-hidden="true" className="inline-flex h-[38px] select-none items-center lg:h-[58px]" style={{ opacity: ease(Math.min(progress[i] / 0.6, 1)) }}>
+                  <span aria-hidden="true" className={`inline-flex select-none items-center ${compact ? "h-[30px] lg:h-[36px]" : "h-[38px] lg:h-[58px]"}`} style={{ opacity: ease(Math.min(progress[i] / 0.6, 1)) }}>
                     {p.prefix}
                     {Array.from({ length: places }, (_, k) => places - 1 - k).map((place) => (
                       <Fragment key={place}>

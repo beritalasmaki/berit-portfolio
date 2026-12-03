@@ -85,7 +85,7 @@ export const en = {
   hero: {
     photoAlt: "Berit Alasmäki",
     greeting: "Moi! I’m Berit.",
-    headline: "Careful design for the people who use, fund and build the product.",
+    headline: "Bringing clarity to complex products and ease to everyday teamwork.",
     lead: "I’m a senior designer with 10 years of experience in B2B, industrial and public sector products. I take early ideas to a first release, build design systems that teams actually use, and work side by side with developers so nothing gets lost in handoff.",
     links: {
       label: "Find me online",
@@ -108,9 +108,9 @@ export const en = {
     ],
     statsLabel: "Experience in numbers",
     stats: [
-      { value: "10", label: "Years in design" },
-      { value: "10", label: "Clients" },
-      { value: "25+", label: "Projects" },
+      { value: "10", label: "years in design" },
+      { value: "10", label: "clients" },
+      { value: "25+", label: "projects" },
     ],
   },
 
@@ -562,6 +562,18 @@ export const en = {
   },
 
   caseStudy: {
+    fig: {
+      atGlance: "At a glance",
+      openAll: "Open all",
+      closeAll: "Close all",
+      nextUseCase: "Next use case",
+      nextPrefix: "Next:",
+      viewUseCase: "View use case",
+      sectionsShort: "Sections",
+      playDemo: "Play the demo",
+      pageNav: "On this page",
+      nav: ["Situation", "Vision", "Progress", "Design system", "Accessibility", "Outcome", "Learnings"],
+    },
     backLink: "Back to work",
     breadcrumbEyebrow: "Case study",
     liveProject: "Visit live project ↗",

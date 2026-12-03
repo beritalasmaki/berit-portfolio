@@ -37,7 +37,7 @@ export default function Contact({
               id="contact-heading"
               className="m-0 font-display font-bold text-ink text-[32px] leading-[38px] tracking-[-0.03em] lg:text-[clamp(32px,2.92vw,42px)] lg:leading-[48px] lg:tracking-[-0.036em]"
             >
-              <span className="lg:block">{copy.heading[0]}</span> <span className="lg:block">{copy.heading[1]}</span>
+              <span className="lg:block">{copy.heading[0]}</span>{copy.heading[1] && " "}{copy.heading[1] && <span className="lg:block">{copy.heading[1]}</span>}
             </h2>
             <p className="m-0 text-[18px] leading-[29px] text-body lg:font-bold">{copy.lead}</p>
           </div>
