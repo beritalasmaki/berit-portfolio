@@ -57,6 +57,11 @@ export default function ScrollingScreen({
     return () => io.disconnect();
   }, []);
 
+  // Scroll only as far as the picture reaches: a screenshot that is barely
+  // taller than the screen moves a little, a tall one up to 45% of its height.
+  const screenAspect = (frameWidth * screen.width) / (frameHeight * screen.height);
+  const shift = -Math.min(45, Math.max(0, (1 - screenWidth / screenHeight / screenAspect) * 100));
+
   return (
     <div className={`relative ${className}`} style={{ aspectRatio: `${frameWidth} / ${frameHeight}` }}>
       <div
@@ -73,7 +78,7 @@ export default function ScrollingScreen({
           sizes={sizes}
           priority={priority}
           aria-hidden="true"
-          style={{ animationPlayState: play ? "running" : "paused" }}
+          style={{ animationPlayState: play ? "running" : "paused", ["--hero-shift" as string]: `${shift}%` }}
           className="hero-scroll block h-auto w-full max-w-none will-change-transform"
         />
       </div>

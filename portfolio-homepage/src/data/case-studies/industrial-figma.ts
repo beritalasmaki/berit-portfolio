@@ -23,7 +23,7 @@ export const industrialFigma: CaseFigma = {
     { label: "Industry", lines: ["Industrial", "Chemicals", "Water treatment"] },
     { label: "Application", lines: ["Dashboards", "Reporting", "Calculation"] },
   ],
-  deviceMockup: { prefix: "ind", scrollWidth: 2000, scrollHeight: 3112 },
+  deviceMockup: { prefix: "ind", scrollWidth: 2000, scrollHeight: 1556 },
   heroImage: img("ind-dash-cards.webp", 2880, 2240, {
     alt: "The platform's dashboard: visual cards with a KPI, trend plot, gauge and line chart",
     caption: "",
@@ -188,7 +188,7 @@ export const industrialFigmaFi: CaseFigma = {
     { label: "Ala", lines: ["Teollisuus", "Kemikaalit", "Vedenkäsittely"] },
     { label: "Sovellus", lines: ["Dashboardit", "Raportointi", "Laskenta"] },
   ],
-  deviceMockup: { prefix: "ind", scrollWidth: 2000, scrollHeight: 3112 },
+  deviceMockup: { prefix: "ind", scrollWidth: 2000, scrollHeight: 1556 },
   heroImage: img("ind-dash-cards.webp", 2880, 2240, {
     alt: "Alustan dashboard: visuaalisia kortteja, joissa KPI, trendikuvaaja, mittari ja viivakaavio",
     caption: "",

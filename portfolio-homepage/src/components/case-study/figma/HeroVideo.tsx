@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState } from "react";
 import type { FigmaHeroVideo } from "@/data/case-studies";
 
@@ -25,12 +26,20 @@ export default function HeroVideo({
     void ref.current?.play();
   };
 
+  const laptop = video.inLaptop;
   return (
     <figure className="m-0">
-      <div className="relative overflow-hidden rounded-[28px] border border-rule-strong bg-ink">
+      <div
+        className={laptop ? "relative mx-auto w-full max-w-[1000px]" : "relative overflow-hidden rounded-[28px] border border-rule-strong bg-ink"}
+        style={laptop ? { aspectRatio: "1834 / 1170" } : undefined}
+      >
+        <div
+          className={laptop ? "absolute overflow-hidden bg-ink" : "contents"}
+          style={laptop ? { left: "10.69%", top: "4.62%", width: "80.59%", height: "80.51%" } : undefined}
+        >
         <video
           ref={ref}
-          className="block h-auto w-full"
+          className={laptop ? "block h-full w-full object-cover" : "block h-auto w-full"}
           controls={started}
           playsInline
           preload="metadata"
@@ -64,6 +73,18 @@ export default function HeroVideo({
               <span className="min-w-0 truncate">{video.summary}</span>
             </p>
           </>
+        )}
+        </div>
+        {laptop && (
+          <Image
+            src="/case/edu-hero-laptop-frame.webp"
+            alt=""
+            width={1834}
+            height={1170}
+            quality={90}
+            sizes="(min-width: 1280px) 1000px, 92vw"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+          />
         )}
       </div>
     </figure>

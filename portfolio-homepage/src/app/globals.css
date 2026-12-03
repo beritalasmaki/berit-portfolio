@@ -831,7 +831,7 @@ html[data-intro="flying"] .intro {
    of the page. */
 @keyframes hero-scroll {
   0%, 7% { transform: translate3d(0, 0, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
-  45%, 55% { transform: translate3d(0, -45%, 0); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+  45%, 55% { transform: translate3d(0, var(--hero-shift, -45%), 0); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
   93%, 100% { transform: translate3d(0, 0, 0); }
 }
 .hero-scroll {

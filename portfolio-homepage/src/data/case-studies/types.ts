@@ -439,6 +439,8 @@ export type FigmaHeroVideo = {
   summary: string;
   width: number;
   height: number;
+  /** Play it inside a laptop screen instead of a plain video frame. */
+  inLaptop?: boolean;
 };
 
 /** A short screen recording shown under a row of screenshots. */
