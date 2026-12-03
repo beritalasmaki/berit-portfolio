@@ -35,6 +35,7 @@ export const environmentalFigma: CaseFigma = {
     width: 1440,
     height: 964,
     inLaptop: true,
+    browserUrl: "water.monitoring.example",
   },
   glance: [
     { label: "Problem", text: "Researchers managed and analysed critical data with outdated tools and often fell back on Excel just to make sense of it." },
@@ -166,6 +167,7 @@ export const environmentalFigmaFi: CaseFigma = {
     width: 1440,
     height: 964,
     inLaptop: true,
+    browserUrl: "water.monitoring.example",
   },
   glance: [
     { label: "Ongelma", text: "Tutkijat hallitsivat ja analysoivat kriittistä dataansa vanhentuneilla työkaluilla ja turvautuivat usein Exceliin, jotta datasta sai edes jotain selvää." },

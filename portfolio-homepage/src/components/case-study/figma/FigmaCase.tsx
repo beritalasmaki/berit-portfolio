@@ -280,6 +280,7 @@ export default function FigmaCase({
               screenSrc={`/case/${f.deviceMockup.prefix}-hero-scroll.webp`}
               screenWidth={f.deviceMockup.scrollWidth}
               screenHeight={f.deviceMockup.scrollHeight}
+              browserUrl={f.deviceMockup.browserUrl}
               alt={f.heroImage.alt}
               sizes="(min-width: 1280px) 1166px, 92vw"
               priority
@@ -294,6 +295,7 @@ export default function FigmaCase({
                 screenSrc={`/case/${f.deviceMockup.prefix}-hero-scroll.webp`}
                 screenWidth={f.deviceMockup.scrollWidth}
                 screenHeight={f.deviceMockup.scrollHeight}
+              browserUrl={f.deviceMockup.browserUrl}
                 alt={f.heroImage.alt}
                 sizes="92vw"
                 priority

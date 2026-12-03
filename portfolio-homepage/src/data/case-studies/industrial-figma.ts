@@ -36,6 +36,7 @@ export const industrialFigma: CaseFigma = {
     width: 1440,
     height: 900,
     inLaptop: true,
+    browserUrl: "platform.example.com",
     phonePrefix: "ind",
   },
   glance: [
@@ -211,6 +212,7 @@ export const industrialFigmaFi: CaseFigma = {
     width: 1440,
     height: 900,
     inLaptop: true,
+    browserUrl: "platform.example.com",
     phonePrefix: "ind",
   },
   glance: [

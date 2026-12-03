@@ -20,7 +20,7 @@ export const universityFigma: CaseFigma = {
     { label: "Industry", lines: ["Higher education", "University services"] },
     { label: "Application", lines: ["AI search", "Service requests", "Chat and service points"] },
   ],
-  deviceMockup: { prefix: "uni", scrollWidth: 2000, scrollHeight: 3003 },
+  deviceMockup: { prefix: "uni", scrollWidth: 2000, scrollHeight: 3003, browserUrl: "ask.university.example" },
   heroImage: img("uni-fig-hero.webp", 2336, 1816, {
     alt: "The university's AI search front page on a laptop and a tablet",
     caption: "",
@@ -136,7 +136,7 @@ export const universityFigmaFi: CaseFigma = {
     { label: "Ala", lines: ["Korkeakoulutus", "Yliopiston palvelut"] },
     { label: "Sovellus", lines: ["Tekoälyhaku", "Palvelupyynnöt", "Chat ja neuvontapisteet"] },
   ],
-  deviceMockup: { prefix: "uni", scrollWidth: 2000, scrollHeight: 3003 },
+  deviceMockup: { prefix: "uni", scrollWidth: 2000, scrollHeight: 3003, browserUrl: "ask.university.example" },
   heroImage: img("uni-fig-hero.webp", 2336, 1816, {
     alt: "Yliopiston tekoälyhaun etusivu kannettavalla ja tabletilla",
     caption: "",
