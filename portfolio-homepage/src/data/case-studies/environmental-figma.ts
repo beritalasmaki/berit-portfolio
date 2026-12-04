@@ -269,8 +269,8 @@ export const environmentalFigmaFi: CaseFigma = {
   learnings: {
     heading: "Opit",
     items: [
-      { title: "Aloita design system -työ aiemmin", body: "Pieni kehitystiimi ylläpiti jo yli 200:aa eri järjestelmää, joten priorisointi oli vaikeaa. Ajaisin asiaa edelleen aiemmin, mutta lähtisin liikkeelle realistisemmin: pienellä ja riittävän hyödyllisellä kokonaisuudella, joka osoittaa arvonsa nopeasti." },
-      { title: "Design system tarvitsee myös kapasiteettia ja selkeyttä", body: "Se ei ole pelkkä suunnittelupäätös. Organisaatiolla pitää olla kapasiteettia ja selkeyttä sen tukemiseen, ja paljon oli vielä epäselvää, esimerkiksi se, millä tasolla design system kannattaisi rakentaa organisaatiolle, jolla on niin monta järjestelmää." },
+      { title: "Aloita Design System -työ aiemmin", body: "Pieni kehitystiimi ylläpiti jo yli 200:aa eri järjestelmää, joten priorisointi oli vaikeaa. Ajaisin asiaa edelleen aiemmin, mutta lähtisin liikkeelle realistisemmin: pienellä ja riittävän hyödyllisellä kokonaisuudella, joka osoittaa arvonsa nopeasti." },
+      { title: "Design System tarvitsee myös kapasiteettia ja selkeyttä", body: "Se ei ole pelkkä suunnittelupäätös. Organisaatiolla pitää olla kapasiteettia ja selkeyttä sen tukemiseen, ja paljon oli vielä epäselvää, esimerkiksi se, millä tasolla Design System kannattaisi rakentaa organisaatiolle, jolla on niin monta järjestelmää." },
     ],
   },
 };

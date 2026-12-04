@@ -327,7 +327,7 @@ export const industrialFigmaFi: CaseFigma = {
     ],
   },
   toolShift: {
-    heading: "Design system",
+    heading: "Design System",
     lead: "Design System, jonka päälle koko tiimi pystyi rakentamaan",
     paragraphs: [
       "Työ eli kolmessa työkalussa: Sketch suunnitteluun, Abstract versioihin ja InVision klikattaviin prototyyppeihin. Jokainen muutos piti tehdä kolme kertaa. Kehittäjät rakensivat omia ratkaisujaan, joita suunnitelmat eivät koskaan näyttäneet, ja valmiiden osien kirjasto oli sotkuinen käyttää.",

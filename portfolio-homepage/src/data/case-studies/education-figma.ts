@@ -24,7 +24,7 @@ export const educationFigma: CaseFigma = {
     { label: "Industry", lines: ["Public education", "Municipalities", "Schools"] },
     { label: "Application", lines: ["Complex workflows", "Student and staff records", "Messaging", "Daily school tools"] },
   ],
-  deviceMockup: { prefix: "edu", scrollWidth: 2000, scrollHeight: 2287, browserUrl: "timetable.university.example" },
+  deviceMockup: { prefix: "edu", scrollWidth: 2000, scrollHeight: 2287, browserUrl: "timetable.school.example" },
   heroImage: img("edu-hero.png", 1800, 988, {
     alt: "The platform's timetable and course offering on desktop, with a student record in the administration service on a mobile device on top of it",
     caption: "",
@@ -249,11 +249,11 @@ export const educationFigmaFi: CaseFigma = {
   lead: "Kasvoin kolmessa vuodessa UX- ja tuotesuunnittelijasta johtavaksi suunnittelijaksi ja tein usean tiimin ja toimittajan rakentamasta koulujärjestelmästä yhden yhtenäisen tuotteen.",
   meta: [
     { label: "Rooli", lines: ["UX- ja tuotesuunnittelija,", "myöhemmin johtava suunnittelija", "2021–2024"] },
-    { label: "Vastuualueeni", lines: ["Visuaalinen suunnittelu ja design systemin UI Kit", "Käyttäjätutkimus", "Saavutettavuus"] },
+    { label: "Vastuualueeni", lines: ["Visuaalinen suunnittelu ja Design Systemin UI Kit", "Käyttäjätutkimus", "Saavutettavuus"] },
     { label: "Ala", lines: ["Julkinen koulutus", "Kunnat", "Koulut"] },
     { label: "Sovellus", lines: ["Monimutkaiset työnkulut", "Oppilas- ja henkilöstötiedot", "Viestintä", "Koulupäivän työkalut"] },
   ],
-  deviceMockup: { prefix: "edu", scrollWidth: 2000, scrollHeight: 2287, browserUrl: "timetable.university.example" },
+  deviceMockup: { prefix: "edu", scrollWidth: 2000, scrollHeight: 2287, browserUrl: "timetable.school.example" },
   heroImage: img("edu-hero.png", 1800, 988, {
     alt: "Alustan lukujärjestys ja kurssitarjonta työpöydällä sekä sen päällä oppilastiedot mobiilinäkymässä",
     caption: "",
@@ -292,7 +292,7 @@ export const educationFigmaFi: CaseFigma = {
     ],
     steps: [
       {
-        title: "1. Työpajat ennen ruutuja",
+        title: "1. Työpajat ennen näkymiä",
         text: "Työpajoissa edettiin kolmessa vaiheessa: kartoitettiin nykyiset ongelmakohdat, määriteltiin ihannetilanne ja suunniteltiin tulevat konseptit yhdessä. Mukana oli aina edustajia jokaisesta kunnasta.",
         figures: [
           {
@@ -306,7 +306,7 @@ export const educationFigmaFi: CaseFigma = {
         ],
       },
       {
-        title: "2. Prosessit kuvattiin ennen ruutuja",
+        title: "2. Prosessit kuvattiin ennen näkymiä",
         text: "Sääntömme oli, että jos prosessia ei saa piirrettyä, se ei ole vielä selvä. Oppilaaksioton parissa tein yhteistyötä suoraan koulujen opintosihteerien kanssa, kunnes käyttäjien tarpeet ja järjestelmän vaatimukset sopivat yhteen.",
         figures: [
           {
@@ -355,7 +355,7 @@ export const educationFigmaFi: CaseFigma = {
         ],
       },
       {
-        title: "5. Testaus ja iterointi",
+        title: "5. Testaus ja jatkokehitys",
         text: "Testasin näkymiä käyttäjillä, kehitin niitä löydösten pohjalta ja testasin uudelleen ennen kehitystä. Ulkopuolinen kumppani teki kaksi saavutettavuusauditointia, joissa käytiin läpi käyttäjäpolut ja tekninen toteutus.",
       },
       {
@@ -371,10 +371,10 @@ export const educationFigmaFi: CaseFigma = {
     ],
   },
   designSystem: {
-    heading: "Design system",
+    heading: "Design System",
     lead: "Yksi UI Kit, jota tiimit käyttävät uudelleen sen sijaan, että rakentaisivat omansa",
     paragraphs: [
-      "Suunnittelijoita oli yhdestä kolmeen ja tiimejä monta, joten en ehtinyt käydä jokaista ruutua läpi. Rakensin siksi UI Kitin tyhjästä: yhteisen visuaalisen linjan ja uudelleenkäytettävät komponentit, joita käyttivät kaikki kolme tiimiä ja useat toimittajat.",
+      "Suunnittelijoita oli yhdestä kolmeen ja tiimejä monta, joten en ehtinyt käydä jokaista näkymää läpi. Rakensin siksi UI Kitin tyhjästä: yhteisen visuaalisen linjan ja uudelleenkäytettävät komponentit, joita käyttivät kaikki kolme tiimiä ja useat toimittajat.",
       "Komponentit rakennettiin Chakra-kirjaston päälle ja julkaistiin Storybookissa, jotta kehittäjät löysivät valmiin komponentin eivätkä koodanneet samaa uudestaan. Perustelin jokaisen päätöksen kehittäjille säännöllisissä tapaamisissa ja tein uudelleenkäytöstä oletuksen.",
     ],
     flowLabel: "Komponentin matka Figmasta tuotantoon",
@@ -415,10 +415,10 @@ export const educationFigmaFi: CaseFigma = {
       },
     },
     readMore: {
-      label: "Syvemmälle",
+      label: "Lue lisää",
       links: [
-        { kind: "Blogikirjoitus", title: "Näin aloitat design system -työn", href: postPath("fi", "how-to-start-design-system-work"), display: "beritalasmaki.com/fi/blogi" },
-        { kind: "Design system -työnäyte", title: "Yksinkertainen design system koodina", href: designSystemUrl, display: "design-system-use-case.vercel.app" },
+        { kind: "Blogikirjoitus", title: "Miten Design System -työ kannattaa aloittaa?", href: postPath("fi", "miten-design-system-tyo-kannattaa-aloittaa"), display: "beritalasmaki.com/fi/blogi" },
+        { kind: "Design System -työnäyte", title: "Yksinkertainen Design System koodina", href: designSystemUrl, display: "design-system-use-case.vercel.app" },
         { kind: "UI Kit Figmassa", title: "Design System by Berit", href: figmaUiKitUrl, display: "figma.com/design/Design-System-by-Berit" },
       ],
     },

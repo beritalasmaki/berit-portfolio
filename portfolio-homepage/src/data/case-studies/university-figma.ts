@@ -151,9 +151,9 @@ export const universityFigmaFi: CaseFigma = {
     lead: "Opiskelijat ja henkilökunta eivät tienneet, mistä aloittaa etsiminen",
     text: "Suuren yliopiston tieto oli hajallaan monilla eri verkkosivustoilla, minkä vuoksi opiskelijoiden, henkilökunnan ja vierailijoiden oli vaikea löytää apua. Palvelumuotoilijat olivat jo tehneet alkuvaiheen tutkimuksen ja hahmotelleet idean keskitetystä palveluportaalista.",
     rows: [
-      { title: "Hajallaan oleva tieto", body: "Yliopiston palvelut olivat monilla erillisillä sivustoilla ja järjestelmissä ilman yhteistä lähtöpistettä, joten ihmiset päätyivät usein aivan väärälle sivulle." },
+      { title: "Hajanainen tieto", body: "Yliopiston palvelut olivat monilla erillisillä sivustoilla ja järjestelmissä ilman yhteistä lähtöpistettä, joten ihmiset päätyivät usein aivan väärälle sivulle." },
       { title: "Varhaisista konsepteista oikeiksi näkymiksi", body: "Palvelumuotoilijoiden varhaiset konseptit piti muuttaa oikeiksi käyttöliittymäsuunnitelmiksi, joita voitiin testata käyttäjillä ja rakentaa ensimmäistä julkaisua varten." },
-      { title: "Tuoteomistaja uusi ketterässä työssä", body: "Ketterä kehitys ja ohjelmistoprojektit olivat tuoteomistajallemme uusia, joten hän tarvitsi tukea backlogin jäsentämiseen ja selkeiden tehtävien kirjoittamiseen." },
+      { title: "Ketterä työ oli tuoteomistajalle uutta", body: "Ketterä kehitys ja ohjelmistoprojektit olivat tuoteomistajallemme uusia, joten hän tarvitsi tukea backlogin jäsentämiseen ja selkeiden tehtävien kirjoittamiseen." },
     ],
   },
   vision: {
@@ -210,7 +210,7 @@ export const universityFigmaFi: CaseFigma = {
       },
       {
         title: "5. Tiimin ja Design Systemin tukeminen",
-        text: "Ketterä kehitys oli tuoteomistajallemme uutta, joten palvelumuotoilijan kanssa autoin jäsentämään backlogia, järjestämään käyttäjäpalautetta ja kirjoittamaan selkeitä tehtäviä. Linjasimme, ettei kertarakennelmia tehdä: ohjasin kehittäjiä käyttämään Design Systemin komponentteja ja yhdistin heidät Design System -tiimiin.",
+        text: "Ketterä kehitys oli tuoteomistajallemme uutta, joten palvelumuotoilijan kanssa autoin jäsentämään backlogia, järjestämään käyttäjäpalautetta ja kirjoittamaan selkeitä tehtäviä. Sovimme, ettei tehdä kertaratkaisuja: ohjasin kehittäjiä käyttämään Design Systemin komponentteja ja yhdistin heidät Design System -tiimiin.",
       },
     ],
   },
