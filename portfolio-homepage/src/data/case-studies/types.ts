@@ -463,7 +463,7 @@ export type FigmaStep = {
   /** Rows of figures; each row's items line up at equal height. */
   figures?: { images: GalleryImage[]; caption: string; video?: FigmaVideoData }[];
   /** A before/after slider shown under the text. */
-  compare?: { before: GalleryImage; after: GalleryImage; beforeLabel: string; afterLabel: string; dragLabel: string; sliderLabel: string };
+  compare?: { before: GalleryImage; after: GalleryImage; beforeLabel: string; afterLabel: string; dragLabel: string; sliderLabel: string; startAt?: number };
   /** Two modes side by side with the screenshot below (view / edit). */
   modes?: { label: string; text: string; tone: "view" | "edit" }[];
 };

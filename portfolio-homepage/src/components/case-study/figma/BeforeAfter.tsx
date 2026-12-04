@@ -16,6 +16,7 @@ export default function BeforeAfter({
   afterLabel,
   dragLabel,
   sliderLabel,
+  startAt = 50,
 }: {
   before: GalleryImage;
   after: GalleryImage;
@@ -23,8 +24,10 @@ export default function BeforeAfter({
   afterLabel: string;
   dragLabel: string;
   sliderLabel: string;
+  /** Where the divider starts, in percent from the left. Put it on the feature being compared. */
+  startAt?: number;
 }) {
-  const [pos, setPos] = useState(50);
+  const [pos, setPos] = useState(startAt);
   return (
     <figure className="m-0 flex flex-col gap-4">
       <div
