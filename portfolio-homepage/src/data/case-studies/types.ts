@@ -347,6 +347,10 @@ export type CaseFigma = {
   /** Four columns under the hero, label + lines. */
   meta: { label: string; lines: string[] }[];
   heroImage: GalleryImage;
+  /** When set, the hero is this walkthrough video (poster + play button) instead of the device mock-up. */
+  heroVideo?: FigmaHeroVideo;
+  /** Show the laptop + phone mock-up first, with the screen images `<prefix>-hero-frame/iphone/scroll.webp` in public/case. */
+  deviceMockup?: { prefix: string; scrollWidth: number; scrollHeight: number; browserUrl?: string };
   glance: { label: string; text: string }[];
   situation: {
     heading: string;
@@ -365,7 +369,7 @@ export type CaseFigma = {
     info: { label: string; text: string }[];
     steps: FigmaStep[];
   };
-  designSystem: {
+  designSystem?: {
     heading: string;
     lead: string;
     paragraphs: string[];
@@ -393,7 +397,16 @@ export type CaseFigma = {
     };
     readMore: { label: string; links: { kind: string; title: string; href: string; display: string }[] };
   };
-  accessibility: {
+  /** A simpler design system section: a short story and a "from many tools to one" strip. */
+  toolShift?: {
+    heading: string;
+    lead: string;
+    paragraphs: string[];
+    label: string;
+    from: string[];
+    to: string;
+  };
+  accessibility?: {
     heading: string;
     lead: string;
     paragraphs: string[];
@@ -405,12 +418,33 @@ export type CaseFigma = {
     heading: string;
     lead: string;
     text: string;
-    results: { value: string; label: string }[];
-    quote: string;
-    quoteSource: string;
+    /** `work` and `enabled` (both or neither) draw a chain above the number: work, then what it enabled. */
+    results: { value: string; label: string; work?: string; enabled?: string }[];
+    quote?: string;
+    quoteSource?: string;
     impact: { title: string; body: string }[];
   };
   learnings: { heading: string; items: { title: string; body: string }[] };
+};
+
+/** The walkthrough that fills the hero of a study without a device mock-up. */
+export type FigmaHeroVideo = {
+  src: string;
+  poster: string;
+  /** Accessible name. */
+  label: string;
+  /** Running time shown in the label bar, e.g. "0:34". */
+  duration: string;
+  /** Short description in the label bar. */
+  summary: string;
+  width: number;
+  height: number;
+  /** Play it inside a laptop screen instead of a plain video frame. */
+  inLaptop?: boolean;
+  /** Address shown in the drawn browser bar of the laptop. */
+  browserUrl?: string;
+  /** With `inLaptop`: also show the phone from `<prefix>-hero-frame.webp` / `<prefix>-hero-iphone.webp` beside (desktop) or below (phone) the laptop. */
+  phonePrefix?: string;
 };
 
 /** A short screen recording shown under a row of screenshots. */
@@ -428,6 +462,8 @@ export type FigmaStep = {
   text: string;
   /** Rows of figures; each row's items line up at equal height. */
   figures?: { images: GalleryImage[]; caption: string; video?: FigmaVideoData }[];
+  /** A before/after slider shown under the text. */
+  compare?: { before: GalleryImage; after: GalleryImage; beforeLabel: string; afterLabel: string; dragLabel: string; sliderLabel: string; startAt?: number };
   /** Two modes side by side with the screenshot below (view / edit). */
   modes?: { label: string; text: string; tone: "view" | "edit" }[];
 };

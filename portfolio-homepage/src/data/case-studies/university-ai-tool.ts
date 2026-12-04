@@ -1,3 +1,4 @@
+import { universityFigma } from "./university-figma";
 import type { CaseStudy } from "./types";
 
 export const universityAiTool: CaseStudy = {
@@ -143,4 +144,5 @@ export const universityAiTool: CaseStudy = {
   ],
 
   methods: ["Journey Mapping", "User Interviews", "Co-design workshops", "Usability Testing"],
+  figma: universityFigma,
 };

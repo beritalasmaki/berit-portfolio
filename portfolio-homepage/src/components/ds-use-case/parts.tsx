@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
  * has its own layout (it is not one of the case-study stories), but it keeps
  * to the same type scale and tokens as the rest of the site. */
 
-export const PARA = "m-0 max-w-prose-cs text-body-lg text-body text-pretty";
+export const PARA = "m-0 max-w-[800px] text-[16px] leading-[26px] text-body text-pretty lg:text-[17px]";
 
 export function Section({
   id,
@@ -21,12 +21,12 @@ export function Section({
   children?: ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="flex flex-col gap-8 border-t border-rule pt-10">
+    <section id={id} aria-labelledby={`${id}-heading`} className="flex scroll-mt-24 flex-col gap-8 border-t border-dashed border-rule-strong pt-11">
       <div className="flex flex-col gap-4">
-        <h2 id={`${id}-heading`} className="m-0 max-w-prose-cs text-section-h2 text-ink text-balance">
+        <h2 id={`${id}-heading`} className="m-0 font-display text-[32px] font-medium leading-[38px] text-ink text-balance lg:text-[40px] lg:leading-[42px]">
           {title}
         </h2>
-        <p className="m-0 max-w-prose-cs text-sub-h4 text-ink text-balance">{lead}</p>
+        <p className="m-0 max-w-[800px] font-display text-[19px] font-bold leading-[26px] text-ink text-balance lg:text-[22px] lg:leading-[28px]">{lead}</p>
         {intro && <p className={PARA}>{intro}</p>}
       </div>
       {children}
@@ -36,9 +36,10 @@ export function Section({
 
 export function Card({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <div className={`flex flex-col gap-3 rounded-card border border-rule bg-white p-card-pad ${className}`}>
-      <h3 className="m-0 text-body-em font-bold text-ink">{title}</h3>
-      <p className="m-0 text-body-sm text-body text-pretty">{children}</p>
+    <div className={`flex flex-col gap-3 rounded-[28px] border border-rule-strong bg-white/85 p-6 shadow-[0_4px_20px_rgba(34,34,34,0.04)] ${className}`}>
+      <span aria-hidden="true" className="block h-1 w-7 rounded-[2px] bg-accent" />
+      <h3 className="m-0 font-display text-[18px] font-bold leading-[23px] text-ink">{title}</h3>
+      <p className="m-0 text-[16px] leading-6 text-body text-pretty">{children}</p>
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import BrowserBar, { BROWSER_BAR_SHARE } from "./BrowserBar";
 
 /**
  * A device mock-up whose screen is a hole in the frame image, with a tall
@@ -21,6 +22,7 @@ export default function ScrollingScreen({
   className = "",
   sizes,
   priority,
+  browserUrl = "example.com",
 }: {
   frameSrc: string;
   frameWidth: number;
@@ -34,6 +36,8 @@ export default function ScrollingScreen({
   className?: string;
   sizes: string;
   priority?: boolean;
+  /** Address shown in the drawn browser bar. */
+  browserUrl?: string;
 }) {
   // Starts from the top once the whole screen is in view.
   const ref = useRef<HTMLDivElement>(null);
@@ -57,13 +61,20 @@ export default function ScrollingScreen({
     return () => io.disconnect();
   }, []);
 
+  // Scroll only as far as the picture reaches: a screenshot that is barely
+  // taller than the screen moves a little, a tall one up to 45% of its height.
+  const screenAspect = (frameWidth * screen.width) / (frameHeight * screen.height * (1 - BROWSER_BAR_SHARE / 100));
+  const shift = -Math.min(45, Math.max(0, (1 - screenWidth / screenHeight / screenAspect) * 100));
+
   return (
     <div className={`relative ${className}`} style={{ aspectRatio: `${frameWidth} / ${frameHeight}` }}>
       <div
         ref={ref}
-        className="absolute overflow-hidden bg-white"
+        className="absolute flex flex-col overflow-hidden bg-white [container-type:inline-size]"
         style={{ left: `${screen.left}%`, top: `${screen.top}%`, width: `${screen.width}%`, height: `${screen.height}%` }}
       >
+        <BrowserBar url={browserUrl} />
+        <div className="relative min-h-0 flex-1 overflow-hidden">
         <Image
           src={screenSrc}
           alt=""
@@ -73,9 +84,10 @@ export default function ScrollingScreen({
           sizes={sizes}
           priority={priority}
           aria-hidden="true"
-          style={{ animationPlayState: play ? "running" : "paused" }}
+          style={{ animationPlayState: play ? "running" : "paused", ["--hero-shift" as string]: `${shift}%` }}
           className="hero-scroll block h-auto w-full max-w-none will-change-transform"
         />
+        </div>
       </div>
       <Image
         src={frameSrc}
