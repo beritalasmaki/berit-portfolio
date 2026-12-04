@@ -129,7 +129,7 @@ export const universityFigma: CaseFigma = {
 // this case; only the parts new in the Figma design are written fresh.
 export const universityFigmaFi: CaseFigma = {
   nextSlug: "industrial-tool",
-  lead: "Liityin Senior UX- ja tuotesuunnittelijana muuttamaan varhaiset palvelukonseptit oikeiksi näkymiksi, testaamaan niitä käyttäjillä ja muotoilemaan yliopiston tekoälyhaun ja palvelukeskuksen ensimmäisen version.",
+  lead: "Liityin projektiin Senior UX- ja tuotesuunnittelijana. Muutin varhaiset palvelukonseptit oikeiksi näkymiksi, testasin niitä käyttäjillä ja suunnittelin yliopiston tekoälyhaun ja palvelukeskuksen ensimmäisen version.",
   meta: [
     { label: "Rooli", lines: ["Senior UX- ja tuotesuunnittelija", "2025–2026"] },
     { label: "Vastuualueeni", lines: ["UX/UI-suunnittelu ja tekoälyhaun käyttäjäpolku", "Palvelu­arkkitehtuuri", "Design Systemin käyttöönotto"] },
@@ -142,25 +142,25 @@ export const universityFigmaFi: CaseFigma = {
     caption: "",
   }),
   glance: [
-    { label: "Ongelma", text: "Suuren yliopiston tieto oli hajallaan monilla erillisillä verkkosivustoilla, eivätkä opiskelijat, henkilökunta tai vierailijat usein tienneet, mistä aloittaa etsiminen." },
-    { label: "Ratkaisut", text: "Yksi etusivu ja yksi tekoälyhakuun perustuva sisäänkäynti kaikkiin palveluihin, saavutettava ja mobiiliystävällinen alusta asti." },
-    { label: "Tulos", text: "Vahvistettu julkaisun jälkeisillä haastatteluilla ja kyselyillä: vastaukset löytyivät nopeammin, ja yksinkertaiset kysymykset siirtyivät itsepalveluun." },
+    { label: "Ongelma", text: "Suuren yliopiston tieto oli hajallaan monilla erillisillä verkkosivustoilla, eivätkä opiskelijat, henkilökunta tai vierailijat tienneet, mistä etsiä." },
+    { label: "Ratkaisut", text: "Yksi etusivu ja tekoälyhakuun perustuva yhteinen aloituspiste kaikkiin palveluihin. Palvelu suunniteltiin alusta asti saavutettavaksi ja toimivaksi puhelimella." },
+    { label: "Lopputulos", text: "Julkaisun jälkeiset haastattelut ja kyselyt vahvistivat: vastaukset löytyvät nopeammin ja yksinkertaiset kysymykset hoituvat itsepalveluna." },
   ],
   situation: {
     heading: "Lähtötilanne",
-    lead: "Opiskelijat ja henkilökunta eivät tienneet, mistä aloittaa etsiminen",
+    lead: "Opiskelijat ja henkilökunta eivät tienneet, mistä etsiä apua",
     text: "Suuren yliopiston tieto oli hajallaan monilla eri verkkosivustoilla, minkä vuoksi opiskelijoiden, henkilökunnan ja vierailijoiden oli vaikea löytää apua. Palvelumuotoilijat olivat jo tehneet alkuvaiheen tutkimuksen ja hahmotelleet idean keskitetystä palveluportaalista.",
     rows: [
-      { title: "Hajallaan oleva tieto", body: "Yliopiston palvelut olivat monilla erillisillä sivustoilla ja järjestelmissä ilman yhteistä lähtöpistettä, joten ihmiset päätyivät usein aivan väärälle sivulle." },
-      { title: "Varhaisista konsepteista oikeiksi näkymiksi", body: "Palvelumuotoilijoiden varhaiset konseptit piti muuttaa oikeiksi käyttöliittymäsuunnitelmiksi, joita voitiin testata käyttäjillä ja rakentaa ensimmäistä julkaisua varten." },
-      { title: "Tuoteomistaja uusi ketterässä työssä", body: "Ketterä kehitys ja ohjelmistoprojektit olivat tuoteomistajallemme uusia, joten hän tarvitsi tukea backlogin jäsentämiseen ja selkeiden tehtävien kirjoittamiseen." },
+      { title: "Hajanainen tieto", body: "Yliopiston palvelut olivat monilla erillisillä sivustoilla ja järjestelmissä ilman yhteistä aloituspistettä, joten ihmiset päätyivät usein väärälle sivulle." },
+      { title: "Varhaisista konsepteista oikeiksi näkymiksi", body: "Palvelumuotoilijoiden varhaiset konseptit piti muuttaa oikeiksi käyttöliittymäsuunnitelmiksi, joita voitiin testata käyttäjillä ja toteuttaa ensimmäistä julkaisua varten." },
+      { title: "Ketterä työ oli tuoteomistajalle uutta", body: "Ketterä kehitys ja ohjelmistoprojektit olivat tuoteomistajallemme uusia, joten hän tarvitsi tukea tehtävälistan (backlogin) jäsentämiseen ja selkeiden tehtävien kirjoittamiseen." },
     ],
   },
   vision: {
     heading: "Visio",
-    lead: "Yksi paikka aloittaa, ja vastaukset omin sanoin.",
+    lead: "Yksi paikka, josta aloittaa, ja vastaukset omin sanoin haettuna.",
     cards: [
-      { label: "Ydinongelma", text: "Opiskelijat ja henkilökunta eivät tienneet, mistä aloittaa etsiminen, tai päätyivät väärälle sivulle." },
+      { label: "Ydinongelma", text: "Opiskelijat ja henkilökunta eivät tienneet, mistä etsiä, tai päätyivät väärälle sivulle." },
       { label: "Miltä sen pitäisi tuntua", text: "Yksinkertaiselta ja saavutettavalta. Jokainen voi hakea omin sanoin millä tahansa laitteella." },
       { label: "Vaikutus käyttäjille", text: "Opiskelijat, henkilökunta ja vierailijat löytävät vastaukset nopeammin tuntematta yliopiston rakennetta ennestään." },
       { label: "Vaikutus organisaatiolle", text: "Arkikysymykset siirtyvät itsepalveluun, jolloin henkilökunnalle jää enemmän aikaa henkilökohtaista tukea vaativiin tilanteisiin ja tukikanavien kuormitus vähenee." },
@@ -180,7 +180,7 @@ export const universityFigmaFi: CaseFigma = {
       },
       {
         title: "2. Yksi etusivu ja tekoälyhaku",
-        text: "Ennen projektia yliopiston palvelut olivat monilla erillisillä sivustoilla ilman yhteistä lähtöpistettä. Suunnittelin yhden etusivun ja tekoälyhakuun perustuvan sisäänkäynnin, jotta ihmiset voivat hakea omin sanoin eivätkä joudu arvaamaan, minkä osaston sivuilla vastaus voisi olla.",
+        text: "Ennen projektia yliopiston palvelut olivat monilla erillisillä sivustoilla ilman yhteistä lähtöpistettä. Suunnittelin yhden etusivun ja tekoälyhakuun perustuvan aloituspisteen, jotta ihmiset voivat hakea omin sanoin eivätkä joudu arvaamaan, minkä osaston sivuilla vastaus on.",
         figures: [
           {
             images: [
@@ -193,7 +193,7 @@ export const universityFigmaFi: CaseFigma = {
       },
       {
         title: "3. Mobiili ja saavutettavuus alusta asti",
-        text: "Palvelu suunniteltiin alusta asti saavutettavaksi ja mobiiliystävälliseksi, jotta sitä on helppo käyttää itsenäisesti puhelimella, liikkeellä ollessa tai apuvälineiden kanssa.",
+        text: "Palvelu suunniteltiin alusta asti saavutettavaksi ja puhelimella toimivaksi, jotta sitä on helppo käyttää itsenäisesti, liikkeellä ollessa ja apuvälineiden kanssa.",
         figures: [
           {
             images: [
@@ -210,32 +210,32 @@ export const universityFigmaFi: CaseFigma = {
       },
       {
         title: "5. Tiimin ja Design Systemin tukeminen",
-        text: "Ketterä kehitys oli tuoteomistajallemme uutta, joten palvelumuotoilijan kanssa autoin jäsentämään backlogia, järjestämään käyttäjäpalautetta ja kirjoittamaan selkeitä tehtäviä. Linjasimme, ettei kertarakennelmia tehdä: ohjasin kehittäjiä käyttämään Design Systemin komponentteja ja yhdistin heidät Design System -tiimiin.",
+        text: "Ketterä kehitys oli tuoteomistajallemme uutta, joten palvelumuotoilijan kanssa autoin jäsentämään backlogia, järjestämään käyttäjäpalautetta ja kirjoittamaan selkeitä tehtäviä. Sovimme, ettei tehdä kertaratkaisuja: ohjasin kehittäjiä käyttämään Design Systemin komponentteja ja yhdistin heidät Design System -tiimiin.",
       },
     ],
   },
   outcome: {
-    heading: "Tulos",
-    lead: "Nopeammat vastaukset ja vähemmän painetta henkilökunnan kanaviin",
+    heading: "Lopputulos",
+    lead: "Vastaukset löytyvät nopeammin ja henkilökunnan kanavat kuormittuvat vähemmän",
     text: "Nämä vaikutukset vahvistettiin julkaisun jälkeen tehdyillä käyttäjähaastatteluilla ja kyselyillä.",
     results: [
-      { value: "1", label: "etusivu ja yksi tekoälyhaku kaikkiin palveluihin" },
+      { value: "1", label: "yhteinen etusivu ja tekoälyhaku kaikkiin palveluihin" },
       { value: "MVP", label: "julkaistu ensimmäisenä versiona ja kehitetty julkaisun jälkeen todellisen käytön perusteella" },
     ],
     impact: [
       { title: "Nopeampi avunsaanti", body: "Vastaukset löytyvät aiempaa nopeammin eri kanavista – olipa kyse tekoälyhausta, viesteistä, lomakkeista tai neuvontapisteestä." },
-      { title: "Vähemmän painetta henkilökunnan kanaviin", body: "Kun tekoälyhaku ja itsepalvelu hoitavat arkikysymykset, henkilökunnalle jää enemmän aikaa henkilökohtaista tukea vaativiin tilanteisiin." },
-      { title: "Saavutettava ja mobiiliystävällinen alusta asti", body: "Toteutus varmistaa, että palvelua on helppo käyttää itsenäisesti puhelimella, liikkeellä ollessa tai apuvälineiden kanssa." },
-      { title: "Vaivaton aloitus uudelle kävijälle", body: "Uuden opiskelijan tai vierailijan ei tarvitse tuntea yliopiston rakennetta ennestään – yksi sisäänkäynti ohjaa suoraan oikean tiedon äärelle." },
+      { title: "Henkilökunnan kanavat kuormittuvat vähemmän", body: "Kun tekoälyhaku ja itsepalvelu hoitavat arkikysymykset, henkilökunnalle jää enemmän aikaa henkilökohtaista tukea vaativiin tilanteisiin." },
+      { title: "Saavutettava ja puhelimella toimiva alusta asti", body: "Palvelua on helppo käyttää itsenäisesti, liikkeellä ollessa ja apuvälineiden kanssa." },
+      { title: "Helppo aloitus uudelle kävijälle", body: "Uuden opiskelijan tai vierailijan ei tarvitse tuntea yliopiston rakennetta ennestään. Yksi aloituspiste ohjaa suoraan oikean tiedon luo." },
     ],
   },
   learnings: {
     heading: "Opit",
     items: [
-      { title: "Dokumentoi suunnitteluperiaatteet", body: "Kirjaisin ennen lähtöäni ylös muutaman keskeisen UX-periaatteen, jotta kokemus pysyisi yhtenäisenä ilman minua. Lähtöni jälkeen pienet yksityiskohdat kehittyivät eri suuntaan: esimerkiksi hakutulokset ilmestyivät hakukentän alapuolelle, jolloin ei ole selvää, milloin tuloksia ladataan." },
+      { title: "Dokumentoi suunnitteluperiaatteet", body: "Kirjasin ennen lähtöäni ylös muutaman keskeisen UX-periaatteen, jotta kokemus pysyisi yhtenäisenä ilman minua. Lähtöni jälkeen pienet yksityiskohdat kehittyivät eri suuntiin: esimerkiksi hakutulokset ilmestyivät hakukentän alapuolelle, jolloin ei ole selvää, milloin tuloksia ladataan." },
       { title: "Aseta onnistumisen mittarit aiemmin", body: "Käytössämme oli Matomo käyttödatan seurantaan, mutta emme määritelleet mittareita, jotka kertoisivat, ratkaiseeko palvelu oikeaa ongelmaa. Käyttäisin kevyttä, vapaaehtoista palautekehotetta tai epäsuoria signaaleja, kuten henkilökunnan yhteydenottojen määrää." },
-      { title: "Anna suunnittelulle jäsennelty rooli", body: "Ottaisin heti alusta käyttöön muutaman kevyen tarkistuspisteen: lyhyen suunnittelukatselmoinnin ennen UX-muutosten julkaisua, selkeän yhteyshenkilön teknisille kysymyksille ja UX-päätösten perustelut kirjattuina suoraan kehittäjien käyttämiin tehtäväkuvauksiin." },
-      { title: "Pyydä kirjautumista myöhemmin polulla", body: "Jos olisin edelleen mukana, selvittäisin, voisiko kirjautumiskehote tulla hieman myöhemmin, jotta se keskeyttäisi käyttäjän vähemmän heti haun alussa." },
+      { title: "Anna suunnittelulle selkeä rooli", body: "Ottaisin heti alusta käyttöön muutaman kevyen tarkistuspisteen: lyhyen suunnittelukatselmoinnin ennen UX-muutosten julkaisua, selkeän yhteyshenkilön teknisille kysymyksille ja UX-päätösten perustelut kirjattuina suoraan kehittäjien käyttämiin tehtäväkuvauksiin." },
+      { title: "Pyydä kirjautumista vasta myöhemmin", body: "Jos olisin edelleen mukana, selvittäisin, voisiko kirjautumiskehote tulla hieman myöhemmin, jotta se keskeyttäisi käyttäjän vähemmän heti haun alussa." },
     ],
   },
 };

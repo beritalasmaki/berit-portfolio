@@ -172,7 +172,7 @@ export const environmentalFigmaFi: CaseFigma = {
   glance: [
     { label: "Ongelma", text: "Tutkijat hallitsivat ja analysoivat kriittistä dataansa vanhentuneilla työkaluilla ja turvautuivat usein Exceliin, jotta datasta sai edes jotain selvää." },
     { label: "Ratkaisut", text: "Kartta- ja taulukkonäkymät yhtenä kokonaisuutena sekä analytiikkanäkymät, jotka korvaavat käsin tehtyä Excel-työtä." },
-    { label: "Tulos", text: "Useita järjestelmiä rakennettiin uudelleen sen mukaan, miten tutkijat työskentelevät. Näytteiden seuranta helpottui, ja analytiikka tuli osaksi järjestelmää." },
+    { label: "Lopputulos", text: "Useita järjestelmiä rakennettiin uudelleen sen mukaan, miten tutkijat työskentelevät. Näytteiden seuranta helpottui, ja analytiikka tuli osaksi järjestelmää." },
   ],
   situation: {
     heading: "Lähtötilanne",
@@ -253,7 +253,7 @@ export const environmentalFigmaFi: CaseFigma = {
     ],
   },
   outcome: {
-    heading: "Tulos",
+    heading: "Lopputulos",
     lead: "Työkalut rakennettu tutkijoiden työn ympärille",
     text: "Nämä vaikutukset perustuvat palautteeseen, jota keräsimme suoraan käyttäjiltä projektien aikana.",
     results: [
@@ -261,7 +261,7 @@ export const environmentalFigmaFi: CaseFigma = {
       { value: "3", label: "vuotta pitkäaikaista yhteistyötä, 2020–2022" },
     ],
     impact: [
-      { title: "Työkalut rakennettu tutkijoiden työn ympärille", body: "Emme uudistaneet pelkästään vanhojen järjestelmien ulkoasua. Rakensimme useita niistä uudelleen sen mukaan, miten tutkijat nykyään työskentelevät: miten he yhdistävät kartta- ja taulukkodataa ja miten he lisäävät uusia tuloksia työn edetessä." },
+      { title: "Työkalut tutkijoiden työn ympärille", body: "Emme uudistaneet pelkästään vanhojen järjestelmien ulkoasua. Rakensimme useita niistä uudelleen sen mukaan, miten tutkijat nykyään työskentelevät: miten he yhdistävät kartta- ja taulukkodataa ja miten he lisäävät uusia tuloksia työn edetessä." },
       { title: "Datavisualisointi osaksi järjestelmää", body: "Näistä projekteista suurimmassa tutkijat olivat turvautuneet paljon Exceliin ymmärtääkseen dataansa. Rakensimme järjestelmään analytiikkanäkymät, joista kuviot ja poikkeamat huomaa nopeammin ilman, että dataa tarvitsee ensin viedä muualle." },
       { title: "Näytteiden seuranta helpompaa ja selkeämpää", body: "Parannetut käyttöliittymät helpottivat asiantuntijoiden arkityötä. Uusien näytteiden tallentaminen ja niiden muutosten seuraaminen ajan mittaan oli paljon yksinkertaisempaa kuin vanhoissa järjestelmissä." },
     ],
@@ -269,8 +269,8 @@ export const environmentalFigmaFi: CaseFigma = {
   learnings: {
     heading: "Opit",
     items: [
-      { title: "Aloita design system -työ aiemmin", body: "Pieni kehitystiimi ylläpiti jo yli 200:aa eri järjestelmää, joten priorisointi oli vaikeaa. Ajaisin asiaa edelleen aiemmin, mutta lähtisin liikkeelle realistisemmin: pienellä ja riittävän hyödyllisellä kokonaisuudella, joka osoittaa arvonsa nopeasti." },
-      { title: "Design system tarvitsee myös kapasiteettia ja selkeyttä", body: "Se ei ole pelkkä suunnittelupäätös. Organisaatiolla pitää olla kapasiteettia ja selkeyttä sen tukemiseen, ja paljon oli vielä epäselvää, esimerkiksi se, millä tasolla design system kannattaisi rakentaa organisaatiolle, jolla on niin monta järjestelmää." },
+      { title: "Aloita Design System -työ aiemmin", body: "Pieni kehitystiimi ylläpiti jo yli 200:aa eri järjestelmää, joten priorisointi oli vaikeaa. Ajaisin asiaa edelleen aiemmin, mutta lähtisin liikkeelle realistisemmin: pienellä ja riittävän hyödyllisellä kokonaisuudella, joka osoittaa arvonsa nopeasti." },
+      { title: "Design System tarvitsee myös kapasiteettia ja selkeyttä", body: "Se ei ole pelkkä suunnittelupäätös. Organisaatiolla pitää olla kapasiteettia ja selkeyttä sen tukemiseen, ja paljon oli vielä epäselvää, esimerkiksi se, millä tasolla Design System kannattaisi rakentaa organisaatiolle, jolla on niin monta järjestelmää." },
     ],
   },
 };

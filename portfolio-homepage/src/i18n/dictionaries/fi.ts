@@ -17,31 +17,31 @@ export const fi: Dictionary = {
     // venytetään saman levyiseksi (ks. Logo.tsx).
     nameTracking: "0em",
     roleTracking: "0.26em",
-    homeLabel: "Berit Alasmäki, etusivu",
+    homeLabel: "Berit Alasmäki — etusivu",
   },
 
   meta: {
     titleSuffix: "Berit Alasmäki",
     home: {
-      title: "UX-suunnittelija Suomessa | Berit Alasmäki",
+      title: "Berit Alasmäki | UX- ja tuotesuunnittelija, Design Systems",
       description:
-        "Berit Alasmäki on senior UX- ja käyttöliittymäsuunnittelija, jolla on yli kymmenen vuoden kokemus asiantuntijatyökaluista, julkisen sektorin palveluista, palvelumuotoilusta ja design systemeistä. Tutustu valittuihin töihin.",
+        "Senior UX- ja tuotesuunnittelija: monimutkaisia digitaalisia palveluita Figmasta tuotantovalmiiseen koodiin. Design Systems ja DesignOps. Tutustu töihin.",
     },
     blog: {
       title: "Blogi",
       description:
-        "Kirjoituksia UX-suunnittelusta, tuotesuunnittelusta ja tekoälyn käyttöönotosta organisaatioissa. Aiheet nousevat kymmenen vuoden suunnittelutyöstä.",
+        "Kirjoituksia UX-suunnittelusta, tuotesuunnittelusta ja tekoälyn tuomisesta organisaatioihin: ajatuksia kymmenen vuoden suunnittelutyöstä.",
     },
     jsonLd: {
       jobTitle: "Senior UX- ja tuotesuunnittelija",
       description:
-        "Senior UX- ja käyttöliittymäsuunnittelija, jolla on yli kymmenen vuoden kokemus asiantuntijatyökaluista, julkisen sektorin palveluista ja design systemeistä.",
+        "Senior UX- ja tuotesuunnittelija, joka suunnittelee monimutkaisia digitaalisia palveluita Figmasta tuotantovalmiiseen koodiin. Erikoisalueina Design Systems ja DesignOps.",
       knowsAbout: [
         "UX-suunnittelu",
         "UI-suunnittelu",
         "Tuotesuunnittelu",
         "Palvelumuotoilu",
-        "Design systemit",
+        "Design Systems",
         "DesignOps",
         "Käyttäjätutkimus",
         "Käytettävyystestaus",
@@ -49,7 +49,7 @@ export const fi: Dictionary = {
         "Saavutettavuus",
         "Tekoälyavusteinen suunnittelu ja prototypointi",
       ],
-      blogName: "Berit Alasmäki – Blogi",
+      blogName: "Berit Alasmäki — Blogi",
     },
   },
 
@@ -88,7 +88,7 @@ export const fi: Dictionary = {
     // TODO(review): new FI strings
     greeting: "Moi! Olen Berit.",
     headline: "Tuon selkeyttä monimutkaisiin tuotteisiin ja sujuvuutta tiimien arkeen.",
-    lead: "Suunnittelen monimutkaisia digitaalisia tuotteita kymmenen vuoden kokemuksella B2B-, teollisuus-, koulutus- ja ympäristöaloilta. Vahvuuteni on tuoda selkeyttä alkuvaiheen tuotekehitykseen, rakentaa tiimien arjessa toimivia design systemejä ja varmistaa yli tiimirajojen, että muotoilu ja tekninen toteutus tukevat toisiaan alusta loppuun.",
+    lead: "Suunnittelen monimutkaisia digitaalisia tuotteita kymmenen vuoden kokemuksella B2B-, teollisuus-, koulutus- ja ympäristöaloilta. Vahvuuteni on tuoda selkeyttä alkuvaiheen tuotekehitykseen, rakentaa tiimien arjessa toimivia Design Systemejä ja varmistaa yli tiimirajojen, että muotoilu ja tekninen toteutus tukevat toisiaan alusta loppuun.",
     links: {
       label: "Löydät minut verkosta",
       linkedin: "LinkedIn",
@@ -104,7 +104,7 @@ export const fi: Dictionary = {
     servicesLabel: "Mitä teen",
     services: [
       { eyebrow: "", title: "Uudet tuotteet", body: "Kirkastan suunnan ja rajaan kokonaisuuden ensimmäiseksi julkaistavaksi versioksi, joka ratkaisee käyttäjän ja liiketoiminnan kannalta tärkeimmän ongelman." },
-      { eyebrow: "", title: "Design Systemit", body: "Rakennan olemassa olevan pohjan päälle käytännöllisiä design systemejä, jotka tuovat yhtenäisyyttä ja nopeutta usean tiimin arkeen." },
+      { eyebrow: "", title: "Design Systemit", body: "Rakennan olemassa olevan pohjan päälle käytännöllisiä Design Systemejä, jotka tuovat yhtenäisyyttä ja nopeutta usean tiimin arkeen." },
       { eyebrow: "", title: "DesignOps", body: "Yhtenäistän työkalut, työtavat ja suunnittelun ja kehityksen välisen yhteistyön, jotta tiimit pystyvät viemään ratkaisut sujuvasti tuotantoon." },
     ],
     statsLabel: "Kokemus numeroina",
@@ -151,7 +151,7 @@ export const fi: Dictionary = {
       },
       {
         question: "Mistä tiedän, että suunnitelma on valmis toteutettavaksi?",
-        body: "Julkaisen mieluummin jotain jo ajoissa, opin oikeasta palautteesta ja parannan työtä sen pohjalta. Ensimmäistä versiota ei kannata viilata liian pitkään, jos kukaan ei ole vielä testannut sitä.",
+        body: "Julkaisen mieluummin jotain, opin todellisesta palautteesta ja parannan sitä sen sijaan, että viilaisin liian pitkään ensimmäistä versiota, jota kukaan ei ole vielä testannut.",
         highlight:
           "Yliopiston digitaalinen portaali julkaistiin ensimmäisenä versiona ja kehittyi sen jälkeen jatkuvasti todellisen käytön perusteella.",
         linkLabel: "Lue asiakasprojekti: yliopiston digitaalinen perehdytys →",
@@ -165,10 +165,10 @@ export const fi: Dictionary = {
     projectOne: "projekti",
     projectMany: "projektia",
     designSystem: {
-      label: "Design system · Työnäyte",
+      label: "Design System · Työnäyte",
       headline: "DS by Berit",
       description:
-        "Rakensin tämän design systemin testatakseni ja demonstroidakseni toimivaa arkkitehtuuria suunnittelun ja koodin välillä. Kokonaisuuteen kuuluvat design tokenit, saavutettavat komponentit ja dokumentaatio koodina sekä niitä vastaava UI Kit Figmassa. Muutokset tehdään hallitusti Figman kautta ja viedään suoraan koodipohjaan.",
+        "Rakensin tämän Design Systemin osoittaakseni, että osaan luoda, rakentaa, kehittää ja hallinnoida sellaista. Siihen kuuluvat tokenit, saavutettavat komponentit ja dokumentaatio koodina sekä vastaava UI Kit Figmassa. Muutokset suunnitellaan ensin Figmassa, ja koodi päivitetään niiden mukaan.",
       logoAlt: "DS by Beritin logo",
       uiKitCaption: "UI Kit Figmassa",
       uiKitAlt: "Figman UI Kitin Button-sivu, jolla kaikki painikkeen tilat näkyvät vaaleassa ja tummassa teemassa.",
@@ -176,7 +176,7 @@ export const fi: Dictionary = {
       libraryAlt: "Julkaistun Design System -sivuston Buttons-sivu navigaatioineen ja sivun sisällysluettelo.",
       siteLabel: "Avaa Design System",
       figmaLabel: "Avaa Figman UI Kit",
-      useCaseLabel: "Katso käyttötapaus",
+      useCaseLabel: "Katso asiakasprojekti",
       repoLabel: "Katso koodi GitHubissa",
       opensNewTab: " (avautuu uuteen välilehteen)",
     },
@@ -240,16 +240,16 @@ export const fi: Dictionary = {
         body: "Suunnittelen käyttöliittymiä ja käyttäjäpolkuja sekä luon prosessikaavioita ja prototyyppejä. Koska osaan lukea ja muokata frontend-koodia, teen staattisten kuvien sijaan suoraan koodattuja prototyyppejä tai tuotantoon meneviä sivuja ja komponentteja.",
       },
       {
-        title: "Design system ja DesignOps",
-        body: "Rakennan design systemejä tokeneista komponentteihin niin, että kehittäjät voivat hyödyntää niitä suoraan. DesignOps pitää suunnittelun ja kehityksen samassa tahdissa: yhteiset työkalut, selkeä nimeäminen, dokumentaatio ja työtavat, joiden avulla tiimi toimittaa johdonmukaisesti.",
+        title: "Design System ja DesignOps",
+        body: "Rakennan Design Systemejä tokeneista komponentteihin niin, että kehittäjät voivat hyödyntää niitä suoraan. DesignOps pitää suunnittelun ja kehityksen samassa tahdissa: yhteiset työkalut, selkeä nimeäminen, dokumentaatio ja työtavat, joiden avulla tiimi toimittaa johdonmukaisesti.",
       },
       {
         title: "Tekoälyavusteinen muotoilu ja kehitys",
-        body: "Hyödynnän tekoälytyökaluja prototyyppien ja komponenttien rakentamisessa. En vain hyväksy tekoälyn tuotoksia sellaisenaan, vaan ohjaan sitä: määrittelen pelisäännöt ja tarkastan lopputuloksen kriittisesti. Esimerkiksi oma design systemini on syntynyt tällä tavoin.",
+        body: "Hyödynnän tekoälytyökaluja protojen ja komponenttien rakentamisessa. En vain hyväksy tekoälyn tuotoksia sellaisenaan, vaan ohjaan sitä: määrittelen pelisäännöt ja tarkastan lopputuloksen kriittisesti. Esimerkiksi oma Design Systemini on syntynyt tällä tavoin.",
       },
       {
         title: "Fasilitointi ja yhteissuunnittelu",
-        body: "Fasilitoin työpajoja, joissa käyttäjät, sidosryhmät ja kehittäjät pääsevät samaan pöytään: nykyisten ongelmakohtien kartoituksesta tulevan ratkaisun yhteissuunnitteluun.",
+        body: "Fasilitoin työpajoja, joissa käyttäjät, sidosryhmät ja kehittäjät pääsevät samaan pöytään: nykyisten kipupisteiden kartoituksesta tulevan yhteissuunnitteluun.",
       },
       {
         title: "Suunnittelu ja mittaaminen",
@@ -283,14 +283,14 @@ export const fi: Dictionary = {
     tabs: {
       zeroToOne: { label: "Uusi tuote (0→1)", duration: "~10 viikkoa" },
       prototype: { label: "Nopea prototyyppi", duration: "~2 viikkoa" },
-      designSystem: { label: "Design system", duration: "~6 viikkoa" },
+      designSystem: { label: "Design System", duration: "~6 viikkoa" },
       redesign: { label: "Uudistus", duration: "~8 viikkoa" },
     },
     stages: {
       research: {
         name: "Tutkimus",
         block: "Tutkimus",
-        when: "Kun työskentelen uudella alalla tai ongelma on hankala. Puhun oikeiden käyttäjien kanssa, tutustun toimintaympäristöön ja selvitän, mikä oikeasti kaipaa ratkaisua.",
+        when: "Kun työskentelen uudella alalla tai ongelma on hankala. Puhun oikeiden käyttäjien kanssa, katselen ympärilleni ja selvitän, mikä oikeasti kaipaa ratkaisua.",
         skip: "Ongelma on jo hyvin ymmärretty tai meidän on edettävä nopeasti ja opittava oikeasta julkaisusta.",
       },
       discovery: {
@@ -314,7 +314,7 @@ export const fi: Dictionary = {
       ui: {
         name: "UI-suunnittelu",
         block: "UI-suunnittelu",
-        when: "Viimeistelen sen näyttämään ja tuntumaan oikealta (komponentit, vuorovaikutus, visuaalinen viimeistely).",
+        when: "Teen siitä oikean näköisen ja tuntuisen (komponentit, vuorovaikutus, visuaalinen viimeistely).",
         skip: "Teemme nopeita prototyyppejä, joilla halutaan oppia jotain nopeasti eikä tehdä siitä kaunista.",
       },
       testing: {
@@ -332,7 +332,7 @@ export const fi: Dictionary = {
       handoff: {
         name: "Luovutus kehitykseen",
         block: "Luovutus",
-        when: "Kirjaan tarkasti, mitä pitää rakentaa, ja teen kehittäjien kanssa läheistä yhteistyötä, jotta tärkeät asiat eivät unohdu.",
+        when: "Kirjaan ylös tarkasti, mitä pitää rakentaa, ja teen tiivistä yhteistyötä kehittäjien kanssa, jotta mikään ei katoa matkalla.",
         skip: "Rakennan sen itse tai työskentelen jo rinnakkain kehittäjän kanssa.",
       },
       ship: {
@@ -356,7 +356,7 @@ export const fi: Dictionary = {
       tokens: {
         name: "Tokenit ja järjestelmät",
         block: "Tokenit & järjestelmät",
-        when: "Teen koko tiimin käyttöön yhteiset rakennuspalikat ja säännöt (komponentit ja design tokenit) sekä niiden dokumentaation.",
+        when: "Pystytän rakennuspalikat ja säännöt (komponentit ja design tokenit), joita koko tiimi voi käyttää uudelleen, sekä niihin kuuluvan dokumentaation.",
         skip: "Kyseessä on kertaluonteinen projekti, jonka ei tarvitse kasvaa eikä tulla uudelleen käytetyksi.",
       },
     },
@@ -365,7 +365,7 @@ export const fi: Dictionary = {
   aiProcess: {
     kicker: "Lähtökohta · Ensimmäinen versio",
     heading: "Näin prosessini kulkee tekoälyn kanssa",
-    body: "Käytän tekoälyä apuna luonnostelussa ja tarkistuksessa, mutta päätökset teen itse. Kirjoitan projektin taustat ensin ylös, jotta tekoäly pohjaa vastauksensa tosiasioihin eikä arvauksiin, ja oikeat ihmiset testaavat lopputuloksen. Asiakasprojekteissa käytän tekoälyä vain, jos asiakas on sallinut sen.",
+    body: "Käytän tekoälyä luonnosteluun ja tarkistamiseen, en päättämiseen. Projektin konteksti kirjoitetaan ensin ylös, jotta tekoäly toimii faktojen eikä arvausten pohjalta, ja oikeat ihmiset testaavat. Asiakasprojekteissa käytän tekoälyä vain silloin, kun asiakas on sen sallinut.",
     linkLabel: "Lue, miten työskentelen tekoälyn kanssa →",
   },
 
@@ -401,7 +401,7 @@ export const fi: Dictionary = {
             role: "Strategic Design Lead & Co-founder",
             photo: "/empact/anna.png",
             linkedinUrl: "https://www.linkedin.com/in/annapyyluoma/",
-            bio: "Olen palvelumuotoilija, joka tukee organisaatioita tekemään työtään tehokkaammin ja hahmottelemaan, miten muuttuvan maailman synnyttämät tarpeet tulisi huomioida toiminnassa. Olen erikoistunut strategiseen suunnitteluun, palvelumuotoiluun ja muutosjohtamiseen. Olen näppärä työyhteisöjen fasilitaattori ja kehittäjä, ja innostun sosiaalisten innovaatioiden parissa työskentelystä. Unelmaprojektini olisi osallistaa erityisryhmiä voimauttavaan tulevaisuusvisioinnin hankkeeseen, joka auttaisi organisaatioita mukauttamaan toimintaansa kohtaamaan erityisryhmät paremmin. Haluan hyödyntää muotoiluosaamistani kestävän tulevaisuuden ja inklusiivisuuden edistämiseen.",
+            bio: "Olen palvelumuotoilija, joka tukee organisaatioita tekemään työtään tehokkaammin ja hahmottelemaan kuinka muuttuvan maailman synnyttämät tarpeet tulisi huomioida toiminnassa. Olen erikoistunut strategiseen suunnitteluun, palvelumuotoiluun ja muutosjohtamiseen. Olen näppärä työyhteisöjen fasilitaattori ja kehittäjä, ja innostun sosiaalisten innovaatioiden parissa työskentelystä. Unelmaprojektini olisi osallistaa erityisryhmiä voimauttavaan tulevaisuusvisioinnin hankkeeseen, joka auttaisi organisaatioita mukauttamaan toimintaansa kohtaamaan erityisryhmät paremmin. Haluan hyödyntää muotoiluosaamistani kestävän tulevaisuuden ja inklusiivisuuden edistämiseen.",
           },
         ],
       },
@@ -451,7 +451,7 @@ export const fi: Dictionary = {
   },
   contactHome: {
     heading: ["Rakennatko jotain uutta?", ""], // TODO(review)
-    lead: "Olitpa käynnistämässä uutta tuotetta tai kehittämässä design systemiä ja tiimisi työtapoja, laita viestiä. Jutellaan.", // TODO(review)
+    lead: "Olitpa käynnistämässä uutta tuotetta tai kehittämässä Design Systemiä ja tiimisi työtapoja, laita viestiä. Jutellaan.", // TODO(review)
     email: "Lähetä sähköpostia", // TODO(review)
     linkedin: "LinkedIn",
     opensNewTab: "(avautuu uuteen välilehteen)", // TODO(review)
@@ -469,7 +469,7 @@ export const fi: Dictionary = {
     lead: "Olen tuotesuunnittelija ja suunnitellut yli kymmenen vuoden ajan monimutkaisia digitaalisia tuotteita ja niiden pohjana olevia järjestelmiä.", // TODO(review)
     paragraphs: [
       "Suurin osa töistäni on ollut teollisuuden, julkisen sektorin, koulutuksen ja ympäristödatan parissa. Olen usein ollut projektin ainoa suunnittelija ja vastannut tuotteen suunnasta, UX-rakenteesta ja siitä, että suunnitelmat siirtyvät kehitykseen. Epäselvät tilanteetkin ovat tuttuja: selvitän asiantuntijoiden ja kehittäjien kanssa, mitä oikeasti pitää rakentaa, ja teen tiimin rinnalla toimivaa koodia.", // TODO(review)
-      "Yksittäisiä ominaisuuksia enemmän minua kiinnostaa perusta, jonka varaan tuotteet kasvavat: design systemit, tiimien välinen yhteistyö ja yhteiset käytännöt, jotka pitävät suunnittelun ja kehityksen samalla linjalla tuotteen monimutkaistuessa.", // TODO(review)
+      "Yksittäisiä ominaisuuksia enemmän minua kiinnostaa perusta, jonka varaan tuotteet kasvavat: Design Systemit, tiimien välinen yhteistyö ja yhteiset käytännöt, jotka pitävät suunnittelun ja kehityksen samalla linjalla tuotteen monimutkaistuessa.", // TODO(review)
     ],
     facts: {
       location: { label: "Sijainti", lines: ["Etänä: mistä tahansa", "Paikan päällä: Helsinki"] }, // TODO(review)
@@ -483,7 +483,7 @@ export const fi: Dictionary = {
           company: "Gofore Oyj",
           years: "2018–2026",
           role: "Senior UX -suunnittelija / tuotesuunnittelija, konsultti", // TODO(review)
-          summary: "Suunnittelin käyttöliittymiä ja käyttökokemuksia yli 25 digitaalisessa palveluhankkeessa, laajensin design systemejä ja otin tekoälytyökalut osaksi suunnittelutyötä.", // TODO(review)
+          summary: "Suunnittelin käyttöliittymiä ja käyttökokemuksia yli 25 digitaalisessa palveluhankkeessa, laajensin Design Systemejä ja otin tekoälytyökalut osaksi suunnittelutyötä.", // TODO(review)
         },
         {
           company: "Leadin",
@@ -506,7 +506,7 @@ export const fi: Dictionary = {
         { name: "Tradenomi (AMK), tietojenkäsittely", school: "Vaasan ammattikorkeakoulu · 2018" }, // TODO(review)
       ],
       thesisLabel: "Opinnäytetyö", // TODO(review)
-      thesisTitle: "design systemin tuotteistaminen ja johtaminen: palvelumallin kehittäminen julkisen sektorin digitalisaatiohankkeisiin", // TODO(review)
+      thesisTitle: "Design Systemin tuotteistaminen ja johtaminen: palvelumallin kehittäminen julkisen sektorin digitalisaatiohankkeisiin", // TODO(review)
       thesisLink: "Lue opinnäytetyö Theseuksessa", // TODO(review)
       thesisUrl: "https://www.theseus.fi/items/f6a21835-ccc6-496c-b6a3-341a814a798c",
       opensNewTab: "(avautuu uuteen välilehteen)", // TODO(review)
@@ -539,7 +539,7 @@ export const fi: Dictionary = {
     /** Vain puhelimessa: kaksi uusinta kirjoitusta pyöreinä linkkeinä. */
     think: {
       title: "Näin ajattelen", // TODO(review)
-      subtitle: "Kirjoituksia design systemeistä, tekoälystä ja siitä, miten tiimit rakentavat tuotteita.", // TODO(review)
+      subtitle: "Kirjoituksia Design Systemeistä, tekoälystä ja siitä, miten tiimit rakentavat tuotteita.", // TODO(review)
       allPosts: "Kaikki kirjoitukset", // TODO(review)
     },
     working: {
@@ -561,17 +561,17 @@ export const fi: Dictionary = {
 
   caseStudy: {
     fig: {
-      atGlance: "Pähkinänkuoressa",
+      atGlance: "Lyhyesti",
       openAll: "Avaa kaikki",
       closeAll: "Sulje kaikki",
-      nextUseCase: "Seuraava case",
+      nextUseCase: "Seuraava asiakasprojekti",
       nextPrefix: "Seuraava:",
-      viewUseCase: "Katso case",
+      viewUseCase: "Katso asiakasprojekti",
       sectionsShort: "Osiot",
       videoLabel: "VIDEO",
       playDemo: "Toista esittely",
       pageNav: "Tällä sivulla",
-      nav: ["Lähtötilanne", "Visio", "Eteneminen", "Design system", "Saavutettavuus", "Tulos", "Opit"],
+      nav: ["Lähtötilanne", "Visio", "Eteneminen", "Design System", "Saavutettavuus", "Lopputulos", "Opit"],
     },
     backLink: "Takaisin töihin",
     breadcrumbEyebrow: "Asiakasprojekti",
@@ -597,11 +597,11 @@ export const fi: Dictionary = {
       tldr: "Lyhyesti",
       background: "Tausta",
       problem: "Haaste",
-      constraints: "Miksi se oli vaikeaa",
+      constraints: "Mikä teki siitä vaikeaa",
       process: "Prosessi",
       shipped: "Mitä julkaistiin",
       impact: "Vaikutus",
-      reflections: "Mitä opin",
+      reflections: "Opit",
       enlarge: "Avaa suurempana: {caption}",
     },
     impactEyebrow: "Tulokset",
@@ -618,22 +618,22 @@ export const fi: Dictionary = {
     backToMain: "Takaisin etusivulle",
     glance: { eyebrow: "Lyhyesti", heading: "Tiivistettynä", problem: "Ongelma", role: "Roolini", decisions: "Ratkaisu ja toteutus", outcome: "Lopputulos" },
     onThisPage: "Tällä sivulla",
-    navigateTo: "Siirry kohtaan…",
+    navigateTo: "Siirry kohtaan...",
     showMore: "Näytä lisää",
     showLess: "Näytä vähemmän",
   },
 
   blog: {
     eyebrow: "Blogi",
-    heading: ["Muistiinpanoja suunnittelusta ja ", "muutoksesta"],
+    heading: ["Ajatuksia suunnittelusta ja ", "muutoksesta"],
     intro:
-      "Kirjoituksia UX-suunnittelusta, tuotesuunnittelusta ja tekoälyn käyttöönotosta organisaatioissa. Aiheet nousevat projekteista, joissa olen työskennellyt.",
+      "Kirjoituksia UX-suunnittelusta, tuotesuunnittelusta ja tekoälyn tuomisesta organisaatioihin, tekemieni projektien pohjalta.",
     postsLabel: "Kirjoitukset",
     filterLabel: "Rajaa kirjoituksia aiheen mukaan",
     allPosts: "Kaikki kirjoitukset",
     countAll: "{count} kirjoitusta",
     countTopic: "{count} kirjoitusta aiheesta {topic}",
-    noPosts: "Kirjoituksia ei vielä ole, palaa pian uudelleen.",
+    noPosts: "Kirjoituksia ei vielä ole — palaa pian uudelleen.",
     topics: "Aiheet",
     readPost: "Lue kirjoitus",
     seriesPart: "Osa {part}",
@@ -650,7 +650,7 @@ export const fi: Dictionary = {
     opensNewTab: " (avautuu uuteen välilehteen)",
     copyLink: "Kopioi linkki",
     linkCopied: "Linkki kopioitu",
-    copyFailed: "Kopiointi ei onnistunut. Kopioi osoite selaimen osoiterivistä.",
+    copyFailed: "Kopiointi ei onnistunut — kopioi osoite selaimen osoiterivistä",
     more: "Lisää…",
     diagram: "Kaavio",
     ladderRung: "porras",
