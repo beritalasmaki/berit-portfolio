@@ -261,7 +261,7 @@ export const educationFigmaFi: CaseFigma = {
   glance: [
     { label: "Ongelma", text: "Vanhat koulujärjestelmät olivat hankalia käyttää. Seitsemän kuntaa halusi usean erillisen palvelun tilalle yhden." },
     { label: "Ratkaisut", text: "Työnkulut suunniteltiin yhdessä käyttäjien kanssa, kaikki tiimit ja toimittajat käyttivät samaa UI Kitiä, ja palvelu toimii myös puhelimella." },
-    { label: "Tulos", text: "Pilottikäyttäjien mielestä palvelu oli helppokäyttöinen, looginen ja moderni. Syksyllä 2026 käytössä viidessä kunnassa." },
+    { label: "Lopputulos", text: "Pilottikäyttäjien mielestä palvelu oli helppokäyttöinen, looginen ja moderni. Syksyllä 2026 käytössä viidessä kunnassa." },
   ],
   situation: {
     heading: "Lähtötilanne",
@@ -444,7 +444,7 @@ export const educationFigmaFi: CaseFigma = {
     result: "Saavutettavuusauditoinnissa visuaalinen suunnittelu täytti WCAG 2.2 -ohjeiston (Web Content Accessibility Guidelines 2.2) tason AA.",
   },
   outcome: {
-    heading: "Tulos",
+    heading: "Lopputulos",
     lead: "Yksi palvelu, jota opettajien, huoltajien ja oppilaiden on helppo käyttää",
     text: "Pilotin palaute oli myönteistä: opettajat ja hallintohenkilöstö kehuivat alustan loogisuutta ja kertoivat löytävänsä tarvitsemansa nopeasti. Palvelu otettiin käyttöön viidessä kunnassa syksyllä 2026.",
     results: [

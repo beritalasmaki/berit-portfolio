@@ -172,7 +172,7 @@ export const environmentalFigmaFi: CaseFigma = {
   glance: [
     { label: "Ongelma", text: "Tutkijat hallitsivat ja analysoivat kriittistä dataansa vanhentuneilla työkaluilla ja turvautuivat usein Exceliin, jotta datasta sai edes jotain selvää." },
     { label: "Ratkaisut", text: "Kartta- ja taulukkonäkymät yhtenä kokonaisuutena sekä analytiikkanäkymät, jotka korvaavat käsin tehtyä Excel-työtä." },
-    { label: "Tulos", text: "Useita järjestelmiä rakennettiin uudelleen sen mukaan, miten tutkijat työskentelevät. Näytteiden seuranta helpottui, ja analytiikka tuli osaksi järjestelmää." },
+    { label: "Lopputulos", text: "Useita järjestelmiä rakennettiin uudelleen sen mukaan, miten tutkijat työskentelevät. Näytteiden seuranta helpottui, ja analytiikka tuli osaksi järjestelmää." },
   ],
   situation: {
     heading: "Lähtötilanne",
@@ -253,7 +253,7 @@ export const environmentalFigmaFi: CaseFigma = {
     ],
   },
   outcome: {
-    heading: "Tulos",
+    heading: "Lopputulos",
     lead: "Työkalut rakennettu tutkijoiden työn ympärille",
     text: "Nämä vaikutukset perustuvat palautteeseen, jota keräsimme suoraan käyttäjiltä projektien aikana.",
     results: [

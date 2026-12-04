@@ -144,7 +144,7 @@ export const universityFigmaFi: CaseFigma = {
   glance: [
     { label: "Ongelma", text: "Suuren yliopiston tieto oli hajallaan monilla erillisillä verkkosivustoilla, eivätkä opiskelijat, henkilökunta tai vierailijat tienneet, mistä etsiä." },
     { label: "Ratkaisut", text: "Yksi etusivu ja tekoälyhakuun perustuva yhteinen aloituspiste kaikkiin palveluihin. Palvelu suunniteltiin alusta asti saavutettavaksi ja toimivaksi puhelimella." },
-    { label: "Tulos", text: "Julkaisun jälkeiset haastattelut ja kyselyt vahvistivat: vastaukset löytyvät nopeammin ja yksinkertaiset kysymykset hoituvat itsepalveluna." },
+    { label: "Lopputulos", text: "Julkaisun jälkeiset haastattelut ja kyselyt vahvistivat: vastaukset löytyvät nopeammin ja yksinkertaiset kysymykset hoituvat itsepalveluna." },
   ],
   situation: {
     heading: "Lähtötilanne",
@@ -215,7 +215,7 @@ export const universityFigmaFi: CaseFigma = {
     ],
   },
   outcome: {
-    heading: "Tulos",
+    heading: "Lopputulos",
     lead: "Vastaukset löytyvät nopeammin ja henkilökunnan kanavat kuormittuvat vähemmän",
     text: "Nämä vaikutukset vahvistettiin julkaisun jälkeen tehdyillä käyttäjähaastatteluilla ja kyselyillä.",
     results: [

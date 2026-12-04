@@ -220,7 +220,7 @@ export const industrialFigmaFi: CaseFigma = {
     { label: "Ongelma", text: "Data oli vaikealukuista ja työvaiheet hitaita. Asiakkaat eivät tienneet, paljonko kemikaalia kannattaa annostella ja tilata, eikä yritys tiennyt, miten palvella heitä paremmin ja myydä enemmän." },
     { label: "Roolini", text: "Alustan ainoa suunnittelija. Jatkoin edellisen suunnittelijan työtä ja vastasin koko alustasta." },
     { label: "Ratkaisut", text: "Visuaaliset kortit, viisivaiheinen laskentatyökalu, automaattinen tallennus, hälytysjärjestelmä ja Design System Figmassa." },
-    { label: "Tulos", text: "Data on nopeampaa ja selkeämpää, laskelmia pystyy tekemään koko tiimi, eikä työ enää katoa." },
+    { label: "Lopputulos", text: "Data on nopeampaa ja selkeämpää, laskelmia pystyy tekemään koko tiimi, eikä työ enää katoa." },
   ],
   situation: {
     heading: "Lähtötilanne",
@@ -338,7 +338,7 @@ export const industrialFigmaFi: CaseFigma = {
     to: "Figma",
   },
   outcome: {
-    heading: "Tulos",
+    heading: "Lopputulos",
     lead: "Vähemmän käsityötä, enemmän luottamusta työkaluun",
     text: "Kun annostelu on juuri oikea, kemikaalia kuluu vähemmän ja kustannukset laskevat. Oikean määrän löytää seuraamalla prosessia luotettavan datan avulla, ja asiakkaat ja asiantuntijat tekivät nämä päätökset niissä näkymissä, jotka suunnittelin.",
     results: [

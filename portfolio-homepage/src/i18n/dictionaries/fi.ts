@@ -571,7 +571,7 @@ export const fi: Dictionary = {
       videoLabel: "VIDEO",
       playDemo: "Toista esittely",
       pageNav: "Tällä sivulla",
-      nav: ["Lähtötilanne", "Visio", "Eteneminen", "Design System", "Saavutettavuus", "Tulos", "Opit"],
+      nav: ["Lähtötilanne", "Visio", "Eteneminen", "Design System", "Saavutettavuus", "Lopputulos", "Opit"],
     },
     backLink: "Takaisin töihin",
     breadcrumbEyebrow: "Asiakasprojekti",
