@@ -719,6 +719,9 @@ html[data-intro="flying"] .intro {
 }
 .intro-video {
   position: absolute;
+  /* Sized in JS; Tailwind's video { max-width: 100% } would squash it in portrait. */
+  max-width: none;
+  max-height: none;
   transform-origin: 0 0;
   will-change: transform, opacity;
   opacity: 0;
