@@ -120,8 +120,6 @@ export const en = {
     videoLabel: "Line drawing of Berit writing, thinking and getting an idea.",
     line1: "Moi! I’m Berit.",
     line2: "Let me show you how I work.",
-    soundOn: "Sound on",
-    soundOff: "Sound off",
     skip: "Skip intro",
   },
 
