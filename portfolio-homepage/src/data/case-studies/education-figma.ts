@@ -145,8 +145,8 @@ export const educationFigma: CaseFigma = {
     heading: "Design system",
     lead: "All teams used the same UI kit",
     paragraphs: [
-      "There were many teams, so I couldn't go through every detail. I built the UI kit from scratch: a shared visual direction and ready-made components, used by all three teams and several vendors.",
-      "Components were implemented on top of the Chakra library and published in Storybook, so developers could find an existing component instead of coding the same one again. I explained my decisions to developers in regular sessions, and using a ready-made component became the default way of working.",
+      "There were many teams, so I couldn't go through every detail. Another designer had made the first draft of the design system's UI kit, and I took it further and became fully responsible for it. I built a shared visual direction and ready-made components into the UI kit, used by all three teams and several vendors.",
+      "Components were implemented on top of the Chakra library and published in Storybook. I made sure developers used the components that already existed instead of coding the same one again. I explained my decisions to developers in regular sessions, and using a ready-made component became the default way of working.",
     ],
     flowLabel: "How a component travels from Figma to production",
     flow: [
@@ -374,8 +374,8 @@ export const educationFigmaFi: CaseFigma = {
     heading: "Design System",
     lead: "Kaikki tiimit käyttivät samaa UI Kitiä",
     paragraphs: [
-      "Tiimejä oli monta, joten en ehtinyt käydä läpi jokaista yksityiskohtaa. Rakensin siksi UI Kitin tyhjästä: yhteisen visuaalisen linjan ja valmiit komponentit, joita käyttivät kaikki kolme tiimiä ja useat toimittajat.",
-      "Komponentit toteutettiin Chakra-kirjaston päälle ja julkaistiin Storybookissa, jotta kehittäjät löysivät valmiin komponentin eivätkä koodanneet samaa uudelleen. Perustelin päätökset kehittäjille säännöllisissä tapaamisissa, ja valmiin komponentin käyttämisestä tuli ensisijainen tapa.",
+      "Tiimejä oli monta, joten en ehtinyt käydä läpi jokaista yksityiskohtaa. Toinen suunnittelija oli tehnyt Design Systemin UI Kitin alkupohjan, jota lähdin kehittämään eteenpäin ja josta otin kokonaisvastuun. Rakensin UI Kitiin yhteisen visuaalisen linjan ja valmiit komponentit, joita käyttivät kaikki kolme tiimiä ja useat toimittajat.",
+      "Komponentit toteutettiin Chakra-kirjaston päälle ja julkaistiin Storybookissa, Huolehdin siitä, että kehittäjät käyttivät jo toteutettuja komponentteja eivätkä koodanneet samaa uudelleen. Perustelin päätökset kehittäjille säännöllisissä tapaamisissa, ja valmiin komponentin käyttämisestä tuli ensisijainen tapa.",
     ],
     flowLabel: "Komponentin matka Figmasta tuotantoon",
     flow: [
