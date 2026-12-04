@@ -24,7 +24,6 @@ type Phase = "idle" | "playing" | "flying" | "done";
  */
 export default function Intro({ copy }: { copy: Dictionary["intro"] }) {
   const [active, setActive] = useState(false);
-  const [soundOn, setSoundOn] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const skipRef = useRef<HTMLButtonElement>(null);
@@ -69,18 +68,6 @@ export default function Intro({ copy }: { copy: Dictionary["intro"] }) {
       return { k, left, top };
     }
 
-    function fadeAudio(ms: number) {
-      if (iv!.muted) return;
-      const v0 = iv!.volume;
-      const t0 = performance.now();
-      const step = (now: number) => {
-        const t = Math.min(1, (now - t0) / ms);
-        iv!.volume = v0 * (1 - t) * (1 - t);
-        if (t < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }
-
     function fly() {
       if (phase !== "playing") return;
       phase = "flying";
@@ -103,11 +90,15 @@ export default function Intro({ copy }: { copy: Dictionary["intro"] }) {
         lv.play().catch(() => {});
       }
 
-      // Fade the frame's edges so only the drawing travels into the hero.
+      // Feather the frame's edges so only the drawing travels into the hero. The mask
+      // radius is a registered custom property: it starts wide (whole frame visible) and
+      // shrinks to the drawing during the flight, so nothing pops.
       const cx = (CROP.x + CROP.s / 2) * v.k;
       const cy = (CROP.y + CROP.s / 2) * v.k;
       const rad = (CROP.s * v.k) / 2;
-      const mask = `radial-gradient(circle ${rad}px at ${cx}px ${cy}px, #000 74%, transparent 100%)`;
+      const wide = Math.hypot(SRC_W, SRC_H) * v.k;
+      const mask = `radial-gradient(circle calc(var(--intro-r) * 1px) at ${cx}px ${cy}px, #000 74%, transparent 100%)`;
+      iv!.style.setProperty("--intro-r", String(wide));
       iv!.style.webkitMaskImage = mask;
       iv!.style.maskImage = mask;
 
@@ -116,15 +107,14 @@ export default function Intro({ copy }: { copy: Dictionary["intro"] }) {
       (document.getElementById("main") as HTMLElement | null)?.focus({ preventScroll: true });
 
       requestAnimationFrame(() => {
+        iv!.style.setProperty("--intro-r", String(rad));
         iv!.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
         root!.classList.add("flying");
         html.setAttribute("data-intro", "flying");
       });
-      fadeAudio(FLIGHT_MS);
       timers.push(
         window.setTimeout(() => {
           iv!.pause();
-          iv!.volume = 1;
           phase = "done";
         }, FLIGHT_MS + 150),
         // Let the staged fade-ups finish before their transitions are switched off.
@@ -140,8 +130,12 @@ export default function Intro({ copy }: { copy: Dictionary["intro"] }) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") fly();
     };
+    // Mobile address bars change innerHeight while scrolling/touching; only a width change re-lays out.
+    let lastW = innerWidth;
     const onResize = () => {
-      if (phase === "playing") layout();
+      if (phase !== "playing" || innerWidth === lastW) return;
+      lastW = innerWidth;
+      layout();
     };
 
     // Start.
@@ -152,6 +146,8 @@ export default function Intro({ copy }: { copy: Dictionary["intro"] }) {
     iv.addEventListener("timeupdate", onTime);
     iv.addEventListener("ended", fly);
     iv.addEventListener("error", fly);
+    const onPlaying = () => iv.classList.add("ready");
+    iv.addEventListener("playing", onPlaying, { once: true });
     window.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
     skipRef.current?.focus({ preventScroll: true });
@@ -163,6 +159,7 @@ export default function Intro({ copy }: { copy: Dictionary["intro"] }) {
       iv.removeEventListener("timeupdate", onTime);
       iv.removeEventListener("ended", fly);
       iv.removeEventListener("error", fly);
+      iv.removeEventListener("playing", onPlaying);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
       timers.forEach(clearTimeout);
@@ -174,13 +171,6 @@ export default function Intro({ copy }: { copy: Dictionary["intro"] }) {
       }
     };
   }, [active]);
-
-  function toggleSound() {
-    const iv = videoRef.current;
-    if (!iv) return;
-    iv.muted = !iv.muted;
-    setSoundOn(!iv.muted);
-  }
 
   function skip() {
     flyRef.current?.();
@@ -210,13 +200,6 @@ export default function Intro({ copy }: { copy: Dictionary["intro"] }) {
             </div>
           )}
           <div className="intro-ctrl">
-            <button type="button" onClick={toggleSound} aria-pressed={soundOn} className={`intro-pill ${soundOn ? "intro-pill-on" : ""}`}>
-              <svg viewBox="0 0 16 16" aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M2 6v4h3l4 3V3L5 6z" fill="currentColor" stroke="none" />
-                {soundOn ? <path d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6.5 6.5 0 0 1 0 9" /> : <path d="m11.5 6 3 4m0-4-3 4" />}
-              </svg>
-              {soundOn ? copy.soundOn : copy.soundOff}
-            </button>
             <button ref={skipRef} type="button" onClick={skip} className="intro-pill">
               {copy.skip}
             </button>

@@ -121,8 +121,6 @@ export const fi: Dictionary = {
     line1: "Moi! Olen Berit.",
     line2: "Näytän, miten työskentelen.", // TODO(review)
     // TODO(review): new FI strings
-    soundOn: "Ääni päällä",
-    soundOff: "Ääni pois",
     skip: "Ohita intro",
   },
 
