@@ -102,10 +102,9 @@ export const universityFigma: CaseFigma = {
     heading: "Outcome",
     lead: "Faster answers, less pressure on staff channels",
     text: "These impacts were confirmed through user interviews and surveys carried out after launch.",
-    // The design's two result numbers are still placeholders; these match the case.
     results: [
-      { value: "1", label: "front page and one AI search for all services" },
-      { value: "MVP", label: "launched as an MVP and improved after launch based on real usage" },
+      { value: "32,600", label: "students as users (approx.)" },
+      { value: "5", label: "university web services connected to the AI search, so users find what they need more easily" },
     ],
     impact: [
       { title: "Faster access to help", body: "Answers are found faster across channels, whether it's AI search, messaging, forms or an information desk." },
@@ -117,7 +116,6 @@ export const universityFigma: CaseFigma = {
   learnings: {
     heading: "Learnings",
     items: [
-      { title: "Document the design principles", body: "Before leaving I would document a few key UX principles, so the experience stays consistent without me. After I left, small details evolved differently, for example search results appeared below the search bar, so it isn't clear when results are loading." },
       { title: "Set success metrics earlier", body: "We had Matomo for usage data, but never defined metrics that tell whether the service solves the right problem. I would use a light, optional feedback prompt or indirect signals such as staff contact volume." },
       { title: "Give design a structured role", body: "I would set up lightweight checkpoints from day one: a short design review before UX changes ship, a clear contact for technical questions, and the reasoning behind UX decisions written into the tasks developers already use." },
       { title: "Ask for the login later in the flow", body: "If I were still involved, I would explore showing the login prompt a bit later, so it interrupts users less right at the start of their search." },
@@ -219,8 +217,8 @@ export const universityFigmaFi: CaseFigma = {
     lead: "Vastaukset löytyvät nopeammin ja henkilökunnan kanavat kuormittuvat vähemmän",
     text: "Nämä vaikutukset vahvistettiin julkaisun jälkeen tehdyillä käyttäjähaastatteluilla ja kyselyillä.",
     results: [
-      { value: "1", label: "yhteinen etusivu ja tekoälyhaku kaikkiin palveluihin" },
-      { value: "MVP", label: "julkaistu ensimmäisenä versiona ja kehitetty julkaisun jälkeen todellisen käytön perusteella" },
+      { value: "32\u00a0600", label: "opiskelijaa käyttäjinä (noin)" },
+      { value: "5", label: "yliopiston verkkopalvelua kytketty tekoälyhakukoneeseen, joten käyttäjät löytävät etsimänsä helpommin" },
     ],
     impact: [
       { title: "Nopeampi avunsaanti", body: "Vastaukset löytyvät aiempaa nopeammin eri kanavista – olipa kyse tekoälyhausta, viesteistä, lomakkeista tai neuvontapisteestä." },
@@ -232,7 +230,6 @@ export const universityFigmaFi: CaseFigma = {
   learnings: {
     heading: "Opit",
     items: [
-      { title: "Dokumentoi suunnitteluperiaatteet", body: "Kirjasin ennen lähtöäni ylös muutaman keskeisen UX-periaatteen, jotta kokemus pysyisi yhtenäisenä ilman minua. Lähtöni jälkeen pienet yksityiskohdat kehittyivät eri suuntiin: esimerkiksi hakutulokset ilmestyivät hakukentän alapuolelle, jolloin ei ole selvää, milloin tuloksia ladataan." },
       { title: "Aseta onnistumisen mittarit aiemmin", body: "Käytössämme oli Matomo käyttödatan seurantaan, mutta emme määritelleet mittareita, jotka kertoisivat, ratkaiseeko palvelu oikeaa ongelmaa. Käyttäisin kevyttä, vapaaehtoista palautekehotetta tai epäsuoria signaaleja, kuten henkilökunnan yhteydenottojen määrää." },
       { title: "Anna suunnittelulle selkeä rooli", body: "Ottaisin heti alusta käyttöön muutaman kevyen tarkistuspisteen: lyhyen suunnittelukatselmoinnin ennen UX-muutosten julkaisua, selkeän yhteyshenkilön teknisille kysymyksille ja UX-päätösten perustelut kirjattuina suoraan kehittäjien käyttämiin tehtäväkuvauksiin." },
       { title: "Pyydä kirjautumista vasta myöhemmin", body: "Jos olisin edelleen mukana, selvittäisin, voisiko kirjautumiskehote tulla hieman myöhemmin, jotta se keskeyttäisi käyttäjän vähemmän heti haun alussa." },

@@ -230,7 +230,7 @@ export const educationPlatform: CaseStudy = {
         wide: true,
         value: [
           "Facilitated workshops and ran user interviews",
-          "Built the design system's UI kit from scratch, used by all three teams and several vendors",
+          "Took the design system's UI kit, started by another designer, further and became responsible for it; used by all three teams and several vendors",
           "Designed the administration service's user interfaces",
           "Kept visual identity and UX consistent across the system",
           "Owned accessibility and helped organise external audits",
@@ -292,7 +292,7 @@ export const educationPlatform: CaseStudy = {
           figures: [shot("edu-process-admission.jpg"), shot("edu-detail.png")],
         },
         {
-          title: "A UI kit from scratch for every service",
+          title: "One UI kit for every service",
           paragraphs: [
             "I worked on both the teaching and administration service and the guardians' e-service, and made sure they share one visual identity and user experience. With few designers and many teams, I couldn't review every screen. Instead I defined a shared visual direction and a UI kit of reusable components, and later led the visual direction of the whole project.",
             "Consistency was about more than looks. I worked closely with developers: I regularly explained why something was built a certain way, listened to their ideas and worked out the technical constraints of each part. My bachelor's degree in software development meant I understood the implementation challenges and could discuss them directly with developers.",

@@ -190,7 +190,7 @@ export const educationPlatformFi: CaseStudy = {
         wide: true,
         value: [
           "Fasilitoin työpajoja ja tein käyttäjähaastatteluja",
-          "Rakensin Design Systemin UI kitin alusta asti, ja sitä käyttivät kaikki kolme tiimiä ja useampi toimittaja",
+          "Kehitin eteenpäin toisen suunnittelijan aloittamaa Design Systemin UI Kitiä ja otin siitä vastuun. Sitä käyttivät kaikki kolme tiimiä ja useampi toimittaja",
           "Suunnittelin hallintopalvelun käyttöliittymät",
           "Pidin visuaalisen ilmeen ja käyttökokemuksen yhtenäisenä",
           "Vastasin saavutettavuudesta ja autoin järjestämään auditoinnit",
@@ -252,7 +252,7 @@ export const educationPlatformFi: CaseStudy = {
           figures: [shot("edu-process-admission.jpg"), shot("edu-detail.png")],
         },
         {
-          title: "UI kit alusta asti kaikille palveluille",
+          title: "Yksi UI Kit kaikille palveluille",
           paragraphs: [
             "Työskentelin sekä opetus- ja hallintopalvelun että huoltajien asiointipalvelun parissa ja varmistin, että niillä on yhtenäinen visuaalinen ilme ja käyttökokemus. Kun suunnittelijoita oli vähän ja tiimejä paljon, en voinut tarkistaa jokaista näkymää. Sen sijaan määrittelin yhteisen visuaalisen linjan ja uudelleenkäytettävien komponenttien UI Kitin, ja myöhemmin johdin hankkeen visuaalista linjaa.",
             "Yhtenäisyys ei ollut pelkkää ulkonäköä. Tein tiivistä yhteistyötä kehittäjien kanssa. Kerroin säännöllisesti, miksi jokin rakennetaan tietyllä tavalla, kuuntelin heidän ideoitaan ja selvitin kunkin osan tekniset reunaehdot. Sovelluskehityksen AMK-tutkintoni ansiosta ymmärsin toteutuksen haasteet ja pystyin keskustelemaan niistä kehittäjien kanssa suoraan.",
