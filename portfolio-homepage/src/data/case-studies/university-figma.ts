@@ -102,9 +102,9 @@ export const universityFigma: CaseFigma = {
     heading: "Outcome",
     lead: "Faster answers, less pressure on staff channels",
     text: "These impacts were confirmed through user interviews and surveys carried out after launch.",
-    // The design's two result numbers are still placeholders; these match the case.
     results: [
-      { value: "1", label: "front page and one AI search for all services" },
+      { value: "32,600", label: "students as users (approx.)" },
+      { value: "5", label: "university web services connected to the AI search, so users find what they need more easily" },
       { value: "MVP", label: "launched as an MVP and improved after launch based on real usage" },
     ],
     impact: [
@@ -219,7 +219,8 @@ export const universityFigmaFi: CaseFigma = {
     lead: "Vastaukset löytyvät nopeammin ja henkilökunnan kanavat kuormittuvat vähemmän",
     text: "Nämä vaikutukset vahvistettiin julkaisun jälkeen tehdyillä käyttäjähaastatteluilla ja kyselyillä.",
     results: [
-      { value: "1", label: "yhteinen etusivu ja tekoälyhaku kaikkiin palveluihin" },
+      { value: "32\u00a0600", label: "opiskelijaa käyttäjinä (noin)" },
+      { value: "5", label: "yliopiston verkkopalvelua kytketty tekoälyhakuun, joten käyttäjät löytävät etsimänsä helpommin" },
       { value: "MVP", label: "julkaistu ensimmäisenä versiona ja kehitetty julkaisun jälkeen todellisen käytön perusteella" },
     ],
     impact: [
