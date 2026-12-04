@@ -261,7 +261,7 @@ export const environmentalFigmaFi: CaseFigma = {
       { value: "3", label: "vuotta pitkäaikaista yhteistyötä, 2020–2022" },
     ],
     impact: [
-      { title: "Työkalut rakennettu tutkijoiden työn ympärille", body: "Emme uudistaneet pelkästään vanhojen järjestelmien ulkoasua. Rakensimme useita niistä uudelleen sen mukaan, miten tutkijat nykyään työskentelevät: miten he yhdistävät kartta- ja taulukkodataa ja miten he lisäävät uusia tuloksia työn edetessä." },
+      { title: "Työkalut tutkijoiden työn ympärille", body: "Emme uudistaneet pelkästään vanhojen järjestelmien ulkoasua. Rakensimme useita niistä uudelleen sen mukaan, miten tutkijat nykyään työskentelevät: miten he yhdistävät kartta- ja taulukkodataa ja miten he lisäävät uusia tuloksia työn edetessä." },
       { title: "Datavisualisointi osaksi järjestelmää", body: "Näistä projekteista suurimmassa tutkijat olivat turvautuneet paljon Exceliin ymmärtääkseen dataansa. Rakensimme järjestelmään analytiikkanäkymät, joista kuviot ja poikkeamat huomaa nopeammin ilman, että dataa tarvitsee ensin viedä muualle." },
       { title: "Näytteiden seuranta helpompaa ja selkeämpää", body: "Parannetut käyttöliittymät helpottivat asiantuntijoiden arkityötä. Uusien näytteiden tallentaminen ja niiden muutosten seuraaminen ajan mittaan oli paljon yksinkertaisempaa kuin vanhoissa järjestelmissä." },
     ],

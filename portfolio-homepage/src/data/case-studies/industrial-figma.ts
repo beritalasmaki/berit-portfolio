@@ -217,34 +217,34 @@ export const industrialFigmaFi: CaseFigma = {
     phonePrefix: "ind",
   },
   glance: [
-    { label: "Ongelma", text: "Vaikealukuinen data ja hitaat käsityövaiheet jättivät asiakkaat epävarmoiksi siitä, kuinka paljon annostella ja tilata, ja yrityksen epävarmaksi siitä, miten myydä enemmän ja palvella heitä paremmin." },
-    { label: "Roolini", text: "Alustan ainoa suunnittelija. Jatkoin edellisen suunnittelijan työtä ja vastasin koko kokonaisuudesta." },
+    { label: "Ongelma", text: "Data oli vaikealukuista ja työvaiheet hitaita. Asiakkaat eivät tienneet, paljonko kemikaalia kannattaa annostella ja tilata, eikä yritys tiennyt, miten palvella heitä paremmin ja myydä enemmän." },
+    { label: "Roolini", text: "Alustan ainoa suunnittelija. Jatkoin edellisen suunnittelijan työtä ja vastasin koko alustasta." },
     { label: "Ratkaisut", text: "Visuaaliset kortit, viisivaiheinen laskentatyökalu, automaattinen tallennus, hälytysjärjestelmä ja Design System Figmassa." },
-    { label: "Tulos", text: "Nopeampi ja selkeämpi data, laskelmat, joita koko tiimi pystyy tekemään, ja ei enää kadonnutta työtä." },
+    { label: "Tulos", text: "Data on nopeampaa ja selkeämpää, laskelmia pystyy tekemään koko tiimi, eikä työ enää katoa." },
   ],
   situation: {
     heading: "Lähtötilanne",
     lead: "Asiakkaat eivät tienneet, kuinka paljon kemikaalia annostella ja tilata, eikä yritys nähnyt, mitä asiakkaat tarvitsivat.",
-    text: "Kemianteollisuuden yritys toimittaa kemikaaleja tehtaille ja seuraa niiden säiliöitä ja annostelulaitteita etänä. Data oli vaikealukuista ja sen ympärillä olevat prosessit hitaita ja käsityövaltaisia. Asiakkaat eivät voineet olla varmoja, kuinka paljon annostella tai tilata, joten kemikaaleja, aikaa ja rahaa meni hukkaan. Yritys puolestaan näki vähän siitä, mitä asiakkaat tarvitsivat, mikä vaikeutti sekä myyntiä että asiakkaiden palvelemista.",
+    text: "Kemianteollisuuden yritys toimittaa kemikaaleja tehtaille ja seuraa niiden säiliöitä ja annostelulaitteita etänä. Data oli vaikealukuista, ja sen ympärillä olevat prosessit olivat hitaita ja käsityövaltaisia. Asiakkaat eivät voineet olla varmoja annostelusta tai tilausmääristä, joten kemikaaleja, aikaa ja rahaa meni hukkaan. Yritys puolestaan tiesi vähän siitä, mitä asiakkaat tarvitsivat, ja se vaikeutti sekä myyntiä että palvelua.",
     rows: [
-      { title: "Annostelu ja tilaaminen olivat arvailua", body: "Epäselvä data tarkoitti, etteivät asiakkaat voineet olla varmoja annostelusta tai tilausmäärästä, joten kemikaaleja ja aikaa meni hukkaan ja kustannukset kasvoivat." },
-      { title: "Asiakkaiden tarpeet olivat vaikeasti nähtävissä", body: "Yritys näki vähän siitä, mitä asiakkaat tarvitsivat, mikä vaikeutti sekä myyntiä että asiakkaiden palvelemista." },
+      { title: "Annostelu ja tilaaminen olivat arvailua", body: "Epäselvän datan takia asiakkaat eivät voineet olla varmoja annostelusta tai tilausmäärästä. Kemikaalia ja aikaa meni hukkaan, ja kustannukset nousivat." },
+      { title: "Asiakkaiden tarpeet eivät näkyneet yritykselle", body: "Yritys tiesi vähän siitä, mitä asiakkaat tarvitsivat, ja se vaikeutti sekä myyntiä että asiakkaiden palvelemista." },
       { title: "Työ oli monimutkaista ja virheet kalliita", body: "Asiantuntijat tekivät vaativia laskelmia käsin, ja unohtunut tallennus tai katkennut yhteys saattoi hävittää heidän työnsä." },
     ],
   },
   vision: {
     heading: "Visio",
-    lead: "Asiakkaat näkevät prosessinsa selvästi, joten he toimivat varmoin mielin ja käyttävät vain sen, mitä tarvitsevat.",
+    lead: "Asiakkaat näkevät prosessinsa selvästi, toimivat varmoin mielin ja käyttävät vain sen, mitä tarvitsevat.",
     cards: [
-      { label: "Ydinongelma", text: "Asiakkaat eivät osanneet lukea dataansa niin hyvin, että olisivat voineet luottaa annostelu- tai tilauspäätökseen." },
-      { label: "Miltä sen pitäisi tuntua", text: "Selkeältä ja rauhalliselta. Tilanne näkyy yhdellä silmäyksellä ja seuraava askel on selvä." },
+      { label: "Ydinongelma", text: "Asiakkaat eivät osanneet lukea dataansa niin hyvin, että olisivat luottaneet annostelu- tai tilauspäätökseensä." },
+      { label: "Miltä sen pitäisi tuntua", text: "Selkeältä ja rauhalliselta. Tilanne näkyy yhdellä silmäyksellä, ja seuraava toimenpide on selvä." },
       { label: "Vaikutus käyttäjille", text: "Asiakkaat tietävät, kuinka paljon annostella ja tilata, asiantuntijat löytävät tarvitsemansa yhdellä silmäyksellä, eikä työ katoa." },
-      { label: "Vaikutus organisaatiolle", text: "Pienemmät kustannukset, kun kemikaalia menee vähemmän hukkaan ja rutiinityöhön kuluu vähemmän aikaa. Yritykselle vahvemmat myyntikeskustelut, selkeämpi näkymä asiakkaiden tarpeisiin ja parempi asiakastyytyväisyys." },
+      { label: "Vaikutus organisaatiolle", text: "Kustannukset pienenevät, kun kemikaalia menee vähemmän hukkaan ja rutiinityöhön kuluu vähemmän aikaa. Yritys ymmärtää asiakkaiden tarpeet paremmin, käy parempia myyntikeskusteluja ja saa tyytyväisempiä asiakkaita." },
     ],
   },
   progress: {
     heading: "Työn eteneminen",
-    lead: "Jatkoin edellisen suunnittelijan työtä ja työskentelin lyhyissä sykleissä asiantuntijoiden ja tehdastyöntekijöiden kanssa, jotka käyttävät työkalua joka päivä.",
+    lead: "Jatkoin edellisen suunnittelijan työtä ja työskentelin lyhyissä jaksoissa työkalua päivittäin käyttävien asiantuntijoiden ja tehdastyöntekijöiden kanssa.",
     info: [
       { label: "Tiimi", text: "Minä ainoana suunnittelijana, projektipäällikkö ja neljä kehittäjää" },
       { label: "Menetelmät", text: "Yhteissuunnittelu asiantuntijoiden kanssa, haastattelut, käytettävyystestaus, esitutkimus" },
@@ -252,11 +252,11 @@ export const industrialFigmaFi: CaseFigma = {
     steps: [
       {
         title: "1. Haastattelut: mitä eri käyttäjät tarvitsevat",
-        text: "Haastattelin asiakkaita, kenttähuollon asiantuntijoita ja myyjiä eri puolilla Eurooppaa ja Yhdysvalloissa. Muutama haastattelu riitti näyttämään, mikä haittasi eniten: unohtuneen tallennuksen takia katoava työ sekä widgetit, joita oli vaikea selata ja vertailla.",
+        text: "Haastattelin asiakkaita, kenttähuollon asiantuntijoita ja myyjiä eri puolilla Eurooppaa ja Yhdysvalloissa. Jo muutama haastattelu paljasti suurimmat ongelmat: tallentamatta jäänyt työ katosi, ja widgettejä oli vaikea selata ja vertailla.",
       },
       {
         title: "2. Selkeämpi dashboard",
-        text: "Dashboardin paneelit muuttuivat visuaalisiksi korteiksi, ja jokaisesta widgetistä näkyy esikatselu ennen lisäämistä. Vanha lista jäi korttien rinnalle, joten käyttäjät pystyivät siirtymään omaan tahtiinsa, ja siirtyivätkin.",
+        text: "Dashboardin paneelit muuttuivat visuaalisiksi korteiksi, ja jokaisesta widgetistä näkee esikatselun ennen lisäämistä. Vanha lista jäi korttien rinnalle, joten käyttäjät saattoivat siirtyä omaan tahtiinsa. He myös siirtyivät.",
         compare: {
           before: img("kem-widgets-before.png", 1800, 1386, { alt: "Ennen: Edit dashboard -paneelissa widgetit näkyvät vain sinisinä nimipalkkeina", caption: "Ennen: widgetit pelkkänä listana" }),
           after: img("ind-dash-cards.webp", 2880, 2240, { alt: "Jälkeen: widgetit visuaalisina kortteina esikatselukuvineen, ja listanäkymä yhä käytössä", caption: "Jälkeen: dashboard visuaalisina kortteina" }),
@@ -269,7 +269,7 @@ export const industrialFigmaFi: CaseFigma = {
       },
       {
         title: "3. Laskentatyökalu yhdessä asiantuntijan kanssa",
-        text: "Laskenta-asiantuntija teki annostelulaskelmat Excelissä. Suunnittelimme yhdessä viisivaiheisen työkalun, johon voi kirjoittaa oman kaavan niitä poikkeuksia varten, joita vakiovaiheet eivät kata.",
+        text: "Laskenta-asiantuntija teki annostelulaskelmat Excelissä. Suunnittelimme yhdessä viisivaiheisen työkalun, johon voi kirjoittaa oman kaavan tapauksiin, joita vakiovaiheet eivät kata.",
         figures: [
           {
             images: [
@@ -284,7 +284,7 @@ export const industrialFigmaFi: CaseFigma = {
       },
       {
         title: "4. Automaattinen tallennus",
-        text: "Työ katosi, kun tallennus unohtui tai yhteys katkesi, erityisesti etätehtailla. Automaattinen tallennus on kytkin, joten ne, jotka haluavat kokeilla muutoksia ensin, voivat yhä tallentaa käsin.",
+        text: "Työ katosi, kun tallennus unohtui tai yhteys katkesi, erityisesti etätehtailla. Automaattisen tallennuksen voi kytkeä pois päältä, jolloin muutoksia voi kokeilla ensin ja tallentaa vasta sitten käsin.",
         figures: [
           {
             images: [
@@ -298,7 +298,7 @@ export const industrialFigmaFi: CaseFigma = {
       },
       {
         title: "5. Hälytysjärjestelmä sivuprojektina",
-        text: "Erillinen projekti säiliöiden pinnoille ja vikatilanteille: työpöytäsovellus ja kosketusnäytön versio tehtaille. Jokaisella tilalla on värin lisäksi tekstimerkintä, ja tehtaan näyttö on tehty sormella käytettäväksi.",
+        text: "Erillinen projekti säiliöiden pinnoille ja vikatilanteille: työpöytäsovellus ja kosketusnäytöllinen versio tehtaille. Jokaisella tilalla on värin lisäksi tekstimerkintä, ja tehtaan näyttö on suunniteltu sormella käytettäväksi.",
         figures: [
           {
             images: [
@@ -312,7 +312,7 @@ export const industrialFigmaFi: CaseFigma = {
       },
       {
         title: "6. Valmis alusta",
-        text: "Kaikki tässä esitelty julkaistiin, sekä työpöydälle että mobiiliin.",
+        text: "Kaikki tässä esitelty julkaistiin sekä työpöytä- että mobiiliversiona.",
         figures: [
           {
             images: [
@@ -328,10 +328,10 @@ export const industrialFigmaFi: CaseFigma = {
   },
   toolShift: {
     heading: "Design System",
-    lead: "Design System, jonka päälle koko tiimi pystyi rakentamaan",
+    lead: "Design System, jonka varaan koko tiimi pystyi rakentamaan",
     paragraphs: [
-      "Työ eli kolmessa työkalussa: Sketch suunnitteluun, Abstract versioihin ja InVision klikattaviin prototyyppeihin. Jokainen muutos piti tehdä kolme kertaa. Kehittäjät rakensivat omia ratkaisujaan, joita suunnitelmat eivät koskaan näyttäneet, ja valmiiden osien kirjasto oli sotkuinen käyttää.",
-      "Ehdotin siirtymistä Figmaan, jossa yksi työkalu korvasi kolme maksullista. Automaattinen tuonti rikkoi komponentit, joten rakensin ne uudelleen ja järjestin komponentit ja tokenit omiin selkeisiin kansioihinsa. Suunnittelijat ja kehittäjät työskentelivät vihdoin samassa paikassa, ja luovutus nopeutui.",
+      "Työ jakautui kolmeen työkaluun: Sketch suunnitteluun, Abstract versioihin ja InVision klikattaviin prototyyppeihin. Jokainen muutos piti tehdä kolme kertaa. Kehittäjät rakensivat omia ratkaisujaan, joita suunnitelmissa ei koskaan näkynyt, ja valmiiden osien kirjasto oli sekava.",
+      "Ehdotin siirtymistä Figmaan, jossa yksi työkalu korvasi kolme maksullista. Automaattinen tuonti rikkoi komponentit, joten rakensin ne uudelleen ja jaoin komponentit ja tokenit selkeisiin kansioihin. Suunnittelijat ja kehittäjät työskentelivät vihdoin samassa paikassa, ja suunnitelmien siirto kehitykseen nopeutui.",
     ],
     label: "Jokainen muutos kolme kertaa",
     from: ["Sketch", "Abstract", "InVision"],
@@ -340,28 +340,28 @@ export const industrialFigmaFi: CaseFigma = {
   outcome: {
     heading: "Tulos",
     lead: "Vähemmän käsityötä, enemmän luottamusta työkaluun",
-    text: "Kun annostelu on juuri oikea, kemikaalia kuluu vähemmän ja kustannukset laskevat. Oikea määrä löytyy, kun prosessia seurataan luotettavan datan avulla, ja asiakkaat ja asiantuntijat tekivät nämä päätökset juuri niissä näkymissä, jotka suunnittelin.",
+    text: "Kun annostelu on juuri oikea, kemikaalia kuluu vähemmän ja kustannukset laskevat. Oikean määrän löytää seuraamalla prosessia luotettavan datan avulla, ja asiakkaat ja asiantuntijat tekivät nämä päätökset niissä näkymissä, jotka suunnittelin.",
     results: [
       { work: "Laskentatyökalu", enabled: "Asiantuntija laski oikean kemikaalimäärän vaihe vaiheelta", value: "55 %", label: "vähemmän kemikaalia: alle puolet entisestä" },
       { work: "Laskentatyökalu", enabled: "Kemikaalia annosteltiin vain sen verran kuin tarvittiin", value: "15 %", label: "vähemmän kemikaalia samaan puhdistustulokseen" },
       { work: "Dashboardit ja raportit", enabled: "Prosessin näki ympäri vuorokauden, joten käsin annostelusta voitiin luopua", value: "19 %", label: "vähemmän kemikaalia: lähes viidennes jäi tarpeettomaksi" },
     ],
     quote: "Nyt tiedämme, mitä tapahtuu ympäri vuorokauden. Dashboardit ovat hyviä ja raportit tarkkoja.",
-    quoteSource: "Puhdistamon prosessiasiantuntija, annostelun siirtymisestä käsin tehtävästä automaattiseksi",
+    quoteSource: "Puhdistamon prosessiasiantuntija, kun annostelu siirtyi käsin tehtävästä automaattiseksi",
     impact: [
-      { title: "Data selkeänä yhdellä silmäyksellä", body: "Asiantuntijoiden ei enää tarvinnut kahlata pitkiä tekstilistoja. Tiedon, jonka hahmottaminen vaati ennen selaamista, ymmärsi nyt sekunneissa." },
-      { title: "Laskentoja useammalle", body: "Laskentaikkuna vie läpi vaihe vaiheelta, joten laskentoja pystyi ajamaan useampi kuin tiimin kokeneimmat." },
-      { title: "Vähemmän menetettyä työtä", body: "Automaattinen tallennus poisti arkisen ärsytyksen: unohtuneen tallennuksen tai katkenneen yhteyden." },
-      { title: "Yksi työkalu koko tiimille", body: "Kun suunnittelijat ja kehittäjät käyttivät samaa työkalua, luovutus nopeutui ja päivittäinen työ sujui paremmin." },
+      { title: "Data selkeänä yhdellä silmäyksellä", body: "Asiantuntijoiden ei enää tarvinnut kahlata pitkiä tekstilistoja. Tiedon, jonka hahmottaminen vei ennen aikaa, ymmärtää nyt sekunneissa." },
+      { title: "Laskelmat useammalle", body: "Laskentatyökalu opastaa vaihe vaiheelta, joten laskelmia pystyy tekemään muutkin kuin tiimin kokeneimmat." },
+      { title: "Vähemmän menetettyä työtä", body: "Automaattinen tallennus poisti arkisen harmin, jonka unohtunut tallennus tai katkennut yhteys aiheutti." },
+      { title: "Yksi työkalu koko tiimille", body: "Kun suunnittelijat ja kehittäjät käyttivät samaa työkalua, suunnitelmien siirto kehitykseen nopeutui ja päivittäinen työ sujui paremmin." },
     ],
   },
   learnings: {
     heading: "Opit",
     items: [
-      { title: "Mittarit, jotka kytkeytyvät liiketoiminnan lukuihin", body: "Haastattelut kertoivat, mitä korjata, mutta eivät sitä, kuinka paljon muutos auttoi. Kytkisin suunnittelutyön yrityksen olemassa oleviin KPI-mittareihin ja seuraisin muutamaa kevyttä mittaria suoraan järjestelmästä." },
-      { title: "Prosessin dokumentointi", body: "Vanhoista näkymistä minulla on kuvia, mutta luonnoksia ja työpajakuvia ei ole tallessa. Luonnokset ja työpajat näyttävät, miten ratkaisuihin päädyttiin, joten nykyään tallennan prosessin alusta asti." },
-      { title: "Toimivat prototyypit", body: "Staattisia kuvia ei voi kokeilla. Tekoälytyökaluilla rakennettu toimiva prototyyppi antaisi asiantuntijan testata laskentatyökalua oikealla datalla jo ennen kehitystä." },
-      { title: "Design Systemille tarvitaan omistaja", body: "Storybook-kirjasto oli olemassa, mutta sovittua prosessia ei ollut. Sopisin heti alussa, kuka päättää uusista komponenteista, miten ne dokumentoidaan ja miten Figma ja Storybook pysyvät samassa tahdissa." },
+      { title: "Mittarit liiketoiminnan lukuihin sidottuina", body: "Haastattelut kertoivat, mitä pitää korjata, mutta eivät sitä, kuinka paljon muutos auttoi. Sitoisin suunnittelutyön yrityksen olemassa oleviin KPI-mittareihin ja seuraisin muutamaa kevyttä mittaria suoraan järjestelmästä." },
+      { title: "Prosessin dokumentointi", body: "Vanhoista näkymistä minulla on kuvia, mutta luonnoksia ja työpajojen kuvia ei ole tallessa. Ne näyttäisivät, miten ratkaisuihin päädyttiin, joten nykyään tallennan prosessin alusta asti." },
+      { title: "Toimivat prototyypit", body: "Staattisia kuvia ei voi kokeilla. Tekoälytyökaluilla tehty toimiva prototyyppi antaisi asiantuntijan testata laskentatyökalua oikealla datalla jo ennen toteutusta." },
+      { title: "Design Systemille tarvitaan omistaja", body: "Storybook-kirjasto oli olemassa, mutta sovittua prosessia ei ollut. Sopisin heti alussa, kuka päättää uusista komponenteista, miten ne dokumentoidaan ja miten Figma ja Storybook pidetään ajan tasalla keskenään." },
     ],
   },
 };

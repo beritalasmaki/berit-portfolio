@@ -246,9 +246,9 @@ export const educationFigma: CaseFigma = {
 // TODO(review): Finnish copy written from the Figma meaning, not translated.
 export const educationFigmaFi: CaseFigma = {
   nextSlug: "environmental-data-tool",
-  lead: "Kasvoin kolmessa vuodessa UX- ja tuotesuunnittelijasta johtavaksi suunnittelijaksi ja tein usean tiimin ja toimittajan rakentamasta koulujärjestelmästä yhden yhtenäisen tuotteen.",
+  lead: "Aloitin UX- ja tuotesuunnittelijana ja opin kolmessa vuodessa ottamaan kokonaisvastuun suunnittelusta. Tavoitteena oli, että usean tiimin ja toimittajan rakentama koulujärjestelmä toimii yhtenä tuotteena.",
   meta: [
-    { label: "Rooli", lines: ["UX- ja tuotesuunnittelija,", "myöhemmin johtava suunnittelija", "2021–2024"] },
+    { label: "Rooli", lines: ["UX- ja tuotesuunnittelija,", "myöhemmin vastuussa suunnittelun kokonaisuudesta", "2021–2024"] },
     { label: "Vastuualueeni", lines: ["Visuaalinen suunnittelu ja Design Systemin UI Kit", "Käyttäjätutkimus", "Saavutettavuus"] },
     { label: "Ala", lines: ["Julkinen koulutus", "Kunnat", "Koulut"] },
     { label: "Sovellus", lines: ["Monimutkaiset työnkulut", "Oppilas- ja henkilöstötiedot", "Viestintä", "Koulupäivän työkalut"] },
@@ -259,41 +259,41 @@ export const educationFigmaFi: CaseFigma = {
     caption: "",
   }),
   glance: [
-    { label: "Ongelma", text: "Vanhat koulujärjestelmät olivat hankalia käyttää, ja seitsemän kuntaa tarvitsi useiden erillisten palvelujen tilalle yhden." },
-    { label: "Ratkaisut", text: "Yhdessä suunnitellut työnkulut, yksi UI Kit kolmelle tiimille ja usealle toimittajalle sekä mobiilikokemus, joka toimii." },
-    { label: "Tulos", text: "Pilottikäyttäjät kuvasivat palvelua helppokäyttöiseksi, loogiseksi ja moderniksi. Käytössä viidessä kunnassa kevään 2026 alusta." },
+    { label: "Ongelma", text: "Vanhat koulujärjestelmät olivat hankalia käyttää. Seitsemän kuntaa halusi usean erillisen palvelun tilalle yhden." },
+    { label: "Ratkaisut", text: "Työnkulut suunniteltiin yhdessä käyttäjien kanssa, kaikki tiimit ja toimittajat käyttivät samaa UI Kitiä, ja palvelu toimii myös puhelimella." },
+    { label: "Tulos", text: "Pilottikäyttäjien mielestä palvelu oli helppokäyttöinen, looginen ja moderni. Syksyllä 2026 käytössä viidessä kunnassa." },
   ],
   situation: {
     heading: "Lähtötilanne",
-    lead: "Kunnat tarvitsivat usean vanhentuneen järjestelmän tilalle yhden koulujärjestelmän, ja monen tekijän työstä piti syntyä yhtenäinen tuote.",
-    text: "Vanhat opetuksen ja hallinnon järjestelmät olivat hankalia käyttää ja kalliita ylläpitää, ja niiden mobiilisovellukset turhauttivat huoltajia ja oppilaita. Korvaavaa palvelua rakensi nyt useampi kehitystiimi ja ulkopuolinen toimittaja kahteen erilaiseen kouluympäristöön.",
+    lead: "Kunnat tarvitsivat usean vanhentuneen järjestelmän tilalle yhden koulujärjestelmän, ja monen tekijän työstä piti tulla yhtenäinen tuote.",
+    text: "Vanhat opetuksen ja hallinnon järjestelmät olivat hankalia käyttää ja kalliita ylläpitää, ja niiden mobiilisovellukset ärsyttivät huoltajia ja oppilaita. Uutta palvelua rakensi useampi kehitystiimi ja ulkopuolinen toimittaja, ja sen piti sopia sekä peruskoulun että lukion tarpeisiin.",
     rows: [
       { title: "Vanhat järjestelmät olivat hankalia käyttää", body: "Monimutkaiset näkymät ja sekavat mobiilisovellukset hidastivat opettajien, hallintohenkilöstön, huoltajien ja oppilaiden arkea." },
       { title: "Monta tekijää, yksi tuote", body: "Useat kehitystiimit ja ulkopuoliset toimittajat rakensivat eri osia samaan aikaan, ja kokonaisuuden piti silti näyttää ja toimia yhtenä tuotteena." },
-      { title: "Kaksi koulumaailmaa yhteen", body: "Peruskoulun ja lukion prosessit ja vaatimukset poikkeavat toisistaan, ja molempien piti toimia samassa alustassa." },
+      { title: "Peruskoulu ja lukio samalle alustalle", body: "Peruskoulun ja lukion prosessit ja vaatimukset poikkeavat toisistaan, mutta molempien piti toimia samalla alustalla." },
     ],
   },
   vision: {
     heading: "Visio",
-    lead: "Koulun arjessa kaikki pääsevät tekemään päivän työnsä helposti, ja kunnat käyttävät yhteistä järjestelmää.",
+    lead: "Koulun arjessa kaikki hoitavat asiansa helposti, ja kunnat käyttävät yhteistä järjestelmää.",
     cards: [
-      { label: "Ydinongelma", text: "Jokaisella kunnalla oli oma vanhentunut järjestelmänsä, joten koulutyö oli käyttäjille sekavaa ja ylläpito kallista." },
-      { label: "Miltä sen pitäisi tuntua", text: "Loogiselta ja yhdenmukaiselta. Missä kohtaa järjestelmää ollaankin, asiat ovat siellä, mistä niitä osaa hakea, millä laitteella tahansa." },
+      { label: "Ydinongelma", text: "Jokaisella kunnalla oli oma vanhentunut järjestelmänsä. Käyttäjille työ oli sekavaa ja ylläpito kallista." },
+      { label: "Miltä sen pitäisi tuntua", text: "Loogiselta ja yhdenmukaiselta. Asiat löytyvät samasta paikasta järjestelmän osasta ja laitteesta riippumatta." },
       { label: "Vaikutus käyttäjille", text: "Opettajat, henkilöstö, huoltajat ja oppilaat löytävät tarvitsemansa nopeasti sekä tietokoneella että puhelimella." },
-      { label: "Vaikutus kunnille", text: "Kunnat käyttävät yhtä alustaa sen sijaan, että kukin hankkisi ja ylläpitäisi omansa. Tietoturva hoidetaan yhdessä paikassa, eivätkä toimittajat tee samoja osia kahteen kertaan." },
+      { label: "Vaikutus kunnille", text: "Kunnat käyttävät yhtä alustaa, eikä jokaisen tarvitse hankkia ja ylläpitää omaansa. Tietoturva hoidetaan yhdessä paikassa, eivätkä toimittajat tee samoja osia kahteen kertaan." },
     ],
   },
   progress: {
     heading: "Työn eteneminen",
-    lead: "Tulin mukaan kartoitusvaiheeseen kahden muun suunnittelijan kanssa ja työskentelin kolmessa tiimissä, joilla jokaisella oli oma tuoteomistaja ja omat kehittäjät.",
+    lead: "Tulin mukaan kartoitusvaiheeseen kahden muun suunnittelijan kanssa. Työskentelin kolmessa tiimissä, joilla jokaisella oli oma tuoteomistaja ja omat kehittäjät.",
     info: [
       { label: "Tiimi", text: "Kolme tiimiä, joilla kullakin oli tuoteomistaja ja kehittäjät. Rinnallani työskenteli palvelumuotoilija ja toinen suunnittelija." },
-      { label: "Menetelmät", text: "Yhteissuunnittelutyöpajat, käyttäjähaastattelut, matkakartoitus sekä käytettävyys- ja hyväksymistestaus" },
+      { label: "Menetelmät", text: "Yhteissuunnittelun työpajat, käyttäjähaastattelut, käyttäjäpolkujen kartoitus sekä käytettävyys- ja hyväksymistestaus" },
     ],
     steps: [
       {
-        title: "1. Työpajat ennen näkymiä",
-        text: "Työpajoissa edettiin kolmessa vaiheessa: kartoitettiin nykyiset ongelmakohdat, määriteltiin ihannetilanne ja suunniteltiin tulevat konseptit yhdessä. Mukana oli aina edustajia jokaisesta kunnasta.",
+        title: "1. Työpajat ennen suunnittelua",
+        text: "Työpajoissa edettiin kolmessa vaiheessa: ensin kartoitettiin nykyiset ongelmat, sitten määriteltiin tavoitetila ja lopuksi suunniteltiin uudet konseptit yhdessä. Mukana oli aina edustajia jokaisesta kunnasta.",
         figures: [
           {
             images: [
@@ -306,8 +306,8 @@ export const educationFigmaFi: CaseFigma = {
         ],
       },
       {
-        title: "2. Prosessit kuvattiin ennen näkymiä",
-        text: "Sääntömme oli, että jos prosessia ei saa piirrettyä, se ei ole vielä selvä. Oppilaaksioton parissa tein yhteistyötä suoraan koulujen opintosihteerien kanssa, kunnes käyttäjien tarpeet ja järjestelmän vaatimukset sopivat yhteen.",
+        title: "2. Prosessit piirrettiin ensin",
+        text: "Ajattelimme, että jos prosessia ei saa piirrettyä, se ei ole vielä selvä. Oppilaaksioton parissa tein yhteistyötä suoraan koulujen opintosihteerien kanssa, kunnes käyttäjien tarpeet ja järjestelmän vaatimukset sopivat yhteen.",
         figures: [
           {
             images: [
@@ -320,10 +320,10 @@ export const educationFigmaFi: CaseFigma = {
       },
       {
         title: "3. Yksi UI Kit kaikille palveluille",
-        text: "Opetuksen, hallinnon ja huoltajien palvelut jakavat saman ilmeen. Uudelleenkäytettävät komponentit pitivät kolme tiimiä ja useat toimittajat samalla linjalla, ja perustelin päätökset kehittäjille säännöllisesti.",
+        text: "Opetuksen, hallinnon ja huoltajien palvelut ovat samannäköisiä. Yhteiset komponentit pitivät kolme tiimiä ja useat toimittajat samalla linjalla, ja perustelin päätökset kehittäjille säännöllisesti.",
         modes: [
-          { label: "Katselutila", tone: "view", text: "Vain luku. Oletustila, kun opiskelija saapuu. Valitse Muokkaa valintoja, kun haluat vaihtaa kursseja ilmoittautumisen ollessa auki." },
-          { label: "Muokkaustila", tone: "edit", text: "Ilmoittautuminen on auki. Valitse kurssit ruudukosta ja tallenna valinnat tai peruuta, jolloin kaikki jää ennalleen." },
+          { label: "Katselutila", tone: "view", text: "Oletustila, kun opiskelija avaa näkymän. Kun ilmoittautuminen on auki, Muokkaa valintoja -painikkeella voi vaihtaa kursseja." },
+          { label: "Muokkaustila", tone: "edit", text: "Kurssit valitaan ruudukosta. Valinnat tallennetaan tai peruutetaan, jolloin kaikki jää ennalleen." },
         ],
         figures: [
           {
@@ -341,8 +341,8 @@ export const educationFigmaFi: CaseFigma = {
         ],
       },
       {
-        title: "4. Mobiilikokemus, joka toimii",
-        text: "Mobiilinäkymät käyttävät samaa rakennetta ja samoja komponentteja kuin työpöytä, joten asiat ovat siellä, mistä niitä osaa hakea, millä ruudulla tahansa.",
+        title: "4. Toimiva mobiilikäyttö",
+        text: "Puhelimessa on sama rakenne ja samat komponentit kuin tietokoneella, joten asiat löytyvät samasta paikasta laitteesta riippumatta.",
         figures: [
           {
             images: [
@@ -356,11 +356,11 @@ export const educationFigmaFi: CaseFigma = {
       },
       {
         title: "5. Testaus ja jatkokehitys",
-        text: "Testasin näkymiä käyttäjillä, kehitin niitä löydösten pohjalta ja testasin uudelleen ennen kehitystä. Ulkopuolinen kumppani teki kaksi saavutettavuusauditointia, joissa käytiin läpi käyttäjäpolut ja tekninen toteutus.",
+        text: "Testasin näkymiä käyttäjillä, paransin niitä havaintojen perusteella ja testasin uudelleen ennen toteutusta. Ulkopuolinen kumppani teki kaksi saavutettavuusauditointia, joissa tarkistettiin käyttäjäpolut ja tekninen toteutus.",
       },
       {
         title: "6. Julkaisu",
-        text: "Palvelu otettiin käyttöön viidessä kunnassa kevään 2026 alusta, ja laajempi käyttöönotto kouluissa alkoi syksyllä.",
+        text: "Palvelu otettiin käyttöön viidessä kunnassa syksyllä 2026.",
         figures: [
           {
             images: [img("edu-fig-daily.png", 1800, 1011, { alt: "Opettajan päivänäkymä: päivän lukujärjestys, päivän tapahtumat ja pikalinkit", caption: "Opettajan päivänäkymä" })],
@@ -372,29 +372,29 @@ export const educationFigmaFi: CaseFigma = {
   },
   designSystem: {
     heading: "Design System",
-    lead: "Yksi UI Kit, jota tiimit käyttävät uudelleen sen sijaan, että rakentaisivat omansa",
+    lead: "Kaikki tiimit käyttivät samaa UI Kitiä",
     paragraphs: [
-      "Suunnittelijoita oli yhdestä kolmeen ja tiimejä monta, joten en ehtinyt käydä jokaista näkymää läpi. Rakensin siksi UI Kitin tyhjästä: yhteisen visuaalisen linjan ja uudelleenkäytettävät komponentit, joita käyttivät kaikki kolme tiimiä ja useat toimittajat.",
-      "Komponentit rakennettiin Chakra-kirjaston päälle ja julkaistiin Storybookissa, jotta kehittäjät löysivät valmiin komponentin eivätkä koodanneet samaa uudestaan. Perustelin jokaisen päätöksen kehittäjille säännöllisissä tapaamisissa ja tein uudelleenkäytöstä oletuksen.",
+      "Tiimejä oli monta, joten en ehtinyt käydä läpi jokaista yksityiskohtaa. Rakensin siksi UI Kitin tyhjästä: yhteisen visuaalisen linjan ja valmiit komponentit, joita käyttivät kaikki kolme tiimiä ja useat toimittajat.",
+      "Komponentit toteutettiin Chakra-kirjaston päälle ja julkaistiin Storybookissa, jotta kehittäjät löysivät valmiin komponentin eivätkä koodanneet samaa uudelleen. Perustelin päätökset kehittäjille säännöllisissä tapaamisissa, ja valmiin komponentin käyttämisestä tuli ensisijainen tapa.",
     ],
     flowLabel: "Komponentin matka Figmasta tuotantoon",
     flow: [
-      { title: "Suunnittelu", body: "Suunnitellaan kerran Figman UI Kitissä ja jäsennetään atomeiksi, molekyyleiksi ja organismeiksi." },
+      { title: "Suunnittelu", body: "Komponentti suunnitellaan kerran Figman UI Kitissä. Pienistä osista, atomeista, kootaan isompia kokonaisuuksia: molekyylejä ja organismeja." },
       { title: "Toteutus", body: "Kehittäjät toteuttavat komponentin Chakra-kirjaston päälle." },
-      { title: "Julkaisu", body: "Dokumentoidaan Storybookiin, josta kehittäjät etsivät komponentit." },
-      { title: "Uudelleenkäyttö", body: "Seuraava tiimi löytää komponentin sieltä ja käyttää sitä sen sijaan, että rakentaisi uuden." },
+      { title: "Julkaisu", body: "Komponentti dokumentoidaan Storybookiin, josta kehittäjät löytävät sen." },
+      { title: "Käyttö muissa tiimeissä", body: "Muut tiimit löytävät komponentin Storybookista ja käyttävät sitä sellaisenaan, joten uutta ei tarvitse rakentaa." },
     ],
-    loop: "Uudelleenkäyttökierto: mitä enemmän luettelossa on, sitä vähemmän kukin tiimi rakentaa itse.",
+    loop: "Mitä enemmän valmiita komponentteja kirjastossa on, sitä vähemmän jokaisen tiimin tarvitsee rakentaa itse.",
     atomic: {
-      label: "Atomic design · piirretty uudelleen oppilaan tietokortista",
-      intro: "Atomic Design antoi UI Kitille yhteisen sanaston. Pienet osat määritellään kerran, yhdistetään isommiksi kokonaisuuksiksi ja nimetään samoin suunnittelussa ja koodissa.",
+      label: "Atomic Design · esimerkkinä oppilaan tietokortti",
+      intro: "Atomic Design antoi UI Kitille yhteiset käsitteet. Pienet osat määritellään kerran, niistä kootaan isompia kokonaisuuksia, ja kaikki nimetään samoin suunnittelussa ja koodissa.",
       inPractice: "Käytännössä",
       levels: [
-        { tag: "Atomit", blurb: "Pienimmät rakennuspalikat.", practice: "Jokainen atomi määritellään kerran tiloineen ja kokoineen, joten se rakennetaan vain kerran ja käytetään uudelleen." },
-        { tag: "Molekyyli", blurb: "Atomit toimivat yhdessä.", practice: "Nimiö ja tekstikenttä yhdistetään kerran, joten välit, tasaus ja vain luku -tila ovat samat jokaisessa kortissa ja lomakkeessa." },
+        { tag: "Atomit", blurb: "Pienimmät rakennuspalikat.", practice: "Jokainen atomi, esimerkiksi painike, määritellään kerran tiloineen ja kokoineen. Sitä käytetään sellaisenaan kaikkialla." },
+        { tag: "Molekyyli", blurb: "Atomit toimivat yhdessä.", practice: "Nimiö ja tekstikenttä yhdistetään kerran, joten välit, tasaus ja vain luettava tila ovat samat jokaisessa kortissa ja lomakkeessa." },
         { tag: "Organismi", blurb: "Kokonainen osa käyttöliittymää.", practice: "Tällaiset kortit kootaan molekyyleistä, joten uusi näkymä lähtee valmiista osista eikä tyhjästä." },
       ],
-      next: "Seuraava taso: organismit sijoitetaan sivupohjiin ja valmiisiin sivuihin oikealla sisällöllä, jolloin osia testataan kokonaisina näkyminä.",
+      next: "Seuraavaksi organismit sijoitetaan sivupohjiin ja valmiisiin sivuihin oikealla sisällöllä, jolloin niitä voi testata kokonaisina näkyminä.",
       sample: {
         label: "Nimiö",
         lastName: "Sukunimi",
@@ -425,49 +425,49 @@ export const educationFigmaFi: CaseFigma = {
   },
   accessibility: {
     heading: "Saavutettavuus",
-    lead: "Saavutettavuus suunniteltiin mukaan alusta asti, eikä sitä tarkistettu vasta lopuksi",
+    lead: "Saavutettavuus oli mukana alusta asti eikä vasta viimeisenä tarkistuksena",
     paragraphs: [
-      "Aihe nousi esiin työpajoissa, se rakennettiin UI Kitiin ja kirjattiin kehittäjien tikettien vaatimuksiin. Jokainen näkymä suunniteltiin niin, että mahdollisimman moni ymmärtää, tavoittaa ja pystyy käyttämään sitä.",
-      "Nämä periaatteet ohjasivat työtä, ja tulos tarkistettiin saavutettavuusauditoinnissa.",
+      "Saavutettavuus tuli esiin jo työpajoissa, sisällytettiin UI Kitiin ja kirjattiin kehittäjien tikettien vaatimuksiin. Jokainen näkymä suunniteltiin niin, että mahdollisimman moni voi ymmärtää ja käyttää sitä.",
+      "Työtä ohjasivat nämä periaatteet. Lopputulos tarkistettiin saavutettavuusauditoinnissa.",
     ],
     principles: [
       { icon: "contrast", title: "Värikontrasti", body: "Tekstien ja käyttöliittymän värit täyttävät kontrastivaatimukset, joten sisältö pysyy luettavana erilaisessa valossa ja heikkonäköisille." },
       { icon: "info", title: "Selkeät ohjeet ja tekstit", body: "Selkeää kieltä, lyhyitä ohjeita ja ymmärrettäviä viestejä. Käyttäjä tietää, mitä häneltä odotetaan ja mitä seuraavaksi tapahtuu." },
-      { icon: "compass", title: "Helppo navigointi", body: "Sama rakenne joka näkymässä, looginen järjestys ja selkeä tie takaisin. Asiat ovat siellä, mistä niitä osaa hakea." },
+      { icon: "compass", title: "Helppo navigointi", body: "Sama rakenne jokaisessa näkymässä, looginen järjestys ja selkeä paluutie. Asiat löytyvät sieltä, mistä niitä osaa etsiä." },
       { icon: "eye", title: "Selkeä käyttöliittymä", body: "Ei mitään turhaa. Jokainen näkymä näyttää tehtävän vaatiman eikä enempää, jotta keskittyminen säilyy." },
-      { icon: "type", title: "Luettava typografia ja kieli", body: "Saavutettavat kirjasimet, selkeä kieli ja riittävän suuret fonttikoot kaikilla laitteilla." },
-      { icon: "pencil", title: "Katselu ja muokkaus erillään", body: "Kaksi tilaa näyttävät selvästi erilaisilta. Muokatessa navigointi on lukittu ja tila nimetty, joten kukaan ei poistu vahingossa." },
+      { icon: "type", title: "Luettava typografia ja kieli", body: "Hyvin luettavat kirjasimet, selkeä kieli ja riittävän suuri tekstikoko kaikilla laitteilla." },
+      { icon: "pencil", title: "Katselu ja muokkaus erillään", body: "Kaksi tilaa näyttävät selvästi erilaisilta. Muokatessa valikko on lukittu ja tila on nimetty, joten sivulta ei poistu vahingossa." },
       { icon: "person", title: "Toimii ruudunlukijalla", body: "Otsikot, nimiöt ja looginen järjestys auttavat liikkumaan sivulla näkemättä sitä. Tekninen saavutettavuus suunniteltiin kehittäjien kanssa." },
-      { icon: "clipboard", title: "Vaatimukset tiketeissä", body: "Saavutettavuusvaatimukset kirjattiin kehittäjien tiketteihin, joten ne rakennettiin mukaan eikä jätetty myöhemmäksi." },
+      { icon: "clipboard", title: "Vaatimukset tiketeissä", body: "Saavutettavuusvaatimukset kirjattiin kehittäjien tiketteihin, joten ne toteutettiin alusta asti eikä jätetty myöhemmäksi." },
     ],
     resultLabel: "Tulos",
     result: "Saavutettavuusauditoinnissa visuaalinen suunnittelu täytti WCAG 2.2 -ohjeiston (Web Content Accessibility Guidelines 2.2) tason AA.",
   },
   outcome: {
     heading: "Tulos",
-    lead: "Yksi palvelu, jonka opettajat, huoltajat ja oppilaat kokevat helpoksi käyttää",
-    text: "Pilotin palaute oli myönteistä: opettajat ja hallintohenkilöstö kehuivat alustan loogisuutta ja kertoivat löytävänsä tarvitsemansa nopeasti. Palvelu otettiin käyttöön viidessä kunnassa kevään 2026 alusta, ja laajempi käyttöönotto kouluissa alkoi syksyllä.",
+    lead: "Yksi palvelu, jota opettajien, huoltajien ja oppilaiden on helppo käyttää",
+    text: "Pilotin palaute oli myönteistä: opettajat ja hallintohenkilöstö kehuivat alustan loogisuutta ja kertoivat löytävänsä tarvitsemansa nopeasti. Palvelu otettiin käyttöön viidessä kunnassa syksyllä 2026.",
     results: [
       { value: "4", label: "tiimiä ja useita toimittajia työskenteli saman UI Kitin parissa" },
-      { value: "5", label: "kuntaa käytössä kevään 2026 alusta" },
+      { value: "5", label: "kuntaa käyttää palvelua syksystä 2026" },
       { value: "~100k", label: "oppilasta alustan käyttäjinä" },
     ],
     quote: "Käyttäjien mielestä palvelu oli helppokäyttöinen, monipuolinen ja moderni.",
     quoteSource: "Pilottikoulujen palaute",
     impact: [
-      { title: "Selkeämmät ja käytettävämmät näkymät", body: "Näkymät rakennettiin käyttäjien tarpeiden eikä vanhan järjestelmän logiikan ympärille, niin opettajille, hallintohenkilöstölle, huoltajille kuin oppilaille." },
-      { title: "Mobiilikokemus, joka toimii", body: "Vanhat mobiilisovellukset olivat sekavia. Monelle huoltajalle ja oppilaalle koulun asioiden hoitaminen puhelimella voi nyt tuntua helpolta ensimmäistä kertaa." },
-      { title: "Yhtenäinen kokemus, monta toimittajaa", body: "Useat tiimit ja kolmannen osapuolen alustat työskentelivät rinnakkain, ja kokemus näyttää ja toimii silti johdonmukaisesti." },
+      { title: "Selkeämmät ja käytettävämmät näkymät", body: "Näkymät suunniteltiin käyttäjien tarpeista eikä vanhan järjestelmän logiikasta, niin opettajille, hallintohenkilöstölle, huoltajille kuin oppilaillekin." },
+      { title: "Puhelimella helppo käyttää", body: "Vanhat mobiilisovellukset olivat sekavia. Monelle huoltajalle ja oppilaalle koulun asioiden hoitaminen puhelimella voi nyt tuntua helpolta ensimmäistä kertaa." },
+      { title: "Yhtenäinen kokemus, monta toimittajaa", body: "Useat tiimit ja kolmansien osapuolten alustat kehittyivät rinnakkain, ja palvelu näyttää ja toimii silti yhdenmukaisesti." },
       { title: "Saavutettava alusta asti", body: "Saavutettavuusvaatimukset kirjattiin kehittäjien tiketteihin, ja kaksi ulkopuolista auditointia kävi läpi käyttäjäpolut ja toteutuksen." },
     ],
   },
   learnings: {
     heading: "Opit",
     items: [
-      { title: "Suunnittele ja viesti alusta asti", body: "Varmista, että kehitystiimi ymmärtää paitsi mitä rakennetaan myös miksi, ja suunnittele suunnittelutyö huolella heti alussa." },
-      { title: "Määritä menestysmittarit aiemmin", body: "Kun tiedetään, mihin pyritään ja miten sitä mitataan, priorisointi helpottuu. Lainmukaisuuden seuraaminen suoraan olisi ollut yksi konkreettinen mittari." },
-      { title: "Kohtele ensimmäistä julkaisua MVP:nä", body: "Rakensimme lähes valmiin tuotteen, jolla yritettiin kattaa kaikki tarpeet heti alussa. Pienin julkaisemisen arvoinen versio olisi keventänyt aikataulua ja työmäärää." },
-      { title: "Ota juridinen asiantuntemus mukaan ajoissa", body: "Juridinen tai säädösosaaja alusta asti olisi kattanut GDPR:n ja opetuslainsäädännön, koska osa toivotuista ominaisuuksista noudatti vanhan järjestelmän logiikkaa eikä enää ollut sallittuja." },
+      { title: "Suunnittele työ ja kerro syyt alusta asti", body: "Varmista, että kehitystiimi ymmärtää paitsi sen, mitä rakennetaan, myös sen, miksi. Suunnittele myös suunnittelutyön kulku huolella heti alussa." },
+      { title: "Sovi onnistumisen mittarit aiemmin", body: "Kun tiedetään, mihin pyritään ja miten sitä mitataan, priorisointi helpottuu. Lainmukaisuuden seuraaminen suoraan olisi ollut yksi konkreettinen mittari." },
+      { title: "Pidä ensimmäinen julkaisu pienenä", body: "Rakensimme lähes valmiin tuotteen, jolla yritettiin kattaa kaikki tarpeet heti alussa. Pienin mahdollinen julkaisukelpoinen versio (MVP) olisi keventänyt aikataulua ja työmäärää." },
+      { title: "Ota juridinen asiantuntemus mukaan ajoissa", body: "Jos mukana olisi ollut alusta asti juridinen asiantuntija, GDPR ja opetuslainsäädäntö olisi otettu huomioon ajoissa. Osa toivotuista ominaisuuksista noudatti vanhan järjestelmän logiikkaa, eivätkä ne olleet enää sallittuja." },
     ],
   },
 };
