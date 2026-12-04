@@ -105,7 +105,6 @@ export const universityFigma: CaseFigma = {
     results: [
       { value: "32,600", label: "students as users (approx.)" },
       { value: "5", label: "university web services connected to the AI search, so users find what they need more easily" },
-      { value: "MVP", label: "launched as an MVP and improved after launch based on real usage" },
     ],
     impact: [
       { title: "Faster access to help", body: "Answers are found faster across channels, whether it's AI search, messaging, forms or an information desk." },
@@ -220,8 +219,7 @@ export const universityFigmaFi: CaseFigma = {
     text: "Nämä vaikutukset vahvistettiin julkaisun jälkeen tehdyillä käyttäjähaastatteluilla ja kyselyillä.",
     results: [
       { value: "32\u00a0600", label: "opiskelijaa käyttäjinä (noin)" },
-      { value: "5", label: "yliopiston verkkopalvelua kytketty tekoälyhakuun, joten käyttäjät löytävät etsimänsä helpommin" },
-      { value: "MVP", label: "julkaistu ensimmäisenä versiona ja kehitetty julkaisun jälkeen todellisen käytön perusteella" },
+      { value: "5", label: "yliopiston verkkopalvelua kytketty tekoälyhakukoneeseen, joten käyttäjät löytävät etsimänsä helpommin" },
     ],
     impact: [
       { title: "Nopeampi avunsaanti", body: "Vastaukset löytyvät aiempaa nopeammin eri kanavista – olipa kyse tekoälyhausta, viesteistä, lomakkeista tai neuvontapisteestä." },
