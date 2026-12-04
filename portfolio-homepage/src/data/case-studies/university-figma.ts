@@ -116,7 +116,6 @@ export const universityFigma: CaseFigma = {
   learnings: {
     heading: "Learnings",
     items: [
-      { title: "Document the design principles", body: "Before leaving I would document a few key UX principles, so the experience stays consistent without me. After I left, small details evolved differently, for example search results appeared below the search bar, so it isn't clear when results are loading." },
       { title: "Set success metrics earlier", body: "We had Matomo for usage data, but never defined metrics that tell whether the service solves the right problem. I would use a light, optional feedback prompt or indirect signals such as staff contact volume." },
       { title: "Give design a structured role", body: "I would set up lightweight checkpoints from day one: a short design review before UX changes ship, a clear contact for technical questions, and the reasoning behind UX decisions written into the tasks developers already use." },
       { title: "Ask for the login later in the flow", body: "If I were still involved, I would explore showing the login prompt a bit later, so it interrupts users less right at the start of their search." },
@@ -231,7 +230,6 @@ export const universityFigmaFi: CaseFigma = {
   learnings: {
     heading: "Opit",
     items: [
-      { title: "Dokumentoi suunnitteluperiaatteet", body: "Kirjasin ennen lähtöäni ylös muutaman keskeisen UX-periaatteen, jotta kokemus pysyisi yhtenäisenä ilman minua. Lähtöni jälkeen pienet yksityiskohdat kehittyivät eri suuntiin: esimerkiksi hakutulokset ilmestyivät hakukentän alapuolelle, jolloin ei ole selvää, milloin tuloksia ladataan." },
       { title: "Aseta onnistumisen mittarit aiemmin", body: "Käytössämme oli Matomo käyttödatan seurantaan, mutta emme määritelleet mittareita, jotka kertoisivat, ratkaiseeko palvelu oikeaa ongelmaa. Käyttäisin kevyttä, vapaaehtoista palautekehotetta tai epäsuoria signaaleja, kuten henkilökunnan yhteydenottojen määrää." },
       { title: "Anna suunnittelulle selkeä rooli", body: "Ottaisin heti alusta käyttöön muutaman kevyen tarkistuspisteen: lyhyen suunnittelukatselmoinnin ennen UX-muutosten julkaisua, selkeän yhteyshenkilön teknisille kysymyksille ja UX-päätösten perustelut kirjattuina suoraan kehittäjien käyttämiin tehtäväkuvauksiin." },
       { title: "Pyydä kirjautumista vasta myöhemmin", body: "Jos olisin edelleen mukana, selvittäisin, voisiko kirjautumiskehote tulla hieman myöhemmin, jotta se keskeyttäisi käyttäjän vähemmän heti haun alussa." },
