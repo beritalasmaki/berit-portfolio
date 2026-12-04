@@ -2,8 +2,8 @@ import { postPath } from "@/i18n/paths";
 import type { CaseFigma, GalleryImage } from "./types";
 
 // The Municipal Education System page as designed in Figma ("Use case
-// Education"). The English text is copied from the design; the Finnish is
-// written for Finnish readers, not translated sentence by sentence. Image
+// Education"). The English text started from the design and was then edited to match
+// the Finnish wording; the Finnish is written for Finnish readers. Image
 // files and sizes are shared, only alt text and captions differ.
 
 type Texts = { alt: string; caption: string };
@@ -17,9 +17,9 @@ const figmaUiKitUrl = "https://www.figma.com/design/WlwWrwDWzt5shl0sYocASJ/Desig
 
 export const educationFigma: CaseFigma = {
   nextSlug: "environmental-data-tool",
-  lead: "I grew from UX & Product Designer to Lead Designer over three years, making a school system built by several teams and vendors look and work as one product.",
+  lead: "I started as a UX & Product Designer and learned over three years to take overall responsibility for design, so that a school system built by several teams and vendors works as one product.",
   meta: [
-    { label: "Role", lines: ["UX & Product Designer,", "later Lead Designer", "2021–2024"] },
+    { label: "Role", lines: ["UX & Product Designer,", "later responsible for the design as a whole", "2021–2024"] },
     { label: "My responsibilities", lines: ["Visual design and Design System & UI kit", "User research", "Accessibility"] },
     { label: "Industry", lines: ["Public education", "Municipalities", "Schools"] },
     { label: "Application", lines: ["Complex workflows", "Student and staff records", "Messaging", "Daily school tools"] },
@@ -30,41 +30,41 @@ export const educationFigma: CaseFigma = {
     caption: "",
   }),
   glance: [
-    { label: "Problem", text: "Outdated school systems were hard to use, and seven municipalities needed one service instead of many separate ones." },
-    { label: "Solutions", text: "Co-designed workflows, one UI kit for three teams and several vendors, and a mobile experience that works." },
-    { label: "Outcome", text: "Pilot users called it easy to use, logical and modern. Live in five municipalities since spring 2026." },
+    { label: "Problem", text: "Outdated school systems were hard to use. Seven municipalities wanted one service instead of many separate ones." },
+    { label: "Solutions", text: "Workflows designed together with users, one UI kit for all teams and vendors, and a service that also works on a phone." },
+    { label: "Outcome", text: "Pilot users found the service easy to use, logical and modern. Live in five municipalities from autumn 2026." },
   ],
   situation: {
     heading: "Situation",
     lead: "Municipalities needed one school system instead of several outdated ones, and many builders had to make it feel like one product.",
-    text: "The old teaching and administration systems were hard to use and costly to keep running, and their mobile apps frustrated guardians and students. Several development teams and outside vendors were now building the replacement for two different school environments.",
+    text: "The old teaching and administration systems were hard to use and costly to keep running, and their mobile apps frustrated guardians and students. The replacement was being built by several development teams and outside vendors, and it had to suit both comprehensive and upper secondary schools.",
     rows: [
       { title: "Old systems were hard to use", body: "Complex screens and confusing mobile apps slowed down teachers, administrators, guardians and students in their daily school work." },
       { title: "Many builders, one product", body: "Several development teams and outside vendors built different parts in parallel, and the result still had to look and behave like one product." },
-      { title: "Two school worlds to align", body: "Comprehensive and upper secondary schools have different processes and requirements, and both had to work in the same platform." },
+      { title: "Comprehensive and upper secondary school on one platform", body: "Comprehensive and upper secondary schools have different processes and requirements, but both had to work on the same platform." },
     ],
   },
   vision: {
     heading: "Vision",
-    lead: "Everyone in school life gets daily work done easily, and the municipalities share one system.",
+    lead: "Everyone in school life gets their work done easily, and the municipalities share one system.",
     cards: [
-      { label: "The core problem", text: "Each municipality ran its own outdated system, so school work was confusing for users and costly to maintain." },
-      { label: "How it should feel", text: "Logical and consistent. Wherever you are in the system, things are where you expect them, on any device." },
+      { label: "The core problem", text: "Each municipality ran its own outdated system. Work was confusing for users and maintenance was costly." },
+      { label: "How it should feel", text: "Logical and consistent. Things are in the same place in every part of the system and on any device." },
       { label: "User impact", text: "Teachers, staff, guardians and students find what they need quickly, on desktop and on a phone." },
-      { label: "Business impact", text: "Municipalities share one platform instead of buying and maintaining their own, data security is handled in one place, and vendors don't build the same parts twice." },
+      { label: "Business impact", text: "Municipalities share one platform instead of each buying and maintaining their own. Data security is handled in one place, and vendors don't build the same parts twice." },
     ],
   },
   progress: {
     heading: "How the work progressed",
-    lead: "I joined a discovery process with two other designers and worked in three teams that each had their own product owner and developers.",
+    lead: "I joined the discovery phase with two other designers. I worked in three teams that each had their own product owner and developers.",
     info: [
       { label: "Team", text: "Three teams, each with a product owner and developers. A service designer and a second designer worked alongside me." },
-      { label: "Methods", text: "Co-design workshops, user interviews, journey mapping, usability and acceptance testing" },
+      { label: "Methods", text: "Co-design workshops, user interviews, user journey mapping, usability and acceptance testing" },
     ],
     steps: [
       {
-        title: "1. Workshops before screens",
-        text: "Workshops followed a three-phase model: mapping today's pain points, defining the ideal situation and co-designing future concepts together, always with representatives from each municipality.",
+        title: "1. Workshops before design",
+        text: "Workshops had three phases: first we mapped today's problems, then defined the target state, and finally designed new concepts together. Representatives from each municipality were always present.",
         figures: [
           {
             images: [
@@ -77,8 +77,8 @@ export const educationFigma: CaseFigma = {
         ],
       },
       {
-        title: "2. Processes mapped before screens",
-        text: "Our rule was that if you can't draw a process, it isn't clear yet. For student admission I worked directly with the study secretaries who handle it at the schools, until user needs and system requirements fitted together.",
+        title: "2. Processes drawn first",
+        text: "We believed that if you can't draw a process, it isn't clear yet. For student admission I worked directly with the study secretaries who handle it at the schools, until user needs and system requirements fitted together.",
         figures: [
           {
             images: [
@@ -91,10 +91,10 @@ export const educationFigma: CaseFigma = {
       },
       {
         title: "3. One UI kit for every service",
-        text: "The teaching, administration and guardian services share one visual identity. Reusable components kept three teams and several vendors consistent, and I explained the reasoning behind decisions to developers regularly.",
+        text: "The teaching, administration and guardian services look alike. Shared components kept three teams and several vendors consistent, and I explained the reasoning behind decisions to developers regularly.",
         modes: [
-          { label: "View mode", tone: "view", text: "Read-only. The default when a student arrives. Choose Edit selections to change courses while registration is open." },
-          { label: "Edit mode", tone: "edit", text: "Registration is open. Pick courses in the grid, then Save selections, or Cancel to leave things as they were." },
+          { label: "View mode", tone: "view", text: "The default when a student opens the view. While registration is open, Edit selections lets them change courses." },
+          { label: "Edit mode", tone: "edit", text: "Courses are picked in the grid. Selections are saved or cancelled, which leaves everything as it was." },
         ],
         figures: [
           {
@@ -112,8 +112,8 @@ export const educationFigma: CaseFigma = {
         ],
       },
       {
-        title: "4. A mobile experience that works",
-        text: "Mobile views use the same structure and components as desktop, so things are where you expect them on any screen.",
+        title: "4. Mobile that works",
+        text: "On a phone the structure and components are the same as on a computer, so things are in the same place regardless of the device.",
         figures: [
           {
             images: [
@@ -126,12 +126,12 @@ export const educationFigma: CaseFigma = {
         ],
       },
       {
-        title: "5. Testing and iteration",
-        text: "I tested the screens with users, iterated on the findings and tested again before development. Two accessibility audits by an external partner reviewed the user journeys and the technical implementation.",
+        title: "5. Testing and further development",
+        text: "I tested the screens with users, improved them based on the findings and tested again before implementation. An external partner carried out two accessibility audits that checked the user journeys and the technical implementation.",
       },
       {
         title: "6. Launch",
-        text: "The platform launched in five municipalities in spring 2026, with a wider school rollout from autumn.",
+        text: "The platform went live in five municipalities in autumn 2026.",
         figures: [
           {
             images: [img("edu-fig-daily.png", 1800, 1011, { alt: "The teacher's daily view: today's timetable, today's events and quick links", caption: "The daily view for teachers" })],
@@ -143,29 +143,29 @@ export const educationFigma: CaseFigma = {
   },
   designSystem: {
     heading: "Design system",
-    lead: "One UI kit that teams reuse instead of rebuild",
+    lead: "All teams used the same UI kit",
     paragraphs: [
-      "With one to three designers and many teams, I couldn't review every screen. Instead I built a UI kit from scratch: a shared visual direction and reusable components, used by all three teams and several vendors.",
-      "Components were built on the Chakra library and published in Storybook, so developers could find an existing component instead of coding the same one again. I explained the reasoning behind each decision in regular sessions with developers and made reuse the default.",
+      "There were many teams, so I couldn't go through every detail. I built the UI kit from scratch: a shared visual direction and ready-made components, used by all three teams and several vendors.",
+      "Components were implemented on top of the Chakra library and published in Storybook, so developers could find an existing component instead of coding the same one again. I explained my decisions to developers in regular sessions, and using a ready-made component became the default way of working.",
     ],
     flowLabel: "How a component travels from Figma to production",
     flow: [
-      { title: "Design", body: "Designed once in the Figma UI kit and structured as atoms, molecules and organisms." },
+      { title: "Design", body: "A component is designed once in the Figma UI kit. Small parts, atoms, are combined into larger ones: molecules and organisms." },
       { title: "Build", body: "Implemented by developers on top of the Chakra library." },
-      { title: "Publish", body: "Documented in Storybook, the one catalogue developers browse." },
-      { title: "Reuse", body: "The next team finds it there and uses it instead of building a new one." },
+      { title: "Publish", body: "The component is documented in Storybook, where developers find it." },
+      { title: "Use in other teams", body: "Other teams find the component in Storybook and use it as it is, so nothing new needs to be built." },
     ],
-    loop: "Reuse loop: the more the catalogue holds, the less each team builds on its own.",
+    loop: "The more ready-made components the library holds, the less each team has to build on its own.",
     atomic: {
-      label: "Atomic design · redrawn from the student details card",
-      intro: "Atomic Design gave the UI kit a shared vocabulary. Small parts are defined once, combined into larger ones, and named the same way by designers and developers.",
+      label: "Atomic Design · the student details card as an example",
+      intro: "Atomic Design gave the UI kit shared concepts. Small parts are defined once, larger ones are assembled from them, and everything is named the same way in design and code.",
       inPractice: "In practice",
       levels: [
-        { tag: "Atoms", blurb: "The smallest building blocks.", practice: "Defined once with their states and sizes, so each atom is built once and reused." },
+        { tag: "Atoms", blurb: "The smallest building blocks.", practice: "Each atom, such as a button, is defined once with its states and sizes. It is used as is everywhere." },
         { tag: "Molecule", blurb: "Atoms working together.", practice: "Label and text field are paired once, so spacing, alignment and the read-only state match in every card and form." },
         { tag: "Organism", blurb: "A complete section of the UI.", practice: "Cards like this are assembled from molecules, so a new screen starts from existing parts, not a blank canvas." },
       ],
-      next: "Next level: organisms are placed into templates and finished pages with real content, where the parts are tested as whole views.",
+      next: "Next, organisms are placed into templates and finished pages with real content, so they can be tested as whole views.",
       sample: {
         label: "Label",
         lastName: "Last name",
@@ -196,20 +196,20 @@ export const educationFigma: CaseFigma = {
   },
   accessibility: {
     heading: "Accessibility",
-    lead: "Accessibility was designed in, not checked at the end",
+    lead: "Accessibility was part of the work from the start, not a final check",
     paragraphs: [
-      "It came up in the workshops, was built into the UI kit and went into the developers' tickets. Every view was designed so that it can be understood, reached and used by as many people as possible.",
-      "These principles guided the work, and the result was checked in an accessibility audit.",
+      "Accessibility came up in the workshops, was built into the UI kit and written into the developers' tickets. Every view was designed so that as many people as possible can understand and use it.",
+      "These principles guided the work. The result was checked in an accessibility audit.",
     ],
     principles: [
       { icon: "contrast", title: "Colour contrast", body: "Text and interface colours meet contrast requirements, so content stays readable in different lighting and for users with low vision." },
       { icon: "info", title: "Clear instructions and texts", body: "Plain language, short instructions and clear messages. Users know what is expected and what happens next." },
-      { icon: "compass", title: "Easy navigation", body: "The same structure on every screen, a logical order and a clear way back. Things are where users expect them." },
+      { icon: "compass", title: "Easy navigation", body: "The same structure in every view, a logical order and a clear way back. Things are where you look for them." },
       { icon: "eye", title: "A clear interface", body: "Nothing unnecessary. Each screen shows what the task needs and no more, so people can focus." },
-      { icon: "type", title: "Readable typography and language", body: "Accessible typefaces, clear language and font sizes that are large enough on every device." },
-      { icon: "pencil", title: "Viewing and editing kept apart", body: "The two modes look clearly different. While editing, navigation is locked and the mode is named, so nobody leaves by accident." },
+      { icon: "type", title: "Readable typography and language", body: "Easy-to-read typefaces, clear language and large enough text on every device." },
+      { icon: "pencil", title: "Viewing and editing kept apart", body: "The two modes look clearly different. While editing, the menu is locked and the mode is named, so nobody leaves the page by accident." },
       { icon: "person", title: "Works with a screen reader", body: "Headings, labels and a logical order let users move through the page without seeing it. Technical accessibility was planned with the developers." },
-      { icon: "clipboard", title: "Requirements in the tickets", body: "Accessibility requirements were written into the developers' tickets, so they were built in, not left for later." },
+      { icon: "clipboard", title: "Requirements in the tickets", body: "Accessibility requirements were written into the developers' tickets, so they were implemented from the start and not left for later." },
     ],
     resultLabel: "Result",
     result: "In the accessibility audit, the visual design reached level AA of WCAG 2.2 (Web Content Accessibility Guidelines 2.2).",
@@ -217,28 +217,28 @@ export const educationFigma: CaseFigma = {
   outcome: {
     heading: "Outcome",
     lead: "One service that teachers, guardians and students find easy to use",
-    text: "Pilot feedback was positive: teachers and administrative staff praised how logical the platform felt, and said they found what they needed quickly. It launched in five municipalities in spring 2026, and a wider school rollout began in autumn.",
+    text: "Pilot feedback was positive: teachers and administrative staff praised how logical the platform felt, and said they found what they needed quickly. It went live in five municipalities in autumn 2026.",
     results: [
       { value: "4", label: "teams and several vendors working from one UI kit" },
-      { value: "5", label: "municipalities live in spring 2026" },
+      { value: "5", label: "municipalities using the service from autumn 2026" },
       { value: "~100k", label: "students as users of the platform" },
     ],
     quote: "Users called it easy to use, versatile and modern.",
     quoteSource: "Feedback from the pilot schools",
     impact: [
-      { title: "Clearer, more usable interfaces", body: "Interfaces are built around user needs instead of old system logic, for teachers, administrators, guardians and students alike." },
-      { title: "A mobile experience that works", body: "The old mobile apps were confusing. For many guardians and students, managing school tasks on a phone may now feel easy for the first time." },
-      { title: "One consistent experience, many vendors", body: "Several teams and third-party platforms worked in parallel, and the experience still looks and behaves consistently." },
+      { title: "Clearer, more usable interfaces", body: "Interfaces are designed around user needs, not the logic of the old system, for teachers, administrators, guardians and students alike." },
+      { title: "Easy to use on a phone", body: "The old mobile apps were confusing. For many guardians and students, managing school tasks on a phone may now feel easy for the first time." },
+      { title: "One consistent experience, many vendors", body: "Several teams and third-party platforms developed in parallel, and the service still looks and behaves consistently." },
       { title: "Accessible from the start", body: "Accessibility requirements went into developers' tickets, and two external audits reviewed the user journeys and the implementation." },
     ],
   },
   learnings: {
     heading: "Learnings",
     items: [
-      { title: "Plan and communicate from day one", body: "Make sure the development team understands not only what is being built, but why, and plan the design work carefully from the start." },
-      { title: "Define success metrics earlier", body: "Knowing what we wanted to achieve and how to measure it makes prioritisation easier. Tracking legal compliance directly would have been one concrete metric." },
-      { title: "Treat the first release as an MVP", body: "We built something closer to a final product that tried to cover every need from day one. The smallest version worth releasing would have eased timeline and workload." },
-      { title: "Bring legal expertise in early", body: "A legal or regulatory expert from the start would have covered GDPR and education law, since some requested features followed the old system's logic and were no longer allowed." },
+      { title: "Plan the work and explain the reasons from day one", body: "Make sure the development team understands not only what is being built but why. Plan how the design work runs carefully from the start." },
+      { title: "Agree success metrics earlier", body: "Knowing what we wanted to achieve and how to measure it makes prioritisation easier. Tracking legal compliance directly would have been one concrete metric." },
+      { title: "Keep the first release small", body: "We built something closer to a final product that tried to cover every need from day one. The smallest releasable version (MVP) would have eased timeline and workload." },
+      { title: "Bring legal expertise in early", body: "With a legal expert on board from the start, GDPR and education law would have been taken into account in time. Some requested features followed the old system's logic and were no longer allowed." },
     ],
   },
 };
