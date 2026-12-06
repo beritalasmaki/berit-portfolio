@@ -30,14 +30,14 @@ export const educationFigma: CaseFigma = {
     caption: "",
   }),
   glance: [
-    { label: "Problem", text: "Outdated school systems were hard to use. Seven municipalities wanted one service instead of many separate ones." },
+    { label: "Problem", text: "Outdated school systems were cumbersome to use and worked poorly together. Seven municipalities wanted one service instead of separate ones." },
     { label: "Solutions", text: "Workflows designed together with users, one UI kit for all teams and vendors, and a service that also works on a phone." },
     { label: "Outcome", text: "Pilot users found the service easy to use, logical and modern. Live in five municipalities from autumn 2026." },
   ],
   situation: {
     heading: "Situation",
-    lead: "Municipalities needed one school system instead of several outdated ones, and many builders had to make it feel like one product.",
-    text: "The old teaching and administration systems were hard to use and costly to keep running, and their mobile apps frustrated guardians and students. The replacement was being built by several development teams and outside vendors, and it had to suit both comprehensive and upper secondary schools.",
+    lead: "Municipalities needed one school system to replace the old teaching and administration systems, and many builders had to make it feel like one product.",
+    text: "The old teaching and administration systems were cumbersome to use and didn't work smoothly together, and their mobile apps frustrated guardians and students. The replacement was being built by several development teams and outside vendors, and it had to suit both comprehensive and upper secondary schools.",
     rows: [
       { title: "Old systems were hard to use", body: "Complex screens and confusing mobile apps slowed down teachers, administrators, guardians and students in their daily school work." },
       { title: "Many builders, one product", body: "Several development teams and outside vendors built different parts in parallel, and the result still had to look and behave like one product." },
@@ -51,7 +51,7 @@ export const educationFigma: CaseFigma = {
       { label: "The core problem", text: "The municipalities used the same old system, which was cumbersome and confusing to use. Administration and teaching staff each had a system of their own, which made communication between the systems complicated and slow." },
       { label: "How it should feel", text: "Logical and consistent. Things are in the same place in every part of the system and on any device." },
       { label: "User impact", text: "Teachers, staff, guardians and students find what they need quickly, on desktop and on a phone." },
-      { label: "Business impact", text: "Municipalities share one platform instead of each buying and maintaining their own. Data security is handled in one place, and vendors don't build the same parts twice." },
+      { label: "Business impact", text: "Municipalities share one platform, and one system replaces the separate ones. Data security is handled in one place, and vendors don't build the same parts twice." },
     ],
   },
   progress: {
@@ -259,14 +259,14 @@ export const educationFigmaFi: CaseFigma = {
     caption: "",
   }),
   glance: [
-    { label: "Ongelma", text: "Vanhat koulujärjestelmät olivat hankalia käyttää. Seitsemän kuntaa halusi usean erillisen palvelun tilalle yhden." },
+    { label: "Ongelma", text: "Vanhat koulujärjestelmät olivat raskaita käyttää eivätkä toimineet hyvin yhteen. Seitsemän kuntaa halusi erillisten järjestelmien tilalle yhden palvelun." },
     { label: "Ratkaisut", text: "Työnkulut suunniteltiin yhdessä käyttäjien kanssa, kaikki tiimit ja toimittajat käyttivät samaa UI Kitiä, ja palvelu toimii myös puhelimella." },
     { label: "Lopputulos", text: "Pilottikäyttäjien mielestä palvelu oli helppokäyttöinen, looginen ja moderni. Syksyllä 2026 käytössä viidessä kunnassa." },
   ],
   situation: {
     heading: "Lähtötilanne",
-    lead: "Kunnat tarvitsivat usean vanhentuneen järjestelmän tilalle yhden koulujärjestelmän, ja monen tekijän työstä piti tulla yhtenäinen tuote.",
-    text: "Vanhat opetuksen ja hallinnon järjestelmät olivat hankalia käyttää ja kalliita ylläpitää, ja niiden mobiilisovellukset ärsyttivät huoltajia ja oppilaita. Uutta palvelua rakensi useampi kehitystiimi ja ulkopuolinen toimittaja, ja sen piti sopia sekä peruskoulun että lukion tarpeisiin.",
+    lead: "Kunnat tarvitsivat vanhojen opetus- ja hallintojärjestelmien tilalle yhden koulujärjestelmän, ja monen tekijän työstä piti tulla yhtenäinen tuote.",
+    text: "Vanhat opetuksen ja hallinnon järjestelmät olivat raskaita käyttää eivätkä toimineet sujuvasti yhteen, ja niiden mobiilisovellukset ärsyttivät huoltajia ja oppilaita. Uutta palvelua rakensi useampi kehitystiimi ja ulkopuolinen toimittaja, ja sen piti sopia sekä peruskoulun että lukion tarpeisiin.",
     rows: [
       { title: "Vanhat järjestelmät olivat hankalia käyttää", body: "Monimutkaiset näkymät ja sekavat mobiilisovellukset hidastivat opettajien, hallintohenkilöstön, huoltajien ja oppilaiden arkea." },
       { title: "Monta tekijää, yksi tuote", body: "Useat kehitystiimit ja ulkopuoliset toimittajat rakensivat eri osia samaan aikaan, ja kokonaisuuden piti silti näyttää ja toimia yhtenä tuotteena." },
@@ -280,7 +280,7 @@ export const educationFigmaFi: CaseFigma = {
       { label: "Ydinongelma", text: "Kunnilla oli käytössä sama vanha järjestelmä, joka oli raskas ja sekava käyttää. Hallinnolla ja opetushenkilöstöllä oli lisäksi omat järjestelmänsä, joten tiedonsiirto niiden välillä oli monimutkaista ja työlästä." },
       { label: "Miltä sen pitäisi tuntua", text: "Loogiselta ja yhdenmukaiselta. Asiat löytyvät samasta paikasta järjestelmän osasta ja laitteesta riippumatta." },
       { label: "Vaikutus käyttäjille", text: "Opettajat, henkilöstö, huoltajat ja oppilaat löytävät tarvitsemansa nopeasti sekä tietokoneella että puhelimella." },
-      { label: "Vaikutus kunnille", text: "Kunnat käyttävät yhtä alustaa, eikä jokaisen tarvitse hankkia ja ylläpitää omaansa. Tietoturva hoidetaan yhdessä paikassa, eivätkä toimittajat tee samoja osia kahteen kertaan." },
+      { label: "Vaikutus kunnille", text: "Kunnat käyttävät yhtä alustaa, ja yksi järjestelmä korvaa erilliset. Tietoturva hoidetaan yhdessä paikassa, eivätkä toimittajat tee samoja osia kahteen kertaan." },
     ],
   },
   progress: {
