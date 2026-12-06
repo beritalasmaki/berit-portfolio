@@ -48,7 +48,7 @@ export const educationFigma: CaseFigma = {
     heading: "Vision",
     lead: "Everyone in school life gets their work done easily, and the municipalities share one system.",
     cards: [
-      { label: "The core problem", text: "Each municipality ran its own outdated system. Work was confusing for users and maintenance was costly." },
+      { label: "The core problem", text: "The municipalities used the same old system, which was cumbersome and confusing to use. Administration and teaching staff each had a system of their own, which made communication between the systems complicated and slow." },
       { label: "How it should feel", text: "Logical and consistent. Things are in the same place in every part of the system and on any device." },
       { label: "User impact", text: "Teachers, staff, guardians and students find what they need quickly, on desktop and on a phone." },
       { label: "Business impact", text: "Municipalities share one platform instead of each buying and maintaining their own. Data security is handled in one place, and vendors don't build the same parts twice." },
@@ -277,7 +277,7 @@ export const educationFigmaFi: CaseFigma = {
     heading: "Visio",
     lead: "Koulun arjessa kaikki hoitavat asiansa helposti, ja kunnat käyttävät yhteistä järjestelmää.",
     cards: [
-      { label: "Ydinongelma", text: "Jokaisella kunnalla oli oma vanhentunut järjestelmänsä. Käyttäjille työ oli sekavaa ja ylläpito kallista." },
+      { label: "Ydinongelma", text: "Kunnilla oli käytössä sama vanha järjestelmä, joka oli raskas ja sekava käyttää. Hallinnolla ja opetushenkilöstöllä oli lisäksi omat järjestelmänsä, joten tiedonsiirto niiden välillä oli monimutkaista ja työlästä." },
       { label: "Miltä sen pitäisi tuntua", text: "Loogiselta ja yhdenmukaiselta. Asiat löytyvät samasta paikasta järjestelmän osasta ja laitteesta riippumatta." },
       { label: "Vaikutus käyttäjille", text: "Opettajat, henkilöstö, huoltajat ja oppilaat löytävät tarvitsemansa nopeasti sekä tietokoneella että puhelimella." },
       { label: "Vaikutus kunnille", text: "Kunnat käyttävät yhtä alustaa, eikä jokaisen tarvitse hankkia ja ylläpitää omaansa. Tietoturva hoidetaan yhdessä paikassa, eivätkä toimittajat tee samoja osia kahteen kertaan." },
