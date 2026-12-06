@@ -128,37 +128,6 @@ export const fi: Dictionary = {
     heading: "Organisaatioita, joiden kanssa olen työskennellyt",
   },
 
-  mindTabs: {
-    heading: "Miten työskentelen?",
-    aside: "Kolme kysymystä siitä, miten työskentelen.",
-    tablistLabel: "Kysymykset",
-    tabs: [
-      {
-        question: "Miten pidän yhteistyötaidot ajan tasalla?",
-        body: "Yhteistyö kehittäjien kanssa on muuttunut muutamassa vuodessa. Pysyn mukana keskustelussa koko toteutuksen ajan sen sijaan, että luovuttaisin valmiin suunnitelman ja katoaisin. Rakennan itse toimivia prototyyppejä esimerkiksi Claude Designilla, ja teen töitä myös suoraan koodissa: rakennan komponentin tai tietyn osan sivustosta ensimmäiseksi versioksi, jonka kehittäjä katselmoi. Näin kehittäjät näkevät oikeita komponentteja ja niiden lataus-, virhe- ja tyhjätilat jo varhain eivätkä vain staattisia kuvia, joita pitäisi tulkita.",
-        highlight:
-          "Kuntien opetusjärjestelmähankkeessa, jossa oli mukana useita kuntia ja toimittajia, vedin tiimin päivittäiset palaverit ja suunnittelin työpajaprosessin, jonka avulla tiimi eteni tutkimuksesta konkreettisiin konsepteihin.",
-        linkLabel: "Lue asiakasprojekti: kuntien opetusjärjestelmä →",
-        study: "education-platform",
-      },
-      {
-        question: "Miten lähestyn monimutkaisia ongelmia?",
-        body: "Aloitan kartoittamalla ongelman: keitä asia koskee, miten työ tehdään nykyään ja missä se tökkii. Sen jälkeen rakennan varhaisia konsepteja ja testaan niitä oikeiden käyttäjien kanssa. En yritä suunnitella jokaista yksityiskohtaa etukäteen, vaan suunnittelen sen verran, että pääsen liikkeelle, ja mukaudun oppimisen mukana. Pidän tavoitteen ja onnistumisen mittarit näkyvissä, jotta jokainen muutos vie kohti tavoitetta.",
-        highlight:
-          "Vanhojen ympäristödatajärjestelmien uudistaminen tarkoitti työtä välineillä, joita tutkijat olivat käyttäneet vuosia ilman selkeää rakennetta. Sen sijaan, että olisin odottanut täydellistä ratkaisua, keskityin julkaisemaan nopeasti jotain hyödyllistä ja parantamaan sitä sen mukaan, mitä opimme.",
-        linkLabel: "Lue asiakasprojekti: ympäristödatajärjestelmät →",
-        study: "environmental-data-tool",
-      },
-      {
-        question: "Mistä tiedän, että suunnitelma on valmis toteutettavaksi?",
-        body: "Julkaisen mieluummin jotain, opin todellisesta palautteesta ja parannan sitä sen sijaan, että viilaisin liian pitkään ensimmäistä versiota, jota kukaan ei ole vielä testannut.",
-        highlight:
-          "Yliopiston digitaalinen portaali julkaistiin ensimmäisenä versiona ja kehittyi sen jälkeen jatkuvasti todellisen käytön perusteella.",
-        linkLabel: "Lue asiakasprojekti: yliopiston digitaalinen perehdytys →",
-        study: "university-ai-tool",
-      },
-    ],
-  },
 
   caseStudies: {
     heading: "Tarkempi katsaus projekteihini.",
@@ -182,203 +151,10 @@ export const fi: Dictionary = {
     },
   },
 
-  about: {
-    heading: "Minusta",
-    aside: "Ihminen pikselien takana.",
-    closing: "Sovimme yhdessä, miltä onnistuminen näyttää, ennen kuin työ alkaa.",
-    greeting: "Moi! Mukavaa, että poikkesit sivuillani. ♥",
-    photoAlt: "Berit Alasmäki",
-    paragraphs: [
-      "Tulen alun perin pieneltä paikkakunnalta Satakunnasta enkä koskaan ajatellut päätyväni teknologia-alalle, saati suunnittelijaksi. Opiskelin aikoinaan tietojenkäsittelyä ja sovelluskehitystä, mutta polkuni alalle alkoi lukioaikana, kun eräs kaverini pyysi mukaan hänen startup-yritykseensä. Olin mukana nelisen vuotta, minkä aikana sain vankan kokemuksen sekä koodaus- että suunnittelutyökaluista. Siitä lähtien muotoilu ja koodaus ovat pitäneet otteessaan.",
-      "Olen työskennellyt suunnittelijana kymmenen vuotta, joista yhdeksän konsulttina. Taustani julkisen sektorin alustoista, teollisuuden työkaluista ja ympäristödatasta on opettanut mutkattomaan liikkumiseen eri toimialojen välillä. Yli 25 projektia on opettanut ottamaan työn jäljestä täyden vastuun, tein töitä sitten yksin tai tiimissä.",
-      "Minulle on tärkeää, että töissä on selkeä suunta, tiimissä hyvä henki ja että hommat tehdään kunnolla ja huolella.",
-    ],
-    linkedin: "Ota yhteyttä LinkedInissä",
-    musicLabel: "Musiikkia, jota kuuntelen yhä uudestaan",
-    musicTitle: "Spotify-soittolista: musiikkia, jota kuuntelen yhä uudestaan",
-    workingWithMe: {
-      heading: "Yhteistyö kanssani",
-      hintHover: "vie hiiri päälle",
-      hintPress: "napauta",
-      items: [
-        {
-          statement: "Haastan ajatuksia, en ihmisiä.",
-          detail:
-            "Jos jokin ei toimi käyttäjille tai kehittäjille, sanon sen ajoissa. Perustelen aina syyn enkä vain kerro mielipidettäni.",
-        },
-        {
-          statement: "Keitän kahvit ja huolehdin hyvästä tekemisen meiningistä.",
-          detail: "Hyvä työ syntyy hyvässä mielentilassa. Pidän ilmapiirin kevyenä silloinkin, kun kiire on kovimmillaan.",
-        },
-        {
-          statement: "Huomaan yksityiskohdat, joilla on merkitystä.",
-          detail:
-            "Kaikkiin yksityiskohtiin ei tarvitse tarttua, mutta luottamukseen ja käytettävyyteen vaikuttavat saavat aina huomioni.",
-        },
-        {
-          statement: "Pyydän palautetta heti alussa, en vasta lopussa.",
-          detail: "Näytän mieluummin keskeneräisen version ajoissa kuin viimeistellyn liian myöhään, kun mitään ei enää voi muuttaa.",
-        },
-        {
-          statement: "Ymmärrän sekä käyttäjän tarpeita että kehittäjän arkea.",
-          detail:
-            "Hyvän suunnittelun täytyy toimia sekä sen käyttäjälle että toteuttajalle. Yritän olla unohtamatta kumpaakaan.",
-        },
-      ],
-    },
-  },
 
-  whatIDo: {
-    heading: "Mitä teen",
-    groups: [
-      {
-        title: "Käyttäjätutkimus ja arjen ymmärrys",
-        body: "Tutkin ja haastattelen käyttäjiä, testaan käytettävyyttä sekä kartoitan asiakaspolkuja ja palvelukaavioita. Haluan ymmärtää, miten työ arjessa todella tehdään, ennen kuin linjataan, mitä lähdetään rakentamaan.",
-      },
-      {
-        title: "UI/UX-suunnittelu- ja kehitystyö (Software Design Engineering)",
-        body: "Suunnittelen käyttöliittymiä ja käyttäjäpolkuja sekä luon prosessikaavioita ja prototyyppejä. Koska osaan lukea ja muokata frontend-koodia, teen staattisten kuvien sijaan suoraan koodattuja prototyyppejä tai tuotantoon meneviä sivuja ja komponentteja.",
-      },
-      {
-        title: "Design System ja DesignOps",
-        body: "Rakennan Design Systemejä tokeneista komponentteihin niin, että kehittäjät voivat hyödyntää niitä suoraan. DesignOps pitää suunnittelun ja kehityksen samassa tahdissa: yhteiset työkalut, selkeä nimeäminen, dokumentaatio ja työtavat, joiden avulla tiimi toimittaa johdonmukaisesti.",
-      },
-      {
-        title: "Tekoälyavusteinen muotoilu ja kehitys",
-        body: "Hyödynnän tekoälytyökaluja protojen ja komponenttien rakentamisessa. En vain hyväksy tekoälyn tuotoksia sellaisenaan, vaan ohjaan sitä: määrittelen pelisäännöt ja tarkastan lopputuloksen kriittisesti. Esimerkiksi oma Design Systemini on syntynyt tällä tavoin.",
-      },
-      {
-        title: "Fasilitointi ja yhteissuunnittelu",
-        body: "Fasilitoin työpajoja, joissa käyttäjät, sidosryhmät ja kehittäjät pääsevät samaan pöytään: nykyisten kipupisteiden kartoituksesta tulevan yhteissuunnitteluun.",
-      },
-      {
-        title: "Suunnittelu ja mittaaminen",
-        body: "Autan tiimiä priorisoinnissa ja suunnittelussa. Varmistan mittareiden avulla, että tekeminen menee oikeaan suuntaan, ja uskon siihen, että keskeneräinenkin mutta käyttökelpoinen versio kannattaa viedä ihmisten eteen mahdollisimman aikaisin.",
-      },
-    ],
-  },
 
-  process: {
-    headingLines: ["Jokainen projekti saa", "tarvitsemansa lähestymistavan."],
-    intro:
-      "Joskus se tarkoittaa viikkojen tutkimusta ennen kuin mitään piirretään. Joskus prototyyppi on jonkun käsissä jo samana iltapäivänä. Valitse projektityyppi, niin näet, miten kokonaisuus muuttuu.",
-    kindQuestion: "Millainen projekti?",
-    tablistLabel: "Projektityyppi",
-    timelineHeading: "Tyypillinen aikajana",
-    weekPrefix: "Vk",
-    weekUnit: "vk",
-    decimal: ",",
-    emptyTitle: "Valitse vaihe, niin näet, miten työskentelen.",
-    emptyBody: "Jokaisella vaiheella on syynsä, ja syynsä sille, miksi joskus jätän sen pois.",
-    whenLabel: "Milloin käytän tätä",
-    skipLabel: "Jätän tämän väliin, kun…",
-    categories: {
-      research: "Tutkimus",
-      design: "Suunnittelu",
-      code: "Koodi",
-      testing: "Testaus",
-      systems: "Järjestelmät",
-      ship: "Julkaisu",
-    },
-    tabs: {
-      zeroToOne: { label: "Uusi tuote (0→1)", duration: "~10 viikkoa" },
-      prototype: { label: "Nopea prototyyppi", duration: "~2 viikkoa" },
-      designSystem: { label: "Design System", duration: "~6 viikkoa" },
-      redesign: { label: "Uudistus", duration: "~8 viikkoa" },
-    },
-    stages: {
-      research: {
-        name: "Tutkimus",
-        block: "Tutkimus",
-        when: "Kun työskentelen uudella alalla tai ongelma on hankala. Puhun oikeiden käyttäjien kanssa, katselen ympärilleni ja selvitän, mikä oikeasti kaipaa ratkaisua.",
-        skip: "Ongelma on jo hyvin ymmärretty tai meidän on edettävä nopeasti ja opittava oikeasta julkaisusta.",
-      },
-      discovery: {
-        name: "Kartoitus",
-        block: "Kartoitus",
-        when: "Keskustelen osallisten (sidosryhmien) kanssa, tutustun vastaaviin tuotteisiin (kilpailija-analyysi) ja selvitän, mitkä reunaehdot liiketoiminnalla on.",
-        skip: "Kyseessä on pieni henkilökohtainen projekti tai reunaehdot ovat jo selvillä.",
-      },
-      flows: {
-        name: "Käyttäjäpolut ja tietoarkkitehtuuri",
-        block: "Polut & rakenne",
-        when: "Suurille tuotteille, joissa on monta eri polkua. Piirrän koko matkan (käyttäjäpolut, tietoarkkitehtuuri) ennen kuin suunnittelen yhtään näkymää.",
-        skip: "Kyseessä on yksinkertainen työkalu, jossa on käytännössä vain yksi tapa edetä.",
-      },
-      wireframes: {
-        name: "Wireframet",
-        block: "Wireframet",
-        when: "Kun haluan testata, onko rakenne järkevä, ennen kuin teen siitä kauniin.",
-        skip: "Suunta on jo selvä tai on nopeampaa vain rakentaa se.",
-      },
-      ui: {
-        name: "UI-suunnittelu",
-        block: "UI-suunnittelu",
-        when: "Teen siitä oikean näköisen ja tuntuisen (komponentit, vuorovaikutus, visuaalinen viimeistely).",
-        skip: "Teemme nopeita prototyyppejä, joilla halutaan oppia jotain nopeasti eikä tehdä siitä kaunista.",
-      },
-      testing: {
-        name: "Käyttäjätestaus",
-        block: "Käyttäjätestaus",
-        when: "Ennen isoja päätöksiä tai julkaisuja. Katson, kuinka oikeat käyttäjät käyttävät sitä, ja kuuntelen, mitä he sanovat.",
-        skip: "Kyseessä on pieni muutos, jonka vaikutuksen voi tarkistaa jälkikäteen luvuista.",
-      },
-      iterate: {
-        name: "Iterointi",
-        block: "Iterointi",
-        when: "Jokaisen palautekierroksen jälkeen. Ensimmäinen versio ei ole koskaan lopullinen.",
-        skip: "Ei koskaan. Tämä vaihe on aina mukana.",
-      },
-      handoff: {
-        name: "Luovutus kehitykseen",
-        block: "Luovutus",
-        when: "Kirjaan ylös tarkasti, mitä pitää rakentaa, ja teen tiivistä yhteistyötä kehittäjien kanssa, jotta mikään ei katoa matkalla.",
-        skip: "Rakennan sen itse tai työskentelen jo rinnakkain kehittäjän kanssa.",
-      },
-      ship: {
-        name: "Julkaisu",
-        block: "Julkaisu",
-        when: "Julkaisen sen oikeille käyttäjille ja opin siitä, miten sitä todella käytetään.",
-        skip: "Ei koskaan. Julkaisemalla selviää, toimiiko se.",
-      },
-      aiAssisted: {
-        name: "Tekoälyavusteinen työ",
-        block: "Tekoäly",
-        when: "Käytän tekoälyä ideoiden luonnosteluun, koodin kirjoittamiseen tai vaihtoehtojen kokeilemiseen nopeammin.",
-        skip: "Työ vaatii huolellista ajattelua ja aitoa ammattitaitoa, ei nopeutta.",
-      },
-      buildInCode: {
-        name: "Rakentaminen koodilla",
-        block: "Koodaus",
-        when: "Kun rakentaminen on nopein tapa selvittää, toimiiko se, erityisesti asioissa, jotka käyttäjän täytyy päästä kokemaan ja kokeilemaan itse.",
-        skip: "Emme vielä tiedä, mitä olemme rakentamassa.",
-      },
-      tokens: {
-        name: "Tokenit ja järjestelmät",
-        block: "Tokenit & järjestelmät",
-        when: "Pystytän rakennuspalikat ja säännöt (komponentit ja design tokenit), joita koko tiimi voi käyttää uudelleen, sekä niihin kuuluvan dokumentaation.",
-        skip: "Kyseessä on kertaluonteinen projekti, jonka ei tarvitse kasvaa eikä tulla uudelleen käytetyksi.",
-      },
-    },
-  },
 
-  aiProcess: {
-    kicker: "Lähtökohta · Ensimmäinen versio",
-    heading: "Näin prosessini kulkee tekoälyn kanssa",
-    body: "Käytän tekoälyä luonnosteluun ja tarkistamiseen, en päättämiseen. Projektin konteksti kirjoitetaan ensin ylös, jotta tekoäly toimii faktojen eikä arvausten pohjalta, ja oikeat ihmiset testaavat. Asiakasprojekteissa käytän tekoälyä vain silloin, kun asiakas on sen sallinut.",
-    linkLabel: "Lue, miten työskentelen tekoälyn kanssa →",
-  },
 
-  contact: {
-    headingLine1: "Mitä voisimme",
-    headingLine2Before: "tehdä ",
-    headingAccent: "paremmin?",
-    lead: "Kerro, mitä olet rakentamassa, mikä on tiellä ja minne haluat päästä.",
-    linkedin: "Ota yhteyttä LinkedInissä",
-    statuses: ["Avoin työtarjouksille", "Avoin verkostoitumiselle", "Avoin ideoinnille"],
-    statusWidth: "200px",
-    statusSrOnly: "Avoin työtarjouksille, verkostoitumiselle ja ideoinnille",
-  },
 
   partners: {
     heading: "Yhteistyökumppanit",
@@ -530,9 +306,9 @@ export const fi: Dictionary = {
     aboutMe: {
       title: "Lisää minusta", // TODO(review)
       paragraphs: [
-        "Kasvoin pienellä paikkakunnalla Suomessa enkä koskaan kuvitellut päätyväni teknologia-alalle, saati suunnittelijaksi. Opiskelin tietotekniikkaa ja verkkokehitystä, mutta alkuni suunnittelussa oli melkein vahinko: ystäväni pyysi minut mukaan startup-yritykseensä vielä lukiossa, ja siellä pääsin ensimmäistä kertaa tekemään sekä suunnittelutyökaluilla että koodilla. Molemmat ovat kiinnostaneet minua siitä asti.", // TODO(review)
-        "Kymmenen vuotta suunnittelussa, yhdeksän niistä konsulttina, on opettanut minut pärjäämään hyvin erilaisissa ympäristöissä: julkisen sektorin alustoilla, teollisuuden työkaluissa ja ympäristödatajärjestelmissä, usein ainoana suunnittelijana. Olen ollut mukana yli 25 projektissa, ja jokainen on muovannut tapaani tehdä työtä. Siinä oppii huolehtimaan omasta jäljestään, sillä virheet, jotka itse ohittaa, eivät välttämättä jää kenenkään muun kiinni.", // TODO(review)
-        "Arvostan hyvää työnjälkeä, selkeää suuntaa ja toimivaa yhteistyötä. En jää murehtimaan, miten tekoäly muuttaa suunnittelua, vaan toimin käytännönläheisesti: käytän työkaluja, joista on hyötyä, kehitän työtapojani koko ajan ja rakennan edelleen toimivia tuotteita.", // TODO(review)
+        "Tulen alun perin pieneltä paikkakunnalta Satakunnasta enkä koskaan ajatellut päätyväni teknologia-alalle, saati suunnittelijaksi. Opiskelin aikoinaan tietojenkäsittelyä ja sovelluskehitystä, mutta polkuni alalle alkoi lukioaikana, kun eräs kaverini pyysi mukaan hänen startup-yritykseensä. Olin mukana nelisen vuotta, minkä aikana sain vankan kokemuksen sekä koodaus- että suunnittelutyökaluista. Siitä lähtien muotoilu ja koodaus ovat pitäneet otteessaan.",
+        "Olen työskennellyt suunnittelijana kymmenen vuotta, joista yhdeksän konsulttina. Taustani julkisen sektorin alustoista, teollisuuden työkaluista ja ympäristödatasta on opettanut mutkattomaan liikkumiseen eri toimialojen välillä. Yli 25 projektia on opettanut ottamaan työn jäljestä täyden vastuun, tein töitä sitten yksin tai tiimissä.",
+        "Minulle on tärkeää, että töissä on selkeä suunta, tiimissä hyvä henki ja että hommat tehdään kunnolla ja huolella.",
       ],
       linkedin: "Ota yhteyttä LinkedInissä", // TODO(review)
     },
@@ -546,18 +322,15 @@ export const fi: Dictionary = {
       title: "Yhteistyö kanssani", // TODO(review)
       subtitle: "Millaista kanssani on työskennellä.", // TODO(review)
       rows: [
-        { title: "Sanon vastaan tarvittaessa, kunnioittavasti.", body: "Jos jokin ei toimi käyttäjille tai kehittäjille, sanon sen ajoissa. Perustelen aina, enkä vain kerro mielipidettäni." }, // TODO(review)
-        { title: "Keitän kahvit ja tuon mukanani naposteltavaa.", body: "Hyvä työ syntyy hyvässä ilmapiirissä. Pidän tunnelman kevyenä kiireenkin keskellä." }, // TODO(review)
-        { title: "Huomaan yksityiskohdat, joilla on merkitystä.", body: "Kaikkiin yksityiskohtiin ei tarvitse takertua, mutta luottamukseen ja käytettävyyteen vaikuttavat huomaan aina." }, // TODO(review)
-        { title: "Pyydän palautetta jo alussa, en vasta lopussa.", body: "Näytän mieluummin keskeneräisen version ajoissa kuin viimeistellyn liian myöhään, kun mitään ei enää voi muuttaa." }, // TODO(review)
-        { title: "Puolustan sekä käyttäjää että tuotetta rakentavaa kehittäjää.", body: "Hyvän suunnittelun pitää toimia sekä käyttäjälle että toteuttajalle. Yritän pitää molemmat mielessä." }, // TODO(review)
+        { title: "Haastan ajatuksia, en ihmisiä.", body: "Jos jokin ei toimi käyttäjille tai kehittäjille, sanon sen ajoissa. Perustelen aina syyn enkä vain kerro mielipidettäni." },
+        { title: "Keitän kahvit ja huolehdin hyvästä tekemisen meiningistä.", body: "Hyvä työ syntyy hyvässä mielentilassa. Pidän ilmapiirin kevyenä silloinkin, kun kiire on kovimmillaan." },
+        { title: "Huomaan yksityiskohdat, joilla on merkitystä.", body: "Kaikkiin yksityiskohtiin ei tarvitse tarttua, mutta luottamukseen ja käytettävyyteen vaikuttavat saavat aina huomioni." },
+        { title: "Pyydän palautetta heti alussa, en vasta lopussa.", body: "Näytän mieluummin keskeneräisen version ajoissa kuin viimeistellyn liian myöhään, kun mitään ei enää voi muuttaa." },
+        { title: "Ymmärrän sekä käyttäjän tarpeita että kehittäjän arkea.", body: "Hyvän suunnittelun täytyy toimia sekä sen käyttäjälle että toteuttajalle. Yritän olla unohtamatta kumpaakaan." },
       ],
     },
   },
 
-  footer: {
-    credit: "Suunnitellut ja rakentanut Berit. Toteutettu Clauden ja Vercelin avulla.",
-  },
 
   caseStudy: {
     fig: {

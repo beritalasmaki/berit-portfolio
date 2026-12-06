@@ -127,37 +127,6 @@ export const en = {
     heading: "Organizations I have worked with",
   },
 
-  mindTabs: {
-    heading: "How do I work?",
-    aside: "Three questions about how I work.",
-    tablistLabel: "Questions",
-    tabs: [
-      {
-        question: "How do I keep my collaboration skills up to date?",
-        body: "Developer collaboration looks different than it did a few years ago. I stay in the conversation while developers build, instead of handing over a finished design and disappearing. I build working prototypes myself with tools like Claude Design, and I also work directly in code: a component, or a specific part of a site, as a first version for a developer to review. Developers see real components early, with their loading, error and empty states, instead of static images to interpret.",
-        highlight:
-          "On a municipal education system with many municipalities and vendors, I ran the team's daily meetings and created the workshop process the team used to move from research to real concepts.",
-        linkLabel: "See the Municipal Education System case study →",
-        study: "education-platform",
-      },
-      {
-        question: "How do I approach complex problems?",
-        body: "I start by mapping the problem: who is affected, how the work happens today and where it gets stuck. Then I build early concepts and test them with real users. I plan enough to get moving, not every detail in advance, then adapt as we learn. I keep the goal and the measures of success in sight, so each change still points at the goal.",
-        highlight:
-          "Modernizing old environmental data systems meant working with tools researchers had used for years without a clear structure. Instead of waiting for a perfect solution, I focused on releasing something useful quickly, and then improving it based on what we learned.",
-        linkLabel: "See the Environmental Data Systems case study →",
-        study: "environmental-data-tool",
-      },
-      {
-        question: "How do I know a design is ready to build?",
-        body: "I prefer to release something, learn from real feedback, and improve it, instead of spending too much time perfecting a first version nobody has tested yet.",
-        highlight:
-          "A university's digital portal launched as a first version, then kept improving based on real usage after launch.",
-        linkLabel: "See the University Onboarding case study →",
-        study: "university-ai-tool",
-      },
-    ] as { question: string; body: string; highlight: string; linkLabel: string; study: string }[],
-  },
 
   caseStudies: {
     heading: "A closer look at the work.",
@@ -167,7 +136,7 @@ export const en = {
       label: "Design system · Work sample",
       headline: "DS by Berit",
       description:
-        "I built this design system to show that I can create, build, develop and manage one. It has tokens, accessible components and documentation in code, and a matching UI kit in Figma. Design changes start in Figma, and the code is updated to match.",
+        "I built this design system to demonstrate that I can create, build, evolve and govern one. It covers tokens, accessible components and documentation in code, with a matching UI kit in Figma. Changes are designed in Figma first, and the code follows.",
       logoAlt: "DS by Berit logo",
       uiKitCaption: "UI Kit in Figma",
       uiKitAlt: "The Button page in the Figma UI kit, showing every button state in a light and a dark theme.",
@@ -181,202 +150,10 @@ export const en = {
     },
   },
 
-  about: {
-    heading: "About Me",
-    aside: "The person behind the pixels.",
-    closing: "We agree, together, on what success looks like before the work starts.",
-    greeting: "Hey, happy to have you here! ♥",
-    photoAlt: "Berit Alasmäki",
-    paragraphs: [
-      "Growing up in a small town in Finland, I never expected to end up in tech, let alone design. I studied IT and web development, but my real start in design happened almost by accident: a friend brought me into his startup while I was still in high school, and that's where I first got hands-on experience with both design tools and code. I've been curious about both ever since.",
-      "Ten years in design, nine of them as a consultant, taught me to move between very different worlds: public sector platforms, industrial tools, environmental data systems, often as the only designer in the room. I've worked on more than 25 projects, and each one shaped how I work today. That kind of work forces you to care about your craft, because there might not be anyone else to catch what you miss.",
-      "I value quality work, clear focus, and strong collaboration. Instead of worrying about how AI is changing design, I take a practical approach: I use the tools that make sense, keep improving my process, and keep building solid product experiences.",
-    ],
-    linkedin: "Connect on LinkedIn",
-    musicLabel: "Music I keep listening to",
-    musicTitle: "Spotify playlist: music I keep listening to",
-    workingWithMe: {
-      heading: "Working with me",
-      hintHover: "hover for more",
-      hintPress: "press for more",
-      items: [
-        {
-          statement: "I'll push back, respectfully.",
-          detail:
-            "If something won't work for users or developers, I'll say so early. I always explain the reason, not just share an opinion.",
-        },
-        {
-          statement: "I'll make the coffee and bring the snacks.",
-          detail: "Good work happens in a good mood. I like keeping the atmosphere light, even during crunch time.",
-        },
-        {
-          statement: "I'll notice the details that matter.",
-          detail: "Not every detail needs attention, but the ones that affect trust or usability always get mine.",
-        },
-        {
-          statement: "I'll ask for feedback early, not just at the end.",
-          detail: "I'd rather show a rough version early than a polished one too late to change.",
-        },
-        {
-          statement: "I'll speak up for both the user and the developer building it.",
-          detail:
-            "Good design has to work for the person using it and the person building it. I try not to forget either side.",
-        },
-      ],
-    },
-  },
 
-  whatIDo: {
-    heading: "What I do",
-    groups: [
-      {
-        title: "Research and understanding",
-        body: "User research and interviews, usability testing, journey mapping, service blueprints. Finding out how work actually happens before deciding what to build.",
-      },
-      {
-        title: "Design and delivery",
-        body: "UI flows and interface design, process diagrams and prototypes. I read and modify front-end code, and build working components or specific parts of a site in code rather than only static screens.",
-      },
-      {
-        title: "Design systems and DesignOps",
-        body: "Design systems from tokens to components, built so that developers can pull from them directly. DesignOps keeps design and development in step: shared tools, clear naming, documentation and ways of working that help a team deliver consistently.",
-      },
-      {
-        title: "Working with AI tools",
-        body: "I build prototypes and real components with AI tooling, and I know how to direct an agent rather than accept what it produces: writing the rules it works from, and reviewing what came out. I built my own design system this way.",
-      },
-      {
-        title: "Facilitation and co-design",
-        body: "Workshops that bring users, stakeholders and developers to the same table, from mapping today's pain points to co-designing what comes next.",
-      },
-      {
-        title: "Planning and measuring",
-        body: "Supporting a product owner through planning and prioritisation, setting the measures that show whether a design worked, and a lean approach to getting something usable in front of people early.",
-      },
-    ],
-  },
 
-  process: {
-    headingLines: ["Every project gets", "the approach it needs."],
-    intro:
-      "Sometimes that means weeks of research before anything gets drawn. Sometimes it means a prototype in someone's hands the same afternoon. Pick a project type to see how the shape changes.",
-    kindQuestion: "What kind of project?",
-    tablistLabel: "Project type",
-    timelineHeading: "Typical timeline",
-    weekPrefix: "W",
-    weekUnit: "w",
-    decimal: ".",
-    emptyTitle: "Click a step to see how I work.",
-    emptyBody: "Each one has a reason it exists, and a reason I sometimes leave it out.",
-    whenLabel: "When I use this",
-    skipLabel: "I skip this when…",
-    categories: {
-      research: "Research",
-      design: "Design",
-      code: "Code",
-      testing: "Testing",
-      systems: "Systems",
-      ship: "Launch",
-    },
-    tabs: {
-      zeroToOne: { label: "0→1 Product", duration: "~10 weeks" },
-      prototype: { label: "Rapid Prototype", duration: "~2 weeks" },
-      designSystem: { label: "Design System", duration: "~6 weeks" },
-      redesign: { label: "Redesign", duration: "~8 weeks" },
-    },
-    stages: {
-      research: {
-        name: "Research",
-        block: "Research",
-        when: "When I'm working in a new domain, or the problem is tricky. I talk to real users, look around, and find out what actually needs solving.",
-        skip: "The problem is already well understood, or we need to move fast and learn from a real release.",
-      },
-      discovery: {
-        name: "Discovery",
-        block: "Discovery",
-        when: "I talk to the people involved (stakeholders), look at similar products (competitive analysis), and learn what limits we're working with (business constraints).",
-        skip: "It's a small personal project, or the limits are already clear.",
-      },
-      flows: {
-        name: "Flows & IA",
-        block: "Flows & IA",
-        when: "For big products with many paths. I draw out the whole journey (user flows, information architecture) before I design any screens.",
-        skip: "It's a simple tool where there's really only one way through.",
-      },
-      wireframes: {
-        name: "Wireframes",
-        block: "Wireframes",
-        when: "When I need to test if the structure makes sense before I make it look good.",
-        skip: "I already know the direction, or it's faster to just build it.",
-      },
-      ui: {
-        name: "UI Design",
-        block: "UI Design",
-        when: "Making it look and feel right (components, interactions, visual polish).",
-        skip: "We're doing quick prototypes where we just want to learn something fast, not make it pretty.",
-      },
-      testing: {
-        name: "User Testing",
-        block: "User Testing",
-        when: "Before big decisions or launches. I watch real users use it and listen to what they say.",
-        skip: "It's a small change where we can just check the numbers afterward.",
-      },
-      iterate: {
-        name: "Iterate",
-        block: "Iterate",
-        when: "After every round of feedback. The first version is never the final one.",
-        skip: "Never. This step always happens.",
-      },
-      handoff: {
-        name: "Handover",
-        block: "Handover",
-        when: "Writing down exactly what should be built, and working closely with developers so nothing gets lost along the way.",
-        skip: "I'm building it myself, or working side by side with a developer already.",
-      },
-      ship: {
-        name: "Launch",
-        block: "Launch",
-        when: "Release it to real users and learn from how they actually use it.",
-        skip: "Never. Releasing it is how you find out whether it works.",
-      },
-      aiAssisted: {
-        name: "AI-assisted",
-        block: "AI-assisted",
-        when: "Using AI to sketch ideas, write code, or try out options faster.",
-        skip: "The work needs careful thinking and real craft, not speed.",
-      },
-      buildInCode: {
-        name: "Build in Code",
-        block: "Build in Code",
-        when: "When building it is the fastest way to know if it works, especially for things users need to feel and use.",
-        skip: "We still don't know what we're building yet.",
-      },
-      tokens: {
-        name: "Tokens & Systems",
-        block: "Tokens & Systems",
-        when: "Setting up building blocks and rules (components and design tokens) that the whole team can reuse, plus the documentation to go with it.",
-        skip: "It's a one-off project that won't need to grow or be reused.",
-      },
-    },
-  },
 
-  aiProcess: {
-    kicker: "Starting point · First version",
-    heading: "How my process works with AI",
-    body: "I use AI to draft and to check, never to decide. The project's context is written down first, so the AI works from facts and not from guesses, and real people test. In client projects I use this only when the client allows AI tools.",
-    linkLabel: "Read how I work with AI →",
-  },
 
-  contact: {
-    headingLine1: "What could we",
-    headingLine2Before: "make ",
-    headingAccent: "better?",
-    lead: "Tell me what you're building, what's getting in the way, and where you want to go.",
-    linkedin: "Connect on LinkedIn",
-    statuses: ["Open to work", "Open to networking", "Open to brainstorming"],
-    statusWidth: "172px",
-    statusSrOnly: "Open to work, networking, and brainstorming",
-  },
 
   partners: {
     heading: "Collaborators",
@@ -462,14 +239,14 @@ export const en = {
     meta: {
       title: "About Berit Alasmäki | Senior UX & Product Designer",
       description:
-        "Product designer with 10+ years of experience taking complex digital products from zero to one and scaling the systems behind them. Experience, education, skills and how I work.",
+        "Product designer with over ten years of experience in complex digital products and the systems behind them. Experience, education, skills and ways of working.",
     },
     title: "About",
     portraitAlt: "Portrait of Berit Alasmäki against an orange wall.",
-    lead: "I’m a product designer with 10+ years of experience taking complex digital products from zero to one and scaling the systems behind them.",
+    lead: "I’m a product designer who has spent over ten years designing complex digital products and the systems underneath them.",
     paragraphs: [
-      "Most of my work sits in industrial, public sector, education, and environmental data domains often as the sole designer responsible for product direction, UX architecture, and the bridge to engineering. I’m used to stepping into ambiguous problems with domain experts and engineers, defining what actually needs to be built, and shipping working code alongside the team.",
-      "Beyond individual features, I focus on the foundations that let products scale: design systems, cross-team workflows, and shared standards that keep design and engineering aligned as complexity grows.",
+      "Most of my work has been in industrial, public sector, education and environmental data domains. I have often been the only designer on a project, responsible for product direction, UX structure and the handoff to development. Ambiguous situations are familiar territory: I work with domain experts and developers to define what really needs to be built, and I write working code alongside the team.",
+      "More than individual features, I am interested in the foundation that products grow on: design systems, collaboration between teams and shared practices that keep design and development aligned as a product becomes more complex.",
     ],
     facts: {
       location: { label: "Location", lines: ["Remote: anywhere", "Onsite: Helsinki, Finland"] },
@@ -483,19 +260,19 @@ export const en = {
           company: "Gofore Oyj",
           years: "2018—2026",
           role: "Senior UX Designer / Product Designer Consultant",
-          summary: "Designed UI/UX across 25+ digital service projects, scaled design systems and brought AI tools into design workflows.",
+          summary: "I designed interfaces and user experiences across more than 25 digital service projects, scaled design systems and brought AI tools into the design process.",
         },
         {
           company: "Leadin",
           years: "2017",
           role: "Front-end Developer / UX Designer Consultant",
-          summary: "Combined UI design with front-end implementation, building a code-aware way of working with developers.",
+          summary: "I combined UI design with front-end implementation and learned to work with developers with code in mind.",
         },
         {
           company: "Xoop Oy",
           years: "2012—2016",
           role: "Design, Marketing & Product Development",
-          summary: "UI design, branding and digital marketing in a fast-paced startup. A foundation in rapid prototyping and end-to-end product delivery.",
+          summary: "UI design, branding and digital marketing in a fast-growing startup. It gave me a foundation in rapid prototyping and in taking products to completion end to end.",
         },
       ],
     },
@@ -530,9 +307,9 @@ export const en = {
     aboutMe: {
       title: "About me",
       paragraphs: [
-        "Growing up in a small town in Finland, I never expected to end up in tech, let alone design. I studied IT and web development, but my real start in design happened almost by accident: a friend brought me into his startup while I was still in high school, and that's where I first got hands-on experience with both design tools and code. I've been curious about both ever since.",
-        "Ten years in design, nine of them as a consultant, taught me to move between very different worlds: public sector platforms, industrial tools, environmental data systems, often as the only designer in the room. I've worked on more than 25 projects, and each one shaped how I work today. That kind of work forces you to care about your craft, because there might not be anyone else to catch what you miss.",
-        "I value quality work, clear focus and strong collaboration. Instead of worrying about how AI is changing design, I take a practical approach: I use the tools that make sense, keep improving my process, and keep building solid product experiences.",
+        "I come from a small town in Satakunta, and I never expected to end up in tech, let alone design. I studied information technology and software development, but my path into the field began in high school, when a friend invited me to join his startup. I stayed for about four years and gained solid hands-on experience with both code and design tools. Design and code have held my interest ever since.",
+        "I have worked as a designer for ten years, nine of them as a consultant. Work across public sector platforms, industrial tools and environmental data has taught me to move easily between industries. More than 25 projects have taught me to take full responsibility for my output, whether I work alone or in a team.",
+        "What matters to me is a clear direction, a good team spirit and work that is done properly and with care.",
       ],
       linkedin: "Connect on LinkedIn",
     },
@@ -546,18 +323,15 @@ export const en = {
       title: "Working with me",
       subtitle: "What it is like to work together.",
       rows: [
-        { title: "I'll push back, respectfully.", body: "If something won't work for users or developers, I'll say so early. I always explain the reason, not just share an opinion." },
-        { title: "I'll make the coffee and bring the snacks.", body: "Good work happens in a good mood. I like keeping the atmosphere light, even during crunch time." },
-        { title: "I'll notice the details that matter.", body: "Not every detail needs attention, but the ones that affect trust or usability always get mine." },
-        { title: "I'll ask for feedback early, not just at the end.", body: "I'd rather show a rough version early than a polished one too late to change." },
-        { title: "I'll speak up for both the user and the developer building it.", body: "Good design has to work for the person using it and the person building it. I try not to forget either side." },
+        { title: "I challenge ideas, not people.", body: "If something won't work for users or developers, I say so early. I always give my reasons instead of just an opinion." },
+        { title: "I'll make the coffee and look after the team spirit.", body: "Good work comes from a good frame of mind. I keep the atmosphere light even when deadlines are tight." },
+        { title: "I notice the details that matter.", body: "Not every detail needs attention, but the ones that affect trust or usability always get mine." },
+        { title: "I ask for feedback at the start, not only at the end.", body: "I would rather show an unfinished version early than a polished one too late for anything to change." },
+        { title: "I understand both the user's needs and the developer's everyday work.", body: "Good design has to work for the person using it and the person building it. I try to keep both in mind." },
       ],
     },
   },
 
-  footer: {
-    credit: "Designed & built by Berit. Powered by Claude and Vercel.",
-  },
 
   caseStudy: {
     fig: {
