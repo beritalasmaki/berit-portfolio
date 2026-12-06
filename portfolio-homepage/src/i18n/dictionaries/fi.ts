@@ -244,7 +244,7 @@ export const fi: Dictionary = {
     portraitAlt: "Berit Alasmäen muotokuva oranssia seinää vasten.", // TODO(review)
     lead: "Olen tuotesuunnittelija ja suunnitellut yli kymmenen vuoden ajan monimutkaisia digitaalisia tuotteita ja niiden pohjana olevia järjestelmiä.", // TODO(review)
     paragraphs: [
-      "Suurin osa töistäni on ollut teollisuuden, julkisen sektorin, koulutuksen ja ympäristödatan parissa. Olen usein ollut projektin ainoa suunnittelija ja vastannut tuotteen suunnasta, UX-rakenteesta ja siitä, että suunnitelmat siirtyvät kehitykseen. Epäselvät tilanteetkin ovat tuttuja: selvitän asiantuntijoiden ja kehittäjien kanssa, mitä oikeasti pitää rakentaa, ja teen tiimin rinnalla toimivaa koodia.", // TODO(review)
+      "Suurin osa töistäni on ollut teollisuuden, julkisen sektorin, koulutuksen ja ympäristödatan parissa. Olen usein ollut projektin ainoa suunnittelija ja vastannut tuotteen suunnasta, UX-rakenteesta ja siitä, että suunnitelmat siirtyvät kehitykseen. Epäselvät tilanteetkin ovat tuttuja: selvitän asiantuntijoiden ja kehittäjien kanssa, mitä oikeasti pitää rakentaa, ja teen tekoälytyökaluilla toimivia koodiprototyyppejä, joilla ideat pääsee kokeilemaan jo ennen kehitystä.", // TODO(review)
       "Yksittäisiä ominaisuuksia enemmän minua kiinnostaa perusta, jonka varaan tuotteet kasvavat: Design Systemit, tiimien välinen yhteistyö ja yhteiset käytännöt, jotka pitävät suunnittelun ja kehityksen samalla linjalla tuotteen monimutkaistuessa.", // TODO(review)
     ],
     facts: {

@@ -245,7 +245,7 @@ export const en = {
     portraitAlt: "Portrait of Berit Alasmäki against an orange wall.",
     lead: "I’m a product designer who has spent over ten years designing complex digital products and the systems underneath them.",
     paragraphs: [
-      "Most of my work has been in industrial, public sector, education and environmental data domains. I have often been the only designer on a project, responsible for product direction, UX structure and the handoff to development. Ambiguous situations are familiar territory: I work with domain experts and developers to define what really needs to be built, and I write working code alongside the team.",
+      "Most of my work has been in industrial, public sector, education and environmental data domains. I have often been the only designer on a project, responsible for product direction, UX structure and the handoff to development. Ambiguous situations are familiar territory: I work with domain experts and developers to define what really needs to be built, and I use AI tools to build working prototypes in code, so ideas can be tried out before development starts.",
       "More than individual features, I am interested in the foundation that products grow on: design systems, collaboration between teams and shared practices that keep design and development aligned as a product becomes more complex.",
     ],
     facts: {
