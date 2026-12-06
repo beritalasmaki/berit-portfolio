@@ -31,6 +31,7 @@ export const educationFigma: CaseFigma = {
   }),
   glance: [
     { label: "Problem", text: "Outdated school systems were cumbersome to use and worked poorly together. Seven municipalities wanted one service instead of separate ones." },
+    { label: "My role", text: "I started as a UX & Product Designer and later took overall responsibility for the design, including the Design System's UI kit, accessibility and user research." },
     { label: "Solutions", text: "Workflows designed together with users, one UI kit for all teams and vendors, and a service that also works on a phone." },
     { label: "Outcome", text: "Pilot users found the service easy to use, logical and modern. Live in five municipalities from autumn 2026." },
   ],
@@ -260,6 +261,7 @@ export const educationFigmaFi: CaseFigma = {
   }),
   glance: [
     { label: "Ongelma", text: "Vanhat koulujärjestelmät olivat raskaita käyttää eivätkä toimineet hyvin yhteen. Seitsemän kuntaa halusi erillisten järjestelmien tilalle yhden palvelun." },
+    { label: "Roolini", text: "Aloitin UX- ja tuotesuunnittelijana ja otin myöhemmin kokonaisvastuun suunnittelusta, myös Design Systemin UI Kitistä, saavutettavuudesta ja käyttäjätutkimuksesta." },
     { label: "Ratkaisut", text: "Työnkulut suunniteltiin yhdessä käyttäjien kanssa, kaikki tiimit ja toimittajat käyttivät samaa UI Kitiä, ja palvelu toimii myös puhelimella." },
     { label: "Lopputulos", text: "Pilottikäyttäjien mielestä palvelu oli helppokäyttöinen, looginen ja moderni. Syksyllä 2026 käytössä viidessä kunnassa." },
   ],
