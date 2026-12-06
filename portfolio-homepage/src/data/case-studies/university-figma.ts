@@ -27,6 +27,7 @@ export const universityFigma: CaseFigma = {
   }),
   glance: [
     { label: "Problem", text: "A major university's information was scattered across many separate websites, so students, staff and visitors often didn't know where to start looking." },
+    { label: "My role", text: "Senior UX & Product Designer. I turned early concepts into real screens, designed the AI search flow, tested with users and kept improving the service after launch." },
     { label: "Solutions", text: "One front page and one AI-powered search entry point for all services, accessible and mobile-friendly from day one." },
     { label: "Outcome", text: "Confirmed by interviews and surveys after launch: people found answers faster, and simple questions moved to self-service." },
   ],
@@ -141,6 +142,7 @@ export const universityFigmaFi: CaseFigma = {
   }),
   glance: [
     { label: "Ongelma", text: "Suuren yliopiston tieto oli hajallaan monilla erillisillä verkkosivustoilla, eivätkä opiskelijat, henkilökunta tai vierailijat tienneet, mistä etsiä." },
+    { label: "Roolini", text: "Senior UX- ja tuotesuunnittelija. Muutin varhaiset konseptit oikeiksi näkymiksi, suunnittelin tekoälyhaun käyttäjäpolun, testasin käyttäjillä ja kehitin palvelua julkaisun jälkeen." },
     { label: "Ratkaisut", text: "Yksi etusivu ja tekoälyhakuun perustuva yhteinen aloituspiste kaikkiin palveluihin. Palvelu suunniteltiin alusta asti saavutettavaksi ja toimivaksi puhelimella." },
     { label: "Lopputulos", text: "Julkaisun jälkeiset haastattelut ja kyselyt vahvistivat: vastaukset löytyvät nopeammin ja yksinkertaiset kysymykset hoituvat itsepalveluna." },
   ],

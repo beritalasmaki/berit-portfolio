@@ -39,6 +39,7 @@ export const environmentalFigma: CaseFigma = {
   },
   glance: [
     { label: "Problem", text: "Researchers managed and analysed critical data with outdated tools and often fell back on Excel just to make sense of it." },
+    { label: "My role", text: "The institute's only UX designer. I did the UX and interface design and the discovery work with specialists across several systems." },
     { label: "Solutions", text: "Map and table views in one experience, and analytics views that replace manual Excel work." },
     { label: "Outcome", text: "Several systems rebuilt around how researchers work, with simpler sample tracking and built-in analytics." },
   ],
@@ -171,6 +172,7 @@ export const environmentalFigmaFi: CaseFigma = {
   },
   glance: [
     { label: "Ongelma", text: "Tutkijat hallitsivat ja analysoivat kriittistä dataansa vanhentuneilla työkaluilla ja turvautuivat usein Exceliin, jotta datasta sai edes jotain selvää." },
+    { label: "Roolini", text: "Laitoksen ainoa UX-suunnittelija. Vastasin UX- ja käyttöliittymäsuunnittelusta sekä asiantuntijoiden kanssa tehdystä esiselvityksestä usean järjestelmän parissa." },
     { label: "Ratkaisut", text: "Kartta- ja taulukkonäkymät yhtenä kokonaisuutena sekä analytiikkanäkymät, jotka korvaavat käsin tehtyä Excel-työtä." },
     { label: "Lopputulos", text: "Useita järjestelmiä rakennettiin uudelleen sen mukaan, miten tutkijat työskentelevät. Näytteiden seuranta helpottui, ja analytiikka tuli osaksi järjestelmää." },
   ],
