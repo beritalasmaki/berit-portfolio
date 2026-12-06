@@ -530,9 +530,9 @@ export const fi: Dictionary = {
     aboutMe: {
       title: "Lisää minusta", // TODO(review)
       paragraphs: [
-        "Kasvoin pienellä paikkakunnalla Suomessa enkä koskaan kuvitellut päätyväni teknologia-alalle, saati suunnittelijaksi. Opiskelin tietotekniikkaa ja verkkokehitystä, mutta alkuni suunnittelussa oli melkein vahinko: ystäväni pyysi minut mukaan startup-yritykseensä vielä lukiossa, ja siellä pääsin ensimmäistä kertaa tekemään sekä suunnittelutyökaluilla että koodilla. Molemmat ovat kiinnostaneet minua siitä asti.", // TODO(review)
-        "Kymmenen vuotta suunnittelussa, yhdeksän niistä konsulttina, on opettanut minut pärjäämään hyvin erilaisissa ympäristöissä: julkisen sektorin alustoilla, teollisuuden työkaluissa ja ympäristödatajärjestelmissä, usein ainoana suunnittelijana. Olen ollut mukana yli 25 projektissa, ja jokainen on muovannut tapaani tehdä työtä. Siinä oppii huolehtimaan omasta jäljestään, sillä virheet, jotka itse ohittaa, eivät välttämättä jää kenenkään muun kiinni.", // TODO(review)
-        "Arvostan hyvää työnjälkeä, selkeää suuntaa ja toimivaa yhteistyötä. En jää murehtimaan, miten tekoäly muuttaa suunnittelua, vaan toimin käytännönläheisesti: käytän työkaluja, joista on hyötyä, kehitän työtapojani koko ajan ja rakennan edelleen toimivia tuotteita.", // TODO(review)
+        "Tulen alun perin pieneltä paikkakunnalta Satakunnasta enkä koskaan ajatellut päätyväni teknologia-alalle, saati suunnittelijaksi. Opiskelin aikoinaan tietojenkäsittelyä ja sovelluskehitystä, mutta polkuni alalle alkoi lukioaikana, kun eräs kaverini pyysi mukaan hänen startup-yritykseensä. Olin mukana nelisen vuotta, minkä aikana sain vankan kokemuksen sekä koodaus- että suunnittelutyökaluista. Siitä lähtien muotoilu ja koodaus ovat pitäneet otteessaan.",
+        "Olen työskennellyt suunnittelijana kymmenen vuotta, joista yhdeksän konsulttina. Taustani julkisen sektorin alustoista, teollisuuden työkaluista ja ympäristödatasta on opettanut mutkattomaan liikkumiseen eri toimialojen välillä. Yli 25 projektia on opettanut ottamaan työn jäljestä täyden vastuun, tein töitä sitten yksin tai tiimissä.",
+        "Minulle on tärkeää, että töissä on selkeä suunta, tiimissä hyvä henki ja että hommat tehdään kunnolla ja huolella.",
       ],
       linkedin: "Ota yhteyttä LinkedInissä", // TODO(review)
     },
@@ -546,11 +546,11 @@ export const fi: Dictionary = {
       title: "Yhteistyö kanssani", // TODO(review)
       subtitle: "Millaista kanssani on työskennellä.", // TODO(review)
       rows: [
-        { title: "Sanon vastaan tarvittaessa, kunnioittavasti.", body: "Jos jokin ei toimi käyttäjille tai kehittäjille, sanon sen ajoissa. Perustelen aina, enkä vain kerro mielipidettäni." }, // TODO(review)
-        { title: "Keitän kahvit ja tuon mukanani naposteltavaa.", body: "Hyvä työ syntyy hyvässä ilmapiirissä. Pidän tunnelman kevyenä kiireenkin keskellä." }, // TODO(review)
-        { title: "Huomaan yksityiskohdat, joilla on merkitystä.", body: "Kaikkiin yksityiskohtiin ei tarvitse takertua, mutta luottamukseen ja käytettävyyteen vaikuttavat huomaan aina." }, // TODO(review)
-        { title: "Pyydän palautetta jo alussa, en vasta lopussa.", body: "Näytän mieluummin keskeneräisen version ajoissa kuin viimeistellyn liian myöhään, kun mitään ei enää voi muuttaa." }, // TODO(review)
-        { title: "Puolustan sekä käyttäjää että tuotetta rakentavaa kehittäjää.", body: "Hyvän suunnittelun pitää toimia sekä käyttäjälle että toteuttajalle. Yritän pitää molemmat mielessä." }, // TODO(review)
+        { title: "Haastan ajatuksia, en ihmisiä.", body: "Jos jokin ei toimi käyttäjille tai kehittäjille, sanon sen ajoissa. Perustelen aina syyn enkä vain kerro mielipidettäni." },
+        { title: "Keitän kahvit ja huolehdin hyvästä tekemisen meiningistä.", body: "Hyvä työ syntyy hyvässä mielentilassa. Pidän ilmapiirin kevyenä silloinkin, kun kiire on kovimmillaan." },
+        { title: "Huomaan yksityiskohdat, joilla on merkitystä.", body: "Kaikkiin yksityiskohtiin ei tarvitse tarttua, mutta luottamukseen ja käytettävyyteen vaikuttavat saavat aina huomioni." },
+        { title: "Pyydän palautetta heti alussa, en vasta lopussa.", body: "Näytän mieluummin keskeneräisen version ajoissa kuin viimeistellyn liian myöhään, kun mitään ei enää voi muuttaa." },
+        { title: "Ymmärrän sekä käyttäjän tarpeita että kehittäjän arkea.", body: "Hyvän suunnittelun täytyy toimia sekä sen käyttäjälle että toteuttajalle. Yritän olla unohtamatta kumpaakaan." },
       ],
     },
   },
