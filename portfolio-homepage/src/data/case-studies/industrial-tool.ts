@@ -173,6 +173,7 @@ export const industrialTool: CaseStudy = {
   roleLabel: "UX Designer (sole designer on the project)",
   focusLabel: "Expert tools, data visualization, and Design System modernization",
   categoryTag: "Industrial Platform",
+  cardTags: ["Product evolution", "Design System", "Solo designer"],
   skillTags: [
     {
       label: "UX & Interface Design",

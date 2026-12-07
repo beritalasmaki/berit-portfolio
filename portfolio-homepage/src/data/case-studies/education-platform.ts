@@ -206,6 +206,7 @@ export const educationPlatform: CaseStudy = {
   methods: ["User interviews", "Co-design workshops", "Usability testing", "Discovery research", "Journey Mapping"],
 
   categoryTag: "Public Sector Education System",
+  cardTags: ["0→1", "Design System", "DesignOps", "Design ownership"],
   figma: educationFigma,
   story: {
     facts: [

@@ -130,11 +130,13 @@ export const en = {
 
   caseStudies: {
     heading: "A closer look at the work.",
+    tagsLabel: "Project keywords",
     projectOne: "project",
     projectMany: "projects",
     designSystem: {
       label: "Design system · Work sample",
       headline: "DS by Berit",
+      tags: ["Design System", "DesignOps"],
       description:
         "I built this design system to demonstrate that I can create, build, evolve and govern one. It covers tokens, accessible components and documentation in code, with a matching UI kit in Figma. Changes are designed in Figma first, and the code follows.",
       logoAlt: "DS by Berit logo",

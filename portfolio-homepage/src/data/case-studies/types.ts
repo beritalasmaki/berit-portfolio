@@ -37,6 +37,8 @@ export type CaseStudySummary = {
   thumbnail: string;
   thumbnailAlt: string;
   ctaLabel: string;
+  /** Keywords on the home page card: kind of work, skill areas and team set-up. */
+  cardTags: string[];
   /**
    * Body copy for this study's card in *other* case studies' "Other case
    * studies" cross-link section — deliberately separate copy from the

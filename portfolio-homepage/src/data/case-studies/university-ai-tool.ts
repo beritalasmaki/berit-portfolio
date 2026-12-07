@@ -36,6 +36,7 @@ export const universityAiTool: CaseStudy = {
   roleLabel: "Senior UX & Product Designer",
   focusLabel: "UX/UI Design, AI search flow, service architecture, Design System adoption, post-launch iteration",
   categoryTag: "AI Search Platform",
+  cardTags: ["0→1", "AI", "Design team"],
   skillTags: [
     {
       label: "AI Search Flow",

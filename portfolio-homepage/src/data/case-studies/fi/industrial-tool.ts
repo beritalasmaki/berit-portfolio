@@ -101,6 +101,7 @@ export const industrialToolFi: CaseStudy = {
   roleLabel: "UX-suunnittelija (projektin ainoa suunnittelija)",
   focusLabel: "Asiantuntijatyökalut, datan visualisointi ja Design Systemin uudistaminen",
   categoryTag: "Teollisuusalusta",
+  cardTags: ["Jatkokehitys", "Design System", "Yksin suunnittelijana"],
   skillTags: [
     {
       label: "UX- ja käyttöliittymäsuunnittelu",

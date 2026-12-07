@@ -166,6 +166,7 @@ export const educationPlatformFi: CaseStudy = {
   ],
 
   categoryTag: "Julkisen sektorin koulutusjärjestelmä",
+  cardTags: ["0→1", "Design System", "DesignOps", "Suunnittelun päävastuu"],
   figma: educationFigmaFi,
   story: {
     facts: [
