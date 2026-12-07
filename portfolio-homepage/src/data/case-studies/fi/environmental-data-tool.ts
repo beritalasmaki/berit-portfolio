@@ -40,6 +40,7 @@ export const environmentalDataToolFi: CaseStudy = {
   focusLabel:
     "Vanhentuneiden datajärjestelmien uudistaminen, UX/UI-suunnittelun ja kevyen palvelumuotoilun yhdistäminen",
   categoryTag: "Data-alusta",
+  cardTags: ["Vanhojen järjestelmien uudistus", "UX/UI-suunnittelu", "Palvelumuotoilu", "Yksin suunnittelijana"],
   skillTags: [
     {
       label: "Vanhojen järjestelmien uudistaminen",

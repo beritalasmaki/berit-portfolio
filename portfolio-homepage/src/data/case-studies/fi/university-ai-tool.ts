@@ -40,6 +40,7 @@ export const universityAiToolFi: CaseStudy = {
   focusLabel:
     "UX/UI-suunnittelu, tekoälyhaun käyttäjäpolku, palveluarkkitehtuuri, Design Systemin käyttöönotto ja julkaisun jälkeinen kehitys",
   categoryTag: "Tekoälyhakualusta",
+  cardTags: ["0→1", "Tekoäly", "Suunnittelutiimi"],
   skillTags: [
     {
       label: "Tekoälyhaun käyttäjäpolku",

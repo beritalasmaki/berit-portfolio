@@ -36,6 +36,7 @@ export const environmentalDataTool: CaseStudy = {
   roleLabel: "UI/UX Designer (sole designer, long-term client relationship)",
   focusLabel: "Modernizing outdated data systems, combining UX/UI design with lightweight service design",
   categoryTag: "Data Platform",
+  cardTags: ["Modernisation", "UX/UI design", "Service design", "Solo designer"],
   skillTags: [
     {
       label: "Modernizing Old Systems",

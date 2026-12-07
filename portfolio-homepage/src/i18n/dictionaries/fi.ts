@@ -131,11 +131,13 @@ export const fi: Dictionary = {
 
   caseStudies: {
     heading: "Tarkempi katsaus projekteihini.",
+    tagsLabel: "Projektin avainsanat",
     projectOne: "projekti",
     projectMany: "projektia",
     designSystem: {
       label: "Design System · Työnäyte",
       headline: "DS by Berit",
+      tags: ["Design System", "DesignOps"],
       description:
         "Rakensin tämän Design Systemin osoittaakseni, että osaan luoda, rakentaa, kehittää ja hallinnoida sellaista. Siihen kuuluvat tokenit, saavutettavat komponentit ja dokumentaatio koodina sekä vastaava UI Kit Figmassa. Muutokset suunnitellaan ensin Figmassa, ja koodi päivitetään niiden mukaan.",
       logoAlt: "DS by Beritin logo",
