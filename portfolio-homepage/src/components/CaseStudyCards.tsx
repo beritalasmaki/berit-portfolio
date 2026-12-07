@@ -74,7 +74,9 @@ export default function CaseStudyCards({ locale, copy }: { locale: Locale; copy:
                   {study.headline}
                 </h3>
                 <p className="m-0 text-body-lg text-body max-w-prose">{study.description}</p>
-                <TagList tags={study.cardTags} label={copy.tagsLabel} />
+                <div className="mb-4 md:mb-0">
+                  <TagList tags={study.cardTags} label={copy.tagsLabel} />
+                </div>
                 <span className="text-nav font-semibold text-ink border-b border-accent pb-2 self-start whitespace-nowrap transition-[border-color] duration-200 ease-linear group-hover:border-accent-dark group-focus-visible:border-accent-dark">
                   {study.ctaLabel}
                 </span>
@@ -110,7 +112,9 @@ export default function CaseStudyCards({ locale, copy }: { locale: Locale; copy:
               {copy.designSystem.headline}
             </h3>
             <p className="m-0 text-body-lg text-body max-w-prose">{copy.designSystem.description}</p>
-            <TagList tags={copy.designSystem.tags} label={copy.tagsLabel} />
+            <div className="mb-4 md:mb-0">
+              <TagList tags={copy.designSystem.tags} label={copy.tagsLabel} />
+            </div>
             <div className="flex flex-wrap gap-x-8 gap-y-4">
               {/* The use case is an internal page, so it is a normal link in
                   the same tab. The page is English only for now, so the Finnish
