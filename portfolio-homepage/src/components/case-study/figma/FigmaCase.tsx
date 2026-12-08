@@ -557,7 +557,7 @@ export default function FigmaCase({
               <figcaption className={LABEL}>{f.outcome.quoteSource}</figcaption>
             </figure>
             )}
-            <ul className={`m-0 mt-10 grid list-none grid-cols-1 gap-8 p-0 sm:grid-cols-2 lg:gap-5 ${f.outcome.impact.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+            <ul className={`m-0 mt-10 grid list-none grid-cols-1 gap-8 p-0 sm:grid-cols-2 lg:gap-5 ${f.outcome.impact.length === 3 || f.outcome.impact.length === 6 ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
               {f.outcome.impact.map((c) => (
                 <li key={c.title} className="flex flex-col gap-3">
                   {BAR}
