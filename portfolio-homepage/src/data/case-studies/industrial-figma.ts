@@ -163,11 +163,11 @@ export const industrialFigma: CaseFigma = {
   outcome: {
     heading: "Outcome",
     lead: "Less manual work, more trust in the tool",
-    text: "When the dose is exactly right, less chemical is used and costs come down. The right dose comes from following the process with reliable data, and customers and experts made those decisions in the views I designed.",
+    text: "When the dose is exactly right, costs come down and the process stays under control. The right dose comes from following the process with reliable data, and customers and experts made those decisions in the views I designed.",
     results: [
-      { work: "Calculation tool", enabled: "Experts calculated the right amount of chemical step by step", value: "55 %", label: "less chemical: under half of what was used before" },
-      { work: "Calculation tool", enabled: "Chemical was dosed only as much as needed", value: "15 %", label: "less chemical for the same cleaning result" },
-      { work: "Dashboards and reports", enabled: "The process was visible around the clock, so manual dosing could be dropped", value: "19 %", label: "less chemical: almost a fifth was no longer needed" },
+      { work: "Calculation tool", enabled: "Experts calculated the right dose step by step", value: "55 %", label: "less chemical: under half of what was used before" },
+      { work: "Calculation tool", enabled: "The dose matched what the process actually needed", value: "15 %", label: "saved with no loss in cleaning quality" },
+      { work: "Dashboards and reports", enabled: "The process was visible around the clock, so staff no longer had to dose by hand", value: "19 %", label: "of the chemical was no longer needed, and routine work dropped" },
     ],
     quote: "Now we know what's happening around the clock. The dashboards are great and the reports precise.",
     quoteSource: "A plant's process expert, on dosing moving from manual to automatic",
@@ -340,11 +340,11 @@ export const industrialFigmaFi: CaseFigma = {
   outcome: {
     heading: "Lopputulos",
     lead: "Vähemmän käsityötä, enemmän luottamusta työkaluun",
-    text: "Kun annostelu on juuri oikea, kemikaalia kuluu vähemmän ja kustannukset laskevat. Oikean määrän löytää seuraamalla prosessia luotettavan datan avulla, ja asiakkaat ja asiantuntijat tekivät nämä päätökset niissä näkymissä, jotka suunnittelin.",
+    text: "Kun annostelu on juuri oikea, kustannukset laskevat ja prosessi pysyy hallinnassa. Oikean määrän löytää seuraamalla prosessia luotettavan datan avulla, ja asiakkaat ja asiantuntijat tekivät nämä päätökset niissä näkymissä, jotka suunnittelin.",
     results: [
-      { work: "Laskentatyökalu", enabled: "Asiantuntija laski oikean kemikaalimäärän vaihe vaiheelta", value: "55 %", label: "vähemmän kemikaalia: alle puolet entisestä" },
-      { work: "Laskentatyökalu", enabled: "Kemikaalia annosteltiin vain sen verran kuin tarvittiin", value: "15 %", label: "vähemmän kemikaalia samaan puhdistustulokseen" },
-      { work: "Dashboardit ja raportit", enabled: "Prosessin näki ympäri vuorokauden, joten käsin annostelusta voitiin luopua", value: "19 %", label: "vähemmän kemikaalia: lähes viidennes jäi tarpeettomaksi" },
+      { work: "Laskentatyökalu", enabled: "Asiantuntija laski oikean annoksen vaihe vaiheelta", value: "55 %", label: "vähemmän kemikaalia: alle puolet entisestä" },
+      { work: "Laskentatyökalu", enabled: "Annostelu vastasi prosessin todellista tarvetta", value: "15 %", label: "säästö ilman, että puhdistustulos heikkeni" },
+      { work: "Dashboardit ja raportit", enabled: "Prosessin näki ympäri vuorokauden, joten käsin annostelusta voitiin luopua", value: "19 %", label: "kemikaalista jäi tarpeettomaksi, ja rutiinityö väheni" },
     ],
     quote: "Nyt tiedämme, mitä tapahtuu ympäri vuorokauden. Dashboardit ovat hyviä ja raportit tarkkoja.",
     quoteSource: "Puhdistamon prosessiasiantuntija, kun annostelu siirtyi käsin tehtävästä automaattiseksi",
