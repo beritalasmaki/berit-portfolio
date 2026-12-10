@@ -45,9 +45,8 @@ function ChristmasHat({ animated }: { animated: boolean }) {
       <path d={CONE_REST} fill="#FF6418" stroke={INK} strokeWidth="1.6" strokeLinejoin="round">
         {animated && <animate attributeName="d" values={CONE_FRAMES} {...FLUTTER} />}
       </path>
-      {/* Light on the left side of the cone, a fold of shade on the right. */}
-      <path d="M12 31C13 20 20 9 30 4C24 12 20 22 19 31Z" fill="#FF9A4D" />
-      <path d="M44 31C46 22 50 15 55 12C54 19 56 26 58 31Z" fill="#E2460C" />
+      {/* A soft darker-orange shadow where the cone meets the fur, for depth. */}
+      <path d="M7 34C7 31 7.3 28.5 8 26Q34 32 59.4 25C60.3 28 61 31 62 34Z" fill="#D9480C" />
       <g>
         {animated && <animateTransform attributeName="transform" type="translate" values={POMPOM_FRAMES} {...FLUTTER} />}
         <g transform={animated ? undefined : "translate(82 14)"}>
