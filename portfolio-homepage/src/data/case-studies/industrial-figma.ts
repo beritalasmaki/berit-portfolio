@@ -30,9 +30,9 @@ export const industrialFigma: CaseFigma = {
   heroVideo: {
     src: `${VIDEO}/kem-autosave-demo.mp4`,
     poster: `${VIDEO}/kem-autosave-poster.jpg`,
-    label: "Screen recording of testing auto-save on the dashboard page",
-    duration: "0:27",
-    summary: "Dashboard: testing auto-save and version history",
+    label: "Screen recording of dragging, resizing and auto-saving widgets on the dashboard page",
+    duration: "0:41",
+    summary: "Dashboard: dragging, resizing and auto-save",
     width: 1440,
     height: 900,
     inLaptop: true,
@@ -106,7 +106,18 @@ export const industrialFigma: CaseFigma = {
         ],
       },
       {
-        title: "4. Auto-save",
+        title: "4. Designing the dashboard edit mode",
+        text: "The dashboard is a grid, and edit mode needs rules that keep it tidy while people drag widgets around. Every widget has a set size: Trend plot, Cross-correlation, Box plot and Datapoint table take two slots because they need width to be read, while Indicator, KPI box, Distribution and Traffic light take one. A row has five slots, or six when the side navigation is hidden. Empty slots show as pale \"Drop widget here\" placeholders, so users see where a widget fits. When a wide widget is dragged over a slot, the neighbouring slot slides aside and the target widens to two slots. After the drop, the rest of the row stays free for smaller widgets. A widget can also be resized by dragging its edge. It snaps to one or two slots and only grows when the next slot is free. The video is an interactive prototype of this logic.",
+        figures: [
+          {
+            images: [],
+            caption: "",
+            video: { src: `${VIDEO}/kem-autosave-demo.mp4`, width: 1440, height: 900, label: "Screen recording of dragging widgets onto the dashboard grid, resizing a widget by its edge and turning auto-save on", caption: "Prototype: dragging, resizing and auto-save in the Edit dashboard panel" },
+          },
+        ],
+      },
+      {
+        title: "5. Auto-save",
         text: "Work was lost when a save was missed or the connection dropped, especially at remote plants. Auto-save is a toggle, so people who like to try changes first can still save by hand.",
         figures: [
           {
@@ -115,12 +126,11 @@ export const industrialFigma: CaseFigma = {
               img("ind-share.webp", 2880, 2240, { alt: "The Share dashboard panel with people, their access and a copy link", caption: "Sharing a dashboard" }),
             ],
             caption: "Auto-save with version history, and sharing a dashboard",
-            video: { src: `${VIDEO}/kem-autosave-demo.mp4`, width: 1440, height: 900, label: "Screen recording of auto-save in the Edit dashboard panel", caption: "Demo: auto-save in the Edit dashboard panel" },
           },
         ],
       },
       {
-        title: "5. An alert system as a side project",
+        title: "6. An alert system as a side project",
         text: "A separate project for tank levels and fault situations: a desktop app and a touch-screen version at the plants. Every state has a text label as well as a colour, and the plant screen is built for fingers.",
         figures: [
           {
@@ -134,7 +144,7 @@ export const industrialFigma: CaseFigma = {
         ],
       },
       {
-        title: "6. The finished platform",
+        title: "7. The finished platform",
         text: "Everything shown here was released, on desktop and mobile.",
         figures: [
           {
@@ -209,9 +219,9 @@ export const industrialFigmaFi: CaseFigma = {
   heroVideo: {
     src: `${VIDEO}/kem-autosave-demo.mp4`,
     poster: `${VIDEO}/kem-autosave-poster.jpg`,
-    label: "Näytön tallenne automaattisen tallennuksen testaamisesta dashboard-sivulla",
-    duration: "0:27",
-    summary: "Dashboard: automaattisen tallennuksen testaus",
+    label: "Näytön tallenne widgettien raahaamisesta, koon muuttamisesta ja automaattisesta tallennuksesta dashboard-sivulla",
+    duration: "0:41",
+    summary: "Dashboard: raahaus, koon muutos ja automaattinen tallennus",
     width: 1440,
     height: 900,
     inLaptop: true,
@@ -285,7 +295,18 @@ export const industrialFigmaFi: CaseFigma = {
         ],
       },
       {
-        title: "4. Automaattinen tallennus",
+        title: "4. Dashboardin muokkaustilan suunnittelu",
+        text: "Dashboard on ruudukko, ja muokkaustilaan tarvittiin säännöt, jotka pitävät sen siistinä, kun widgettejä raahataan ympäriinsä. Jokaisella widgetillä on vakiokoko: Trend plot, Cross-correlation, Box plot ja Datapoint table vievät kaksi paikkaa, koska ne tarvitsevat leveyttä ollakseen luettavia, ja Indicator, KPI box, Distribution ja Traffic light yhden. Rivillä on viisi paikkaa, tai kuusi, kun sivunavigaatio on piilotettu. Tyhjät paikat näkyvät vaaleina Drop widget here -pohjina, joten käyttäjä näkee, mihin widget mahtuu. Kun leveää widgettiä raahataan paikan päälle, viereinen paikka väistyy sivuun ja kohde levenee kahden paikan levyiseksi. Pudotuksen jälkeen rivin loppuosa jää vapaaksi pienemmille widgeteille. Widgetin kokoa voi myös muuttaa vetämällä reunasta. Se napsahtaa yhden tai kahden paikan kokoon ja kasvaa vain, jos seuraava paikka on vapaa. Video on interaktiivinen prototyyppi tästä logiikasta.",
+        figures: [
+          {
+            images: [],
+            caption: "",
+            video: { src: `${VIDEO}/kem-autosave-demo.mp4`, width: 1440, height: 900, label: "Näytön tallenne widgettien raahaamisesta dashboardin ruudukkoon, widgetin koon muuttamisesta reunasta ja automaattisen tallennuksen päälle kytkemisestä", caption: "Prototyyppi: raahaus, koon muutos ja automaattinen tallennus Edit dashboard -paneelissa" },
+          },
+        ],
+      },
+      {
+        title: "5. Automaattinen tallennus",
         text: "Työ katosi, kun tallennus unohtui tai yhteys katkesi, erityisesti etätehtailla. Automaattisen tallennuksen voi kytkeä pois päältä, jolloin muutoksia voi kokeilla ensin ja tallentaa vasta sitten käsin.",
         figures: [
           {
@@ -294,12 +315,11 @@ export const industrialFigmaFi: CaseFigma = {
               img("ind-share.webp", 2880, 2240, { alt: "Dashboardin jakaminen: henkilöt, heidän oikeutensa ja linkin kopiointi", caption: "Dashboardin jakaminen" }),
             ],
             caption: "Automaattinen tallennus ja versiohistoria sekä dashboardin jakaminen",
-            video: { src: `${VIDEO}/kem-autosave-demo.mp4`, width: 1440, height: 900, label: "Näytön tallenne automaattisesta tallennuksesta Edit dashboard -paneelissa", caption: "Esittely: automaattinen tallennus Edit dashboard -paneelissa" },
           },
         ],
       },
       {
-        title: "5. Hälytysjärjestelmä sivuprojektina",
+        title: "6. Hälytysjärjestelmä sivuprojektina",
         text: "Erillinen projekti säiliöiden pinnoille ja vikatilanteille: työpöytäsovellus ja kosketusnäytöllinen versio tehtaille. Jokaisella tilalla on värin lisäksi tekstimerkintä, ja tehtaan näyttö on suunniteltu sormella käytettäväksi.",
         figures: [
           {
@@ -313,7 +333,7 @@ export const industrialFigmaFi: CaseFigma = {
         ],
       },
       {
-        title: "6. Valmis alusta",
+        title: "7. Valmis alusta",
         text: "Kaikki tässä esitelty julkaistiin sekä työpöytä- että mobiiliversiona.",
         figures: [
           {

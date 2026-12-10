@@ -89,12 +89,14 @@ function Step({ step, copy }: { step: FigmaStep; copy: Dictionary["caseStudy"] }
       )}
       {step.figures?.map((row) => (
         <div key={row.caption} className="flex flex-col gap-6">
-          <FigmaFigures
-            images={row.images}
-            caption={row.caption}
-            copy={copy}
-            aspect={row.images.length === 1 && row.images[0].width / row.images[0].height > 1.5 ? 926 / 520 : undefined}
-          />
+          {row.images.length > 0 && (
+            <FigmaFigures
+              images={row.images}
+              caption={row.caption}
+              copy={copy}
+              aspect={row.images.length === 1 && row.images[0].width / row.images[0].height > 1.5 ? 926 / 520 : undefined}
+            />
+          )}
           {row.video && <FigmaVideo video={row.video} playLabel={copy.fig.playDemo} />}
         </div>
       ))}

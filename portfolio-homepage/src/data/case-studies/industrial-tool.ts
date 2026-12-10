@@ -358,6 +358,14 @@ export const industrialTool: CaseStudy = {
           ],
         },
         {
+          title: "Designing the dashboard edit mode",
+          paragraphs: [
+            "The dashboard is a grid, and edit mode needed rules that keep it tidy while people drag widgets around. Every widget has a set size: Trend plot, Cross-correlation, Box plot and Datapoint table take two slots because they need width to be read, while Indicator, KPI box, Distribution and Traffic light take one.",
+            "A row has five slots, or six when the side navigation is hidden. Empty slots show as pale \"Drop widget here\" placeholders, so users see where a widget fits. When a wide widget is dragged over a slot, the neighbouring slot slides aside and the target widens to two slots. After the drop, the rest of the row stays free for smaller widgets.",
+            "A widget can also be resized by dragging its edge. It snaps to one or two slots and only grows when the next slot is free.",
+          ],
+        },
+        {
           title: "Auto-save",
           paragraphs: [
             "The interviews showed that work was lost if a user forgot to save or the connection dropped. That was especially hard for people working remotely at plants.",
