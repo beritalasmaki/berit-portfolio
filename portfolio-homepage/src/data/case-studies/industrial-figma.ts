@@ -126,7 +126,7 @@ export const industrialFigma: CaseFigma = {
           {
             images: [
               img("kem-alert-illustration.jpg", 2048, 1274, { alt: "Illustration of a process operator acknowledging an alert on a touchscreen mounted on a dosing unit", caption: "Used at the plant: a quick tap to acknowledge" }),
-              img("kem-alert-plant.png", 2560, 1600, { alt: "Plant touch screen: an alert banner with a large acknowledge button, recommendations, three separate titled cards for base layer, top layer and water circuit with status labels, and a large bottom navigation", caption: "Plant touch screen" }),
+              img("kem-alert-plant.png", 2560, 1600, { alt: "Plant touch screen: an alert banner with a large acknowledge button, recommendations, three separate cards for base layer, top layer and water circuit with a title and an icon status label, and a large bottom navigation", caption: "Plant touch screen" }),
               img("kem-alert-1.png", 2560, 1560, { alt: "Desktop app status view: risk forecast, recommended actions and colour-coded states with text labels", caption: "Desktop app: status and alert levels" }),
             ],
             caption: "The alert system: plant screen and desktop app (reconstruction)",
