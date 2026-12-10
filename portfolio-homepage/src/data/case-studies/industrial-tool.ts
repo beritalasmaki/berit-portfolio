@@ -77,7 +77,7 @@ export const alertShots: GalleryImage[] = [
   },
   {
     src: "/case/kem-alert-plant.png",
-    alt: "Touch screen version for the plant: an alert banner with a large acknowledge button, the risk forecast, recommendations as large rows, the three process states with their indicators, and a bottom navigation",
+    alt: "Touch screen version for the plant: an alert banner with a large acknowledge button, the risk forecast, recommendations as large rows, the three process areas as separate titled cards with status labels, and a large touch-friendly bottom navigation",
     caption: "Reconstruction · Plant touch screen",
     width: 2560,
     height: 1600,

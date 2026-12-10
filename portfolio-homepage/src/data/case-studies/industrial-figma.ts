@@ -126,7 +126,7 @@ export const industrialFigma: CaseFigma = {
           {
             images: [
               img("kem-alert-illustration.jpg", 2048, 1274, { alt: "Illustration of a process operator acknowledging an alert on a touchscreen mounted on a dosing unit", caption: "Used at the plant: a quick tap to acknowledge" }),
-              img("kem-alert-plant.png", 2560, 1600, { alt: "Plant touch screen: an alert banner with a large acknowledge button, recommendations and process states", caption: "Plant touch screen" }),
+              img("kem-alert-plant.png", 2560, 1600, { alt: "Plant touch screen: an alert banner with a large acknowledge button, recommendations, three separate titled cards for base layer, top layer and water circuit with status labels, and a large bottom navigation", caption: "Plant touch screen" }),
               img("kem-alert-1.png", 2560, 1560, { alt: "Desktop app status view: risk forecast, recommended actions and colour-coded states with text labels", caption: "Desktop app: status and alert levels" }),
             ],
             caption: "The alert system: plant screen and desktop app (reconstruction)",
@@ -305,7 +305,7 @@ export const industrialFigmaFi: CaseFigma = {
           {
             images: [
               img("kem-alert-illustration.jpg", 2048, 1274, { alt: "Kuvitus prosessinhoitajasta, joka kuittaa hälytyksen annostelulaitteeseen kiinnitetyltä kosketusnäytöltä", caption: "Käytössä tehtaalla: nopea napautus kuittaa" }),
-              img("kem-alert-plant.png", 2560, 1600, { alt: "Tehtaan kosketusnäyttö: hälytyspalkki ja iso kuittauspainike, suositukset ja prosessin tilat", caption: "Tehtaan kosketusnäyttö" }),
+              img("kem-alert-plant.png", 2560, 1600, { alt: "Tehtaan kosketusnäyttö: hälytyspalkki ja iso kuittauspainike, suositukset sekä perus-, pinta- ja vesikierron omat otsikoidut kortit tilamerkintöineen ja iso alanavigaatio", caption: "Tehtaan kosketusnäyttö" }),
               img("kem-alert-1.png", 2560, 1560, { alt: "Työpöytäsovelluksen tilanäkymä: riskiennuste, suositellut toimenpiteet ja värikoodatut tilat tekstimerkintöineen", caption: "Työpöytäsovellus: tila ja hälytystasot" }),
             ],
             caption: "Hälytysjärjestelmä: tehtaan näyttö ja työpöytäsovellus (rekonstruktio)",
