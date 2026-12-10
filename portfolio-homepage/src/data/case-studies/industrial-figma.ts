@@ -123,14 +123,25 @@ export const industrialFigma: CaseFigma = {
           {
             images: [
               img("ind-autosave-history.webp", 2880, 2240, { alt: "Auto-save on, with the version history listing earlier autosaved versions", caption: "Auto-save with version history" }),
-              img("ind-share.webp", 2880, 2240, { alt: "The Share dashboard panel with people, their access and a copy link", caption: "Sharing a dashboard" }),
             ],
-            caption: "Auto-save with version history, and sharing a dashboard",
+            caption: "Auto-save with version history",
           },
         ],
       },
       {
-        title: "6. An alert system as a side project",
+        title: "6. Sharing a dashboard",
+        text: "A dashboard can be shared with colleagues. The Share panel lists the people with access and offers a link to copy.",
+        figures: [
+          {
+            images: [
+              img("ind-share.webp", 2880, 2240, { alt: "The Share dashboard panel with people, their access and a copy link", caption: "Sharing a dashboard" }),
+            ],
+            caption: "Sharing a dashboard",
+          },
+        ],
+      },
+      {
+        title: "7. An alert system as a side project",
         text: "A separate project for tank levels and fault situations: a desktop app and a touch-screen version at the plants. Every state has a text label as well as a colour, and the plant screen is built for fingers.",
         figures: [
           {
@@ -144,7 +155,7 @@ export const industrialFigma: CaseFigma = {
         ],
       },
       {
-        title: "7. The finished platform",
+        title: "8. The finished platform",
         text: "Everything shown here was released, on desktop and mobile.",
         figures: [
           {
@@ -312,14 +323,25 @@ export const industrialFigmaFi: CaseFigma = {
           {
             images: [
               img("ind-autosave-history.webp", 2880, 2240, { alt: "Automaattinen tallennus päällä ja versiohistoria, jossa aiemmat automaattisesti tallennetut versiot", caption: "Automaattinen tallennus ja versiohistoria" }),
-              img("ind-share.webp", 2880, 2240, { alt: "Dashboardin jakaminen: henkilöt, heidän oikeutensa ja linkin kopiointi", caption: "Dashboardin jakaminen" }),
             ],
-            caption: "Automaattinen tallennus ja versiohistoria sekä dashboardin jakaminen",
+            caption: "Automaattinen tallennus ja versiohistoria",
           },
         ],
       },
       {
-        title: "6. Hälytysjärjestelmä sivuprojektina",
+        title: "6. Dashboardin jakaminen",
+        text: "Dashboardin voi jakaa työkavereille. Share-paneelissa näkyvät henkilöt, joilla on pääsy, ja linkki, jonka voi kopioida.",
+        figures: [
+          {
+            images: [
+              img("ind-share.webp", 2880, 2240, { alt: "Dashboardin jakaminen: henkilöt, heidän oikeutensa ja linkin kopiointi", caption: "Dashboardin jakaminen" }),
+            ],
+            caption: "Dashboardin jakaminen",
+          },
+        ],
+      },
+      {
+        title: "7. Hälytysjärjestelmä sivuprojektina",
         text: "Erillinen projekti säiliöiden pinnoille ja vikatilanteille: työpöytäsovellus ja kosketusnäytöllinen versio tehtaille. Jokaisella tilalla on värin lisäksi tekstimerkintä, ja tehtaan näyttö on suunniteltu sormella käytettäväksi.",
         figures: [
           {
@@ -333,7 +355,7 @@ export const industrialFigmaFi: CaseFigma = {
         ],
       },
       {
-        title: "7. Valmis alusta",
+        title: "8. Valmis alusta",
         text: "Kaikki tässä esitelty julkaistiin sekä työpöytä- että mobiiliversiona.",
         figures: [
           {
