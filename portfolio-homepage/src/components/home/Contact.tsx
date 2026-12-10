@@ -1,4 +1,5 @@
 import LogoMark from "./LogoMark";
+import NameRole from "./NameRole";
 import SectionDivider from "./SectionDivider";
 import { site } from "@/data/site";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -69,9 +70,13 @@ export default function Contact({
       <footer className="flex flex-col gap-[18px] pt-4 lg:flex-row lg:items-end lg:justify-between lg:gap-0">
         <div className="flex items-center gap-[14px] lg:gap-[17px]">
           <LogoMark className="h-[50px] w-[78px] lg:h-[59px] lg:w-[92px]" />
-          <div className="flex flex-col leading-none" style={{ color: "#20170D" }}>
-            <span className="font-display font-bold text-[14px] leading-5 tracking-[0.06em] lg:text-[17px] lg:leading-6">{name}</span>
-            <span className="text-[9px] font-bold uppercase tracking-[0.27em] lg:text-[10.5px]">{role}</span>
+          <div className="leading-none" style={{ color: "#20170D" }}>
+            <NameRole
+              name={name}
+              role={role}
+              nameClass="font-display font-bold text-[14px] leading-5 tracking-[0.06em] lg:text-[17px] lg:leading-6"
+              roleClass={["text-[9px] leading-[12px] lg:text-[10.5px]", "text-[7.6px] leading-[12px] lg:text-[8.8px]"]}
+            />
           </div>
         </div>
         <p className="m-0 font-mono-label text-[11px] leading-[14px] tracking-[0.08em] text-muted">

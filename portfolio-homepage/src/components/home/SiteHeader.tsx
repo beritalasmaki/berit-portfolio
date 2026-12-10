@@ -8,6 +8,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { aboutPath, blogPath, homePath } from "@/i18n/paths";
 import LogoMark from "./LogoMark";
+import NameRole from "./NameRole";
 
 type Copy = Pick<Dictionary, "header" | "common">;
 
@@ -130,11 +131,12 @@ export default function SiteHeader({
           className="flex min-h-11 min-w-0 items-center gap-[10px] rounded-chrome p-1 sm:gap-[14px] text-[#20170D] lg:gap-[17px] lg:p-[5px]"
         >
           <LogoMark className="h-[36px] w-auto shrink-0 sm:h-[41px] lg:h-[49px]" />
-          <span className="flex flex-col">
-            <span className="whitespace-nowrap font-display text-[13px] font-bold leading-5 tracking-[0.04em] sm:text-[14.3px] sm:tracking-[0.06em] lg:text-[17px] lg:leading-6">Berit Alasmäki</span>
-            {/* A longer role (Finnish) gets tighter spacing so the Menu button keeps its room on a phone. */}
-            <span className={`whitespace-nowrap text-[8.8px] uppercase leading-[12px] lg:text-[10.5px] lg:font-bold ${header.role.length > 16 ? "tracking-[0.14em] lg:tracking-[0.2em]" : "tracking-[0.27em]"}`}>{header.role}</span>
-          </span>
+          <NameRole
+            name="Berit Alasmäki"
+            role={header.role}
+            nameClass="font-display text-[13px] font-bold leading-5 tracking-[0.04em] sm:text-[14.3px] sm:tracking-[0.06em] lg:text-[17px] lg:leading-6"
+            roleClass={["text-[8.8px] leading-[12px] lg:text-[10.5px]", "text-[7.4px] leading-[12px] lg:text-[8.8px]"]}
+          />
         </Link>
 
         <nav aria-label={common.primaryNav} className="hidden items-center gap-9 lg:flex">
