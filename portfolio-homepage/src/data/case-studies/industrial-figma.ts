@@ -137,14 +137,14 @@ export const industrialFigma: CaseFigma = {
         ],
       },
       {
-        title: "6. Sharing a dashboard",
-        text: "A dashboard can be shared with colleagues. The Share panel lists the people with access and offers a link to copy.",
+        title: "6. Sharing and exporting a dashboard",
+        text: "In view mode a dashboard can be shared with colleagues. The Share panel lists the people with access and offers a link to copy. The same view lets users add the dashboard to a report or download it as a PDF.",
         figures: [
           {
             images: [
-              img("ind-share.webp", 2880, 2240, { alt: "The Share dashboard panel with people, their access and a copy link", caption: "Sharing a dashboard" }),
+              img("ind-share.webp", 2880, 2240, { alt: "View mode with Export, Share and Edit buttons, and the Share dashboard panel open with people, their access and a copy link", caption: "Sharing and exporting a dashboard" }),
             ],
-            caption: "Sharing a dashboard",
+            caption: "Sharing and exporting a dashboard",
           },
         ],
       },
@@ -345,14 +345,14 @@ export const industrialFigmaFi: CaseFigma = {
         ],
       },
       {
-        title: "6. Dashboardin jakaminen",
-        text: "Dashboardin voi jakaa työkavereille. Share-paneelissa näkyvät henkilöt, joilla on pääsy, ja linkki, jonka voi kopioida.",
+        title: "6. Dashboardin jakaminen ja vienti",
+        text: "Dashboardin voi jakaa työkavereille katselutilasta. Share-paneelissa näkyvät henkilöt, joilla on pääsy, ja linkki, jonka voi kopioida. Samasta näkymästä dashboardin voi viedä raporttiin tai ladata PDF-tiedostona.",
         figures: [
           {
             images: [
-              img("ind-share.webp", 2880, 2240, { alt: "Dashboardin jakaminen: henkilöt, heidän oikeutensa ja linkin kopiointi", caption: "Dashboardin jakaminen" }),
+              img("ind-share.webp", 2880, 2240, { alt: "Katselutila, jossa Export-, Share- ja Edit-painikkeet, ja avoin Share dashboard -paneeli, jossa henkilöt, heidän oikeutensa ja linkin kopiointi", caption: "Dashboardin jakaminen ja vienti" }),
             ],
-            caption: "Dashboardin jakaminen",
+            caption: "Dashboardin jakaminen ja vienti",
           },
         ],
       },
