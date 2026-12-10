@@ -132,7 +132,7 @@ export const industrialFigma: CaseFigma = {
           {
             images: [],
             caption: "",
-            video: { src: `${VIDEO}/kem-autosave-logic.mp4`, width: 1440, height: 900, label: "Screen recording of auto-save: changes wait for Save while it is off, and are saved as they happen once it is on", caption: "How auto-save works: off, on, and version history" },
+            video: { src: `${VIDEO}/kem-autosave-logic.mp4`, width: 1440, height: 900, label: "Screen recording of auto-save: with it off a widget is saved with the Save button and shown in view mode, then with it on changes are saved as they happen and listed in version history", caption: "How auto-save works: manual save, auto-save and version history" },
           },
         ],
       },
@@ -340,7 +340,7 @@ export const industrialFigmaFi: CaseFigma = {
           {
             images: [],
             caption: "",
-            video: { src: `${VIDEO}/kem-autosave-logic.mp4`, width: 1440, height: 900, label: "Näytön tallenne automaattisesta tallennuksesta: muutokset odottavat Save-painiketta, kun toiminto on pois päältä, ja tallentuvat heti, kun se on päällä", caption: "Näin automaattinen tallennus toimii: pois, päällä ja versiohistoria" },
+            video: { src: `${VIDEO}/kem-autosave-logic.mp4`, width: 1440, height: 900, label: "Näytön tallenne automaattisesta tallennuksesta: kun toiminto on pois päältä, widget tallennetaan Save-painikkeella ja näkyy katselutilassa, ja kun se on päällä, muutokset tallentuvat heti ja näkyvät versiohistoriassa", caption: "Näin automaattinen tallennus toimii: käsin tallennus, automaattinen tallennus ja versiohistoria" },
           },
         ],
       },
