@@ -28,12 +28,14 @@ const CONE_FRAMES = [
 const POMPOM_FRAMES = "82 14;87 5;82 14;77 22;82 14";
 const FLUTTER = { dur: "2.6s", repeatCount: "indefinite", calcMode: "spline", keyTimes: "0;0.25;0.5;0.75;1", keySplines: "0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" } as const;
 const FUR = "M3 35Q-1 41 4 45Q10 49 18 46Q26 50 35 46Q44 50 52 46Q60 49 66 45Q72 41 68 35Q62 31 54 34Q46 30 37 33Q28 30 20 33Q11 30 3 35Z";
-const INK = "#20170D";
+/* Outlines in deeper tones of each part instead of black. */
+const CONE_EDGE = "#C23D08";
+const FUR_EDGE = "#D4B796";
 
 function Pompom() {
   return (
     <>
-      <path d="M-7 0Q-8 -6 -3 -7Q1 -10 5 -6Q9 -4 7 1Q8 6 3 7Q-1 9 -5 6Q-9 4 -7 0Z" fill="#FFF6E8" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M-7 0Q-8 -6 -3 -7Q1 -10 5 -6Q9 -4 7 1Q8 6 3 7Q-1 9 -5 6Q-9 4 -7 0Z" fill="#FFF6E8" stroke={FUR_EDGE} strokeWidth="1.6" strokeLinejoin="round" />
       <path d="M-3 4Q1 6 4 3" fill="none" stroke="#E2C9AE" strokeWidth="2" strokeLinecap="round" />
     </>
   );
@@ -42,7 +44,7 @@ function Pompom() {
 function ChristmasHat({ animated }: { animated: boolean }) {
   return (
     <g transform={HAT_PLACE}>
-      <path d={CONE_REST} fill="#FF6418" stroke={INK} strokeWidth="1.6" strokeLinejoin="round">
+      <path d={CONE_REST} fill="#FF6418" stroke={CONE_EDGE} strokeWidth="1.6" strokeLinejoin="round">
         {animated && <animate attributeName="d" values={CONE_FRAMES} {...FLUTTER} />}
       </path>
       {/* A soft darker-orange shadow where the cone meets the fur, for depth. */}
@@ -53,7 +55,7 @@ function ChristmasHat({ animated }: { animated: boolean }) {
           <Pompom />
         </g>
       </g>
-      <path d={FUR} fill="#FFF6E8" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
+      <path d={FUR} fill="#FFF6E8" stroke={FUR_EDGE} strokeWidth="1.6" strokeLinejoin="round" />
       <path d="M8 43Q18 47 27 44Q36 48 45 44Q54 47 62 43" fill="none" stroke="#E2C9AE" strokeWidth="2.4" strokeLinecap="round" />
     </g>
   );
