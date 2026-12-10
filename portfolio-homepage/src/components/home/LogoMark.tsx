@@ -9,24 +9,35 @@ const SIGNATURE = "M32.3312 39.9765C32.0597 45.1653 27.4075 51.7714 24.7349 55.0
 /*
  * Christmas hat, perched at a tilt on the top-right of the blob. Drawn in its own
  * coordinates (brim about 70 wide, from y -4 to 48) and placed by HAT_PLACE.
- * The cone's floppy end sways a little, slowly, as if in a light breeze: the path keeps one shape
- * of commands and only the tip's points move between the frames below, and
- * the pompom follows the tip. It draws outside the logo's viewBox (the svg
- * is overflow: visible), so the header and footer keep their sizes.
+ * The cone's floppy end drifts as if in a light breeze: its tip travels a
+ * small, slightly uneven loop (a wide drift sideways with a gentle rise and
+ * dip, at two speeds, so it never looks like a plain bounce). The path keeps
+ * one shape of commands and only the tip's points move between frames, and
+ * the pompom trails the tip a moment behind, like fabric would. It draws
+ * outside the logo's viewBox (the svg is overflow: visible), so the header
+ * and footer keep their sizes.
  * Reduced motion gets the same hat standing still.
  */
 const HAT_PLACE = "translate(128 34) rotate(14) scale(0.95) translate(-35 -39)";
-const coneFrame = (top: string, under: string) => `M6 34C8 15 21 0 39 -2${top}${under}C58 24 60 29 62 34Z`;
-const CONE_REST = coneFrame("C56 -3 70 2 80 12", "C74 13 64 13 56 18");
-const CONE_FRAMES = [
-  CONE_REST,
-  coneFrame("C57 -3.5 71.5 -1 82 8", "C75.5 9.5 64.5 11.5 56 18"),
-  CONE_REST,
-  coneFrame("C56 -2.5 69.5 4 78 15", "C72 15 63 14 56 18"),
-  CONE_REST,
-].join(";");
-const POMPOM_FRAMES = "82 14;84 10;82 14;80 17;82 14";
-const FLUTTER = { dur: "4s", repeatCount: "indefinite", calcMode: "spline", keyTimes: "0;0.25;0.5;0.75;1", keySplines: "0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" } as const;
+const coneAt = (dx: number, dy: number) => {
+  const r = (n: number) => Math.round(n * 100) / 100;
+  return `M6 34C8 15 21 0 39 -2C56 -3 ${r(70 + dx * 0.5)} ${r(2 + dy * 0.5)} ${r(80 + dx)} ${r(12 + dy)}C${r(74 + dx * 0.8)} ${r(13 + dy * 0.8)} 64 13 56 18C58 24 60 29 62 34Z`;
+};
+/** The tip's offset from rest at a point t (0 to 1) of the loop. */
+const drift = (t: number): [number, number] => {
+  const a = t * 2 * Math.PI;
+  return [1.8 * Math.sin(a) + 0.5 * Math.sin(2 * a), -2.6 * Math.cos(a) + 0.7 * Math.sin(2 * a + 1)];
+};
+const STEPS = 24;
+const loop = (f: (t: number) => string) => Array.from({ length: STEPS + 1 }, (_, i) => f(i / STEPS)).join(";");
+const CONE_REST = coneAt(...drift(0));
+const CONE_FRAMES = loop((t) => coneAt(...drift(t)));
+// The pompom sits a little past the tip and lags it by a twelfth of the loop.
+const POMPOM_FRAMES = loop((t) => {
+  const [dx, dy] = drift(t - 1 / 12);
+  return `${Math.round((82 + dx) * 100) / 100} ${Math.round((14 + dy) * 100) / 100}`;
+});
+const FLUTTER = { dur: "5.5s", repeatCount: "indefinite" } as const;
 const FUR = "M3 35Q-1 41 4 45Q10 49 18 46Q26 50 35 46Q44 50 52 46Q60 49 66 45Q72 41 68 35Q62 31 54 34Q46 30 37 33Q28 30 20 33Q11 30 3 35Z";
 /* Outlines in deeper tones of each part instead of black. */
 const CONE_EDGE = "#C23D08";
@@ -44,7 +55,7 @@ function Pompom() {
 function ChristmasHat({ animated }: { animated: boolean }) {
   return (
     <g transform={HAT_PLACE}>
-      <path d={CONE_REST} fill="#FF6418" stroke={CONE_EDGE} strokeWidth="1.6" strokeLinejoin="round">
+      <path d={animated ? CONE_REST : coneAt(0, 0)} fill="#FF6418" stroke={CONE_EDGE} strokeWidth="1.6" strokeLinejoin="round">
         {animated && <animate attributeName="d" values={CONE_FRAMES} {...FLUTTER} />}
       </path>
       {/* A soft darker-orange shadow where the cone meets the fur, for depth. */}
