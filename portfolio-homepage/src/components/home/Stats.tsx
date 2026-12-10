@@ -60,17 +60,24 @@ export default function Stats({ copy, compact = false }: { copy: Dictionary["her
 
   if (compact) {
     // Old-site style: one running line, numbers in accent-dark, labels in
-    // ink, small decorative dots between items; wraps between items.
+    // ink, small decorative dots between items. It always stays on one line:
+    // on a narrow screen the size shrinks with the hero column (cqi, see
+    // Hero.tsx) by the length of the text, so Finnish shrinks a little more.
+    const chars = stats.reduce((n, s) => n + s.value.length + 1 + s.label.length, 0);
+    const fit = `min(16px, calc(100cqi / ${(0.47 * chars + 2.6).toFixed(2)}))`;
     return (
       <section aria-label={copy.statsLabel}>
-        <ul className="m-0 flex list-none flex-wrap items-center gap-x-3 gap-y-1 p-0 font-display text-[16px] font-semibold leading-[24px] text-ink lg:text-[18px]">
+        <ul
+          className="m-0 flex list-none flex-nowrap items-center gap-x-[0.5em] p-0 font-display text-[length:var(--stats-size)] font-semibold leading-[1.5] text-ink lg:text-[18px]"
+          style={{ "--stats-size": fit } as React.CSSProperties}
+        >
           {stats.map((stat, i) => {
             const p = parse(stat.value);
             const rolling = values !== null && p !== null;
             const places = p ? String(p.target).length : 0;
             return (
-              <li key={stat.label} className="flex items-center gap-3">
-                {i > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent" />}
+              <li key={stat.label} className="flex items-center gap-[0.5em]">
+                {i > 0 && <span aria-hidden="true" className="h-[0.25em] w-[0.25em] rounded-full bg-accent" />}
                 <span className="whitespace-nowrap">
                   <span className="tabular-nums text-accent-dark">
                     <span className="sr-only">{stat.value}</span>
