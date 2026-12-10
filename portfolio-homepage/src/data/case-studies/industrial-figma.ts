@@ -118,13 +118,21 @@ export const industrialFigma: CaseFigma = {
       },
       {
         title: "5. Auto-save",
-        text: "Work was lost when a save was missed or the connection dropped, especially at remote plants. Auto-save is a toggle, so people who like to try changes first can still save by hand.",
+        text: "Work was lost when a save was missed or the connection dropped, especially at remote plants. Before, changes were kept only with the Save button. Now an Auto-save toggle saves changes as they happen and shows when they were last saved. With it off, users can still try changes and save or cancel them by hand.",
+        compare: {
+          before: img("kem-autosave-before.png", 1800, 1386, { alt: "Before: the Edit dashboard panel has only Cancel and Save buttons, so changes are kept only when the user remembers to save", caption: "Before: changes saved only with Save" }),
+          after: img("kem-autosave-on.png", 1800, 1446, { alt: "After: Auto-save is on, the panel shows the last saved time and a Back to view mode button", caption: "After: auto-save on, last saved time shown" }),
+          beforeLabel: "Before: changes saved only with Save",
+          afterLabel: "After: auto-save on, last saved time shown",
+          dragLabel: "Drag to compare",
+          startAt: 50,
+          sliderLabel: "Compare the Edit dashboard panel before and after auto-save",
+        },
         figures: [
           {
-            images: [
-              img("ind-autosave-history.webp", 2880, 2240, { alt: "Auto-save on, with the version history listing earlier autosaved versions", caption: "Auto-save with version history" }),
-            ],
-            caption: "Auto-save with version history",
+            images: [],
+            caption: "",
+            video: { src: `${VIDEO}/kem-autosave-logic.mp4`, width: 1440, height: 900, label: "Screen recording of auto-save: changes wait for Save while it is off, and are saved as they happen once it is on", caption: "How auto-save works: off, on, and version history" },
           },
         ],
       },
@@ -318,13 +326,21 @@ export const industrialFigmaFi: CaseFigma = {
       },
       {
         title: "5. Automaattinen tallennus",
-        text: "Työ katosi, kun tallennus unohtui tai yhteys katkesi, erityisesti etätehtailla. Automaattisen tallennuksen voi kytkeä pois päältä, jolloin muutoksia voi kokeilla ensin ja tallentaa vasta sitten käsin.",
+        text: "Työ katosi, kun tallennus unohtui tai yhteys katkesi, erityisesti etätehtailla. Aiemmin muutokset säilyivät vain Save-painikkeella. Nyt automaattisen tallennuksen kytkin tallentaa muutokset sitä mukaa kuin ne tehdään ja näyttää, milloin ne tallennettiin viimeksi. Kun kytkin on pois päältä, muutoksia voi yhä kokeilla ja tallentaa tai perua käsin.",
+        compare: {
+          before: img("kem-autosave-before.png", 1800, 1386, { alt: "Ennen: Edit dashboard -paneelissa on vain Cancel- ja Save-painikkeet, joten muutokset säilyvät vain, jos käyttäjä muistaa tallentaa", caption: "Ennen: muutokset tallentuvat vain Save-painikkeella" }),
+          after: img("kem-autosave-on.png", 1800, 1446, { alt: "Jälkeen: automaattinen tallennus on päällä, paneelissa näkyy viimeisin tallennusaika ja paluu katselutilaan", caption: "Jälkeen: automaattinen tallennus päällä, viimeisin tallennusaika näkyy" }),
+          beforeLabel: "Ennen: muutokset tallentuvat vain Save-painikkeella",
+          afterLabel: "Jälkeen: automaattinen tallennus päällä, viimeisin tallennusaika näkyy",
+          dragLabel: "Vedä vertaillaksesi",
+          startAt: 50,
+          sliderLabel: "Vertaa Edit dashboard -paneelia ennen ja jälkeen automaattisen tallennuksen",
+        },
         figures: [
           {
-            images: [
-              img("ind-autosave-history.webp", 2880, 2240, { alt: "Automaattinen tallennus päällä ja versiohistoria, jossa aiemmat automaattisesti tallennetut versiot", caption: "Automaattinen tallennus ja versiohistoria" }),
-            ],
-            caption: "Automaattinen tallennus ja versiohistoria",
+            images: [],
+            caption: "",
+            video: { src: `${VIDEO}/kem-autosave-logic.mp4`, width: 1440, height: 900, label: "Näytön tallenne automaattisesta tallennuksesta: muutokset odottavat Save-painiketta, kun toiminto on pois päältä, ja tallentuvat heti, kun se on päällä", caption: "Näin automaattinen tallennus toimii: pois, päällä ja versiohistoria" },
           },
         ],
       },
