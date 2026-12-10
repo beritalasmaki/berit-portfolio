@@ -107,7 +107,7 @@ export const industrialFigma: CaseFigma = {
       },
       {
         title: "4. Designing the dashboard edit mode",
-        text: "The dashboard is a grid, and edit mode needs rules that keep it tidy while people drag widgets around. Every widget has a set size: Trend plot, Cross-correlation, Box plot and Datapoint table take two slots because they need width to be read, while Indicator, KPI box, Distribution and Traffic light take one. A row has five slots, or six when the side navigation is hidden. Empty slots show as pale \"Drop widget here\" placeholders, so users see where a widget fits. When a wide widget is dragged over a slot, the neighbouring slot slides aside and the target widens to two slots. After the drop, the rest of the row stays free for smaller widgets. A widget can also be resized by dragging its edge. It snaps to one or two slots and only grows when the next slot is free. The video is an interactive prototype of this logic.",
+        text: "The dashboard is a grid, so edit mode needed clear rules to keep it tidy. Each widget has a set size: wide ones, like charts, take two slots, and compact ones take one. Empty slots show as pale “Drop widget here” placeholders, so users see where a widget fits. When a wide widget is dragged over a slot, the neighbouring slot moves aside to make room. Users can also resize a widget by dragging its edge, and it snaps to the grid.",
         figures: [
           {
             images: [],
@@ -296,7 +296,7 @@ export const industrialFigmaFi: CaseFigma = {
       },
       {
         title: "4. Dashboardin muokkaustilan suunnittelu",
-        text: "Dashboard on ruudukko, ja muokkaustilaan tarvittiin säännöt, jotka pitävät sen siistinä, kun widgettejä raahataan ympäriinsä. Jokaisella widgetillä on vakiokoko: Trend plot, Cross-correlation, Box plot ja Datapoint table vievät kaksi paikkaa, koska ne tarvitsevat leveyttä ollakseen luettavia, ja Indicator, KPI box, Distribution ja Traffic light yhden. Rivillä on viisi paikkaa, tai kuusi, kun sivunavigaatio on piilotettu. Tyhjät paikat näkyvät vaaleina Drop widget here -pohjina, joten käyttäjä näkee, mihin widget mahtuu. Kun leveää widgettiä raahataan paikan päälle, viereinen paikka väistyy sivuun ja kohde levenee kahden paikan levyiseksi. Pudotuksen jälkeen rivin loppuosa jää vapaaksi pienemmille widgeteille. Widgetin kokoa voi myös muuttaa vetämällä reunasta. Se napsahtaa yhden tai kahden paikan kokoon ja kasvaa vain, jos seuraava paikka on vapaa. Video on interaktiivinen prototyyppi tästä logiikasta.",
+        text: "Dashboard on ruudukko, joten muokkaustilaan tarvittiin selkeät säännöt, jotka pitävät sen siistinä. Jokaisella widgetillä on vakiokoko: leveät, kuten kaaviot, vievät kaksi paikkaa ja pienet yhden. Tyhjät paikat näkyvät vaaleina Drop widget here -pohjina, joten käyttäjä näkee, mihin widget mahtuu. Kun leveää widgettiä raahataan paikan päälle, viereinen paikka väistyy. Widgetin kokoa voi myös muuttaa vetämällä reunasta, ja se napsahtaa ruudukkoon.",
         figures: [
           {
             images: [],

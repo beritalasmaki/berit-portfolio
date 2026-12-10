@@ -288,9 +288,7 @@ export const industrialToolFi: CaseStudy = {
         {
           title: "Dashboardin muokkaustilan suunnittelu",
           paragraphs: [
-            "Dashboard on ruudukko, ja muokkaustilaan tarvittiin säännöt, jotka pitävät sen siistinä, kun widgettejä raahataan ympäriinsä. Jokaisella widgetillä on vakiokoko: Trend plot, Cross-correlation, Box plot ja Datapoint table vievät kaksi paikkaa, koska ne tarvitsevat leveyttä ollakseen luettavia, ja Indicator, KPI box, Distribution ja Traffic light yhden.",
-            "Rivillä on viisi paikkaa, tai kuusi, kun sivunavigaatio on piilotettu. Tyhjät paikat näkyvät vaaleina Drop widget here -pohjina, joten käyttäjä näkee, mihin widget mahtuu. Kun leveää widgettiä raahataan paikan päälle, viereinen paikka väistyy sivuun ja kohde levenee kahden paikan levyiseksi. Pudotuksen jälkeen rivin loppuosa jää vapaaksi pienemmille widgeteille.",
-            "Widgetin kokoa voi myös muuttaa vetämällä reunasta. Se napsahtaa yhden tai kahden paikan kokoon ja kasvaa vain, jos seuraava paikka on vapaa.",
+            "Dashboard on ruudukko, joten muokkaustilaan tarvittiin selkeät säännöt, jotka pitävät sen siistinä. Jokaisella widgetillä on vakiokoko: leveät, kuten kaaviot, vievät kaksi paikkaa ja pienet yhden. Tyhjät paikat näkyvät vaaleina Drop widget here -pohjina, joten käyttäjä näkee, mihin widget mahtuu. Kun leveää widgettiä raahataan paikan päälle, viereinen paikka väistyy. Widgetin kokoa voi myös muuttaa vetämällä reunasta, ja se napsahtaa ruudukkoon.",
           ],
         },
         {
