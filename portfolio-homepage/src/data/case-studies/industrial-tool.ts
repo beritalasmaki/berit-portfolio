@@ -77,7 +77,7 @@ export const alertShots: GalleryImage[] = [
   },
   {
     src: "/case/kem-alert-plant.png",
-    alt: "Touch screen version for the plant: an alert banner with a large acknowledge button, the risk forecast, recommendations as large rows, the three process states with their indicators, and a bottom navigation",
+    alt: "Touch screen version for the plant: an alert banner with a large acknowledge button, the risk forecast, recommendations as large rows, the three process areas as separate titled cards with status labels, and a large touch-friendly bottom navigation",
     caption: "Reconstruction · Plant touch screen",
     width: 2560,
     height: 1600,
@@ -355,6 +355,12 @@ export const industrialTool: CaseStudy = {
           figures: [
             [calcShots[0], calcShots[1], calcShots[2]],
             [calcShots[3], calcShots[4]],
+          ],
+        },
+        {
+          title: "Designing the dashboard edit mode",
+          paragraphs: [
+            "The dashboard is a grid, so edit mode needed clear rules to keep it tidy. Each widget has a set size: wide ones, like charts, take two slots, and compact ones take one. Empty slots show as pale “Drop widget here” placeholders, so users see where a widget fits. When a wide widget is dragged over a slot, the neighbouring slot moves aside to make room. Users can also resize a widget by dragging its edge, and it snaps to the grid.",
           ],
         },
         {

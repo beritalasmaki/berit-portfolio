@@ -30,9 +30,9 @@ export const industrialFigma: CaseFigma = {
   heroVideo: {
     src: `${VIDEO}/kem-autosave-demo.mp4`,
     poster: `${VIDEO}/kem-autosave-poster.jpg`,
-    label: "Screen recording of testing auto-save on the dashboard page",
-    duration: "0:27",
-    summary: "Dashboard: testing auto-save and version history",
+    label: "Screen recording of dragging, resizing and auto-saving widgets on the dashboard page",
+    duration: "0:41",
+    summary: "Dashboard: dragging, resizing and auto-save",
     width: 1440,
     height: 900,
     inLaptop: true,
@@ -106,27 +106,56 @@ export const industrialFigma: CaseFigma = {
         ],
       },
       {
-        title: "4. Auto-save",
-        text: "Work was lost when a save was missed or the connection dropped, especially at remote plants. Auto-save is a toggle, so people who like to try changes first can still save by hand.",
+        title: "4. Designing the dashboard edit mode",
+        text: "The dashboard is a grid, so edit mode needed clear rules to keep it tidy. Each widget has a set size: wide ones, like charts, take two slots, and compact ones take one. Empty slots show as pale “Drop widget here” placeholders, so users see where a widget fits. When a wide widget is dragged over a slot, the neighbouring slot moves aside to make room. Users can also resize a widget by dragging its edge, and it snaps to the grid.",
         figures: [
           {
-            images: [
-              img("ind-autosave-history.webp", 2880, 2240, { alt: "Auto-save on, with the version history listing earlier autosaved versions", caption: "Auto-save with version history" }),
-              img("ind-share.webp", 2880, 2240, { alt: "The Share dashboard panel with people, their access and a copy link", caption: "Sharing a dashboard" }),
-            ],
-            caption: "Auto-save with version history, and sharing a dashboard",
-            video: { src: `${VIDEO}/kem-autosave-demo.mp4`, width: 1440, height: 900, label: "Screen recording of auto-save in the Edit dashboard panel", caption: "Demo: auto-save in the Edit dashboard panel" },
+            images: [],
+            caption: "",
+            video: { src: `${VIDEO}/kem-autosave-demo.mp4`, width: 1440, height: 900, label: "Screen recording of dragging widgets onto the dashboard grid, resizing a widget by its edge and turning auto-save on", caption: "Prototype: dragging, resizing and auto-save in the Edit dashboard panel" },
           },
         ],
       },
       {
-        title: "5. An alert system as a side project",
+        title: "5. Auto-save",
+        text: "Work was lost when a save was missed or the connection dropped, especially at remote plants. Before, changes were kept only with the Save button. Now an Auto-save toggle saves changes as they happen and shows when they were last saved. With it off, users can still try changes and save or cancel them by hand.",
+        compare: {
+          before: img("kem-autosave-before.png", 1800, 1386, { alt: "Before: the Edit dashboard panel has only Cancel and Save buttons, so changes are kept only when the user remembers to save", caption: "Before: changes saved only with Save" }),
+          after: img("kem-autosave-on.png", 1800, 1446, { alt: "After: Auto-save is on, the panel shows the last saved time and a Back to view mode button", caption: "After: auto-save on, last saved time shown" }),
+          beforeLabel: "Before: changes saved only with Save",
+          afterLabel: "After: auto-save on, last saved time shown",
+          dragLabel: "Drag to compare",
+          startAt: 50,
+          sliderLabel: "Compare the Edit dashboard panel before and after auto-save",
+        },
+        figures: [
+          {
+            images: [],
+            caption: "",
+            video: { src: `${VIDEO}/kem-autosave-logic.mp4`, width: 1440, height: 900, label: "Screen recording of auto-save: with it off a widget is saved with the Save button and shown in view mode, then with it on changes are saved as they happen and listed in version history", caption: "How auto-save works: manual save, auto-save and version history" },
+          },
+        ],
+      },
+      {
+        title: "6. Sharing a dashboard",
+        text: "A dashboard can be shared with colleagues. The Share panel lists the people with access and offers a link to copy.",
+        figures: [
+          {
+            images: [
+              img("ind-share.webp", 2880, 2240, { alt: "The Share dashboard panel with people, their access and a copy link", caption: "Sharing a dashboard" }),
+            ],
+            caption: "Sharing a dashboard",
+          },
+        ],
+      },
+      {
+        title: "7. An alert system as a side project",
         text: "A separate project for tank levels and fault situations: a desktop app and a touch-screen version at the plants. Every state has a text label as well as a colour, and the plant screen is built for fingers.",
         figures: [
           {
             images: [
               img("kem-alert-illustration.jpg", 2048, 1274, { alt: "Illustration of a process operator acknowledging an alert on a touchscreen mounted on a dosing unit", caption: "Used at the plant: a quick tap to acknowledge" }),
-              img("kem-alert-plant.png", 2560, 1600, { alt: "Plant touch screen: an alert banner with a large acknowledge button, recommendations and process states", caption: "Plant touch screen" }),
+              img("kem-alert-plant.png", 2560, 1600, { alt: "Plant touch screen: an alert banner with a large acknowledge button, recommendations, three separate cards for base layer, top layer and water circuit with a title and an icon status label, and a large bottom navigation", caption: "Plant touch screen" }),
               img("kem-alert-1.png", 2560, 1560, { alt: "Desktop app status view: risk forecast, recommended actions and colour-coded states with text labels", caption: "Desktop app: status and alert levels" }),
             ],
             caption: "The alert system: plant screen and desktop app (reconstruction)",
@@ -134,7 +163,7 @@ export const industrialFigma: CaseFigma = {
         ],
       },
       {
-        title: "6. The finished platform",
+        title: "8. The finished platform",
         text: "Everything shown here was released, on desktop and mobile.",
         figures: [
           {
@@ -209,9 +238,9 @@ export const industrialFigmaFi: CaseFigma = {
   heroVideo: {
     src: `${VIDEO}/kem-autosave-demo.mp4`,
     poster: `${VIDEO}/kem-autosave-poster.jpg`,
-    label: "Näytön tallenne automaattisen tallennuksen testaamisesta dashboard-sivulla",
-    duration: "0:27",
-    summary: "Dashboard: automaattisen tallennuksen testaus",
+    label: "Näytön tallenne widgettien raahaamisesta, koon muuttamisesta ja automaattisesta tallennuksesta dashboard-sivulla",
+    duration: "0:41",
+    summary: "Dashboard: raahaus, koon muutos ja automaattinen tallennus",
     width: 1440,
     height: 900,
     inLaptop: true,
@@ -285,27 +314,56 @@ export const industrialFigmaFi: CaseFigma = {
         ],
       },
       {
-        title: "4. Automaattinen tallennus",
-        text: "Työ katosi, kun tallennus unohtui tai yhteys katkesi, erityisesti etätehtailla. Automaattisen tallennuksen voi kytkeä pois päältä, jolloin muutoksia voi kokeilla ensin ja tallentaa vasta sitten käsin.",
+        title: "4. Dashboardin muokkaustilan suunnittelu",
+        text: "Dashboard on ruudukko, joten muokkaustilaan tarvittiin selkeät säännöt, jotka pitävät sen siistinä. Jokaisella widgetillä on vakiokoko: leveät, kuten kaaviot, vievät kaksi paikkaa ja pienet yhden. Tyhjät paikat näkyvät vaaleina Drop widget here -pohjina, joten käyttäjä näkee, mihin widget mahtuu. Kun leveää widgettiä raahataan paikan päälle, viereinen paikka väistyy. Widgetin kokoa voi myös muuttaa vetämällä reunasta, ja se napsahtaa ruudukkoon.",
         figures: [
           {
-            images: [
-              img("ind-autosave-history.webp", 2880, 2240, { alt: "Automaattinen tallennus päällä ja versiohistoria, jossa aiemmat automaattisesti tallennetut versiot", caption: "Automaattinen tallennus ja versiohistoria" }),
-              img("ind-share.webp", 2880, 2240, { alt: "Dashboardin jakaminen: henkilöt, heidän oikeutensa ja linkin kopiointi", caption: "Dashboardin jakaminen" }),
-            ],
-            caption: "Automaattinen tallennus ja versiohistoria sekä dashboardin jakaminen",
-            video: { src: `${VIDEO}/kem-autosave-demo.mp4`, width: 1440, height: 900, label: "Näytön tallenne automaattisesta tallennuksesta Edit dashboard -paneelissa", caption: "Esittely: automaattinen tallennus Edit dashboard -paneelissa" },
+            images: [],
+            caption: "",
+            video: { src: `${VIDEO}/kem-autosave-demo.mp4`, width: 1440, height: 900, label: "Näytön tallenne widgettien raahaamisesta dashboardin ruudukkoon, widgetin koon muuttamisesta reunasta ja automaattisen tallennuksen päälle kytkemisestä", caption: "Prototyyppi: raahaus, koon muutos ja automaattinen tallennus Edit dashboard -paneelissa" },
           },
         ],
       },
       {
-        title: "5. Hälytysjärjestelmä sivuprojektina",
+        title: "5. Automaattinen tallennus",
+        text: "Työ katosi, kun tallennus unohtui tai yhteys katkesi, erityisesti etätehtailla. Aiemmin muutokset säilyivät vain Save-painikkeella. Nyt automaattisen tallennuksen kytkin tallentaa muutokset sitä mukaa kuin ne tehdään ja näyttää, milloin ne tallennettiin viimeksi. Kun kytkin on pois päältä, muutoksia voi yhä kokeilla ja tallentaa tai perua käsin.",
+        compare: {
+          before: img("kem-autosave-before.png", 1800, 1386, { alt: "Ennen: Edit dashboard -paneelissa on vain Cancel- ja Save-painikkeet, joten muutokset säilyvät vain, jos käyttäjä muistaa tallentaa", caption: "Ennen: muutokset tallentuvat vain Save-painikkeella" }),
+          after: img("kem-autosave-on.png", 1800, 1446, { alt: "Jälkeen: automaattinen tallennus on päällä, paneelissa näkyy viimeisin tallennusaika ja paluu katselutilaan", caption: "Jälkeen: automaattinen tallennus päällä, viimeisin tallennusaika näkyy" }),
+          beforeLabel: "Ennen: muutokset tallentuvat vain Save-painikkeella",
+          afterLabel: "Jälkeen: automaattinen tallennus päällä, viimeisin tallennusaika näkyy",
+          dragLabel: "Vedä vertaillaksesi",
+          startAt: 50,
+          sliderLabel: "Vertaa Edit dashboard -paneelia ennen ja jälkeen automaattisen tallennuksen",
+        },
+        figures: [
+          {
+            images: [],
+            caption: "",
+            video: { src: `${VIDEO}/kem-autosave-logic.mp4`, width: 1440, height: 900, label: "Näytön tallenne automaattisesta tallennuksesta: kun toiminto on pois päältä, widget tallennetaan Save-painikkeella ja näkyy katselutilassa, ja kun se on päällä, muutokset tallentuvat heti ja näkyvät versiohistoriassa", caption: "Näin automaattinen tallennus toimii: käsin tallennus, automaattinen tallennus ja versiohistoria" },
+          },
+        ],
+      },
+      {
+        title: "6. Dashboardin jakaminen",
+        text: "Dashboardin voi jakaa työkavereille. Share-paneelissa näkyvät henkilöt, joilla on pääsy, ja linkki, jonka voi kopioida.",
+        figures: [
+          {
+            images: [
+              img("ind-share.webp", 2880, 2240, { alt: "Dashboardin jakaminen: henkilöt, heidän oikeutensa ja linkin kopiointi", caption: "Dashboardin jakaminen" }),
+            ],
+            caption: "Dashboardin jakaminen",
+          },
+        ],
+      },
+      {
+        title: "7. Hälytysjärjestelmä sivuprojektina",
         text: "Erillinen projekti säiliöiden pinnoille ja vikatilanteille: työpöytäsovellus ja kosketusnäytöllinen versio tehtaille. Jokaisella tilalla on värin lisäksi tekstimerkintä, ja tehtaan näyttö on suunniteltu sormella käytettäväksi.",
         figures: [
           {
             images: [
               img("kem-alert-illustration.jpg", 2048, 1274, { alt: "Kuvitus prosessinhoitajasta, joka kuittaa hälytyksen annostelulaitteeseen kiinnitetyltä kosketusnäytöltä", caption: "Käytössä tehtaalla: nopea napautus kuittaa" }),
-              img("kem-alert-plant.png", 2560, 1600, { alt: "Tehtaan kosketusnäyttö: hälytyspalkki ja iso kuittauspainike, suositukset ja prosessin tilat", caption: "Tehtaan kosketusnäyttö" }),
+              img("kem-alert-plant.png", 2560, 1600, { alt: "Tehtaan kosketusnäyttö: hälytyspalkki ja iso kuittauspainike, suositukset sekä perus-, pinta- ja vesikierron omat otsikoidut kortit tilamerkintöineen ja iso alanavigaatio", caption: "Tehtaan kosketusnäyttö" }),
               img("kem-alert-1.png", 2560, 1560, { alt: "Työpöytäsovelluksen tilanäkymä: riskiennuste, suositellut toimenpiteet ja värikoodatut tilat tekstimerkintöineen", caption: "Työpöytäsovellus: tila ja hälytystasot" }),
             ],
             caption: "Hälytysjärjestelmä: tehtaan näyttö ja työpöytäsovellus (rekonstruktio)",
@@ -313,7 +371,7 @@ export const industrialFigmaFi: CaseFigma = {
         ],
       },
       {
-        title: "6. Valmis alusta",
+        title: "8. Valmis alusta",
         text: "Kaikki tässä esitelty julkaistiin sekä työpöytä- että mobiiliversiona.",
         figures: [
           {

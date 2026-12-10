@@ -286,6 +286,12 @@ export const industrialToolFi: CaseStudy = {
           ],
         },
         {
+          title: "Dashboardin muokkaustilan suunnittelu",
+          paragraphs: [
+            "Dashboard on ruudukko, joten muokkaustilaan tarvittiin selkeät säännöt, jotka pitävät sen siistinä. Jokaisella widgetillä on vakiokoko: leveät, kuten kaaviot, vievät kaksi paikkaa ja pienet yhden. Tyhjät paikat näkyvät vaaleina Drop widget here -pohjina, joten käyttäjä näkee, mihin widget mahtuu. Kun leveää widgettiä raahataan paikan päälle, viereinen paikka väistyy. Widgetin kokoa voi myös muuttaa vetämällä reunasta, ja se napsahtaa ruudukkoon.",
+          ],
+        },
+        {
           title: "Automaattinen tallennus",
           paragraphs: [
             "Haastatteluissa selvisi, että työ katosi, jos käyttäjä unohti tallentaa tai yhteys katkesi. Se oli erityisen hankalaa etänä tehtailla työskenteleville.",
