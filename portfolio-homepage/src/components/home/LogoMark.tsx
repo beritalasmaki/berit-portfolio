@@ -9,24 +9,24 @@ const SIGNATURE = "M32.3312 39.9765C32.0597 45.1653 27.4075 51.7714 24.7349 55.0
 /*
  * Christmas hat, perched at a tilt on the top-right of the blob. Drawn in its own
  * coordinates (brim about 70 wide, from y -4 to 48) and placed by HAT_PLACE.
- * The cone's floppy end flutters as if in a breeze: the path keeps one shape
+ * The cone's floppy end sways a little, slowly, as if in a light breeze: the path keeps one shape
  * of commands and only the tip's points move between the frames below, and
  * the pompom follows the tip. It draws outside the logo's viewBox (the svg
  * is overflow: visible), so the header and footer keep their sizes.
  * Reduced motion gets the same hat standing still.
  */
-const HAT_PLACE = "translate(128 34) rotate(14) scale(1.15) translate(-35 -39)";
+const HAT_PLACE = "translate(128 34) rotate(14) scale(0.95) translate(-35 -39)";
 const coneFrame = (top: string, under: string) => `M6 34C8 15 21 0 39 -2${top}${under}C58 24 60 29 62 34Z`;
 const CONE_REST = coneFrame("C56 -3 70 2 80 12", "C74 13 64 13 56 18");
 const CONE_FRAMES = [
   CONE_REST,
-  coneFrame("C58 -4 73 -4 85 3", "C77 6 65 10 56 18"),
+  coneFrame("C57 -3.5 71.5 -1 82 8", "C75.5 9.5 64.5 11.5 56 18"),
   CONE_REST,
-  coneFrame("C56 -2 69 6 76 19", "C70 17 62 15 56 18"),
+  coneFrame("C56 -2.5 69.5 4 78 15", "C72 15 63 14 56 18"),
   CONE_REST,
 ].join(";");
-const POMPOM_FRAMES = "82 14;87 5;82 14;77 22;82 14";
-const FLUTTER = { dur: "2.6s", repeatCount: "indefinite", calcMode: "spline", keyTimes: "0;0.25;0.5;0.75;1", keySplines: "0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" } as const;
+const POMPOM_FRAMES = "82 14;84 10;82 14;80 17;82 14";
+const FLUTTER = { dur: "4s", repeatCount: "indefinite", calcMode: "spline", keyTimes: "0;0.25;0.5;0.75;1", keySplines: "0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" } as const;
 const FUR = "M3 35Q-1 41 4 45Q10 49 18 46Q26 50 35 46Q44 50 52 46Q60 49 66 45Q72 41 68 35Q62 31 54 34Q46 30 37 33Q28 30 20 33Q11 30 3 35Z";
 /* Outlines in deeper tones of each part instead of black. */
 const CONE_EDGE = "#C23D08";
