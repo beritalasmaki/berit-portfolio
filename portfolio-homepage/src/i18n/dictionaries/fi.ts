@@ -80,7 +80,7 @@ export const fi: Dictionary = {
     menu: "Valikko",
     menuClose: "Sulje",
     home: "Berit Alasmäki, etusivu",
-    role: "UX-suunnittelija", // TODO(review): shorter than EN so the phone header fits
+    role: "Senior designer",
   },
 
   hero: {
