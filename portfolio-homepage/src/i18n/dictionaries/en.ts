@@ -305,16 +305,6 @@ export const en = {
       toolsLabel: "Tools",
       tools: ["Figma", "Claude Design", "Miro / Mural", "Adobe Illustrator", "VSCode", "Claude Code"],
     },
-    /** Phone only (Figma "About me"): the longer story, between the intro and the rest. */
-    aboutMe: {
-      title: "About me",
-      paragraphs: [
-        "I come from a small town in Satakunta, and I never expected to end up in tech, let alone design. I studied information technology and software development, but my path into the field began in high school, when a friend invited me to join his startup. I stayed for about four years and gained solid hands-on experience with both code and design tools. Design and code have held my interest ever since.",
-        "I have worked as a designer for ten years, nine of them as a consultant. Work across public sector platforms, industrial tools and environmental data has taught me to move easily between industries. More than 25 projects have taught me to take full responsibility for my output, whether I work alone or in a team.",
-        "What matters to me is a clear direction, a good team spirit and work that is done properly and with care.",
-      ],
-      linkedin: "Connect on LinkedIn",
-    },
     /** Phone only (Figma "How I think"): the two newest posts as round links. */
     think: {
       title: "How I think",

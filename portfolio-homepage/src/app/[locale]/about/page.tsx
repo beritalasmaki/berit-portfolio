@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BackToTop from "@/components/BackToTop";
-import { AboutIntro, AboutMe, HowIThink, Education, Experience, Skills, WorkingWithMe } from "@/components/about/AboutSections";
+import { AboutIntro, HowIThink, Education, Experience, Skills, WorkingWithMe } from "@/components/about/AboutSections";
 import Contact from "@/components/home/Contact";
 import { getPosts } from "@/data/blog";
 import HomeShell from "@/components/home/HomeShell";
@@ -56,7 +56,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         <SiteHeader locale={locale} copy={{ header: t.header, common: t.common }} switchHref={aboutPath(other)} current="about" />
         <main id="main" tabIndex={-1} className="flex flex-col gap-[clamp(72px,6.67vw,96px)] outline-none">
           <AboutIntro copy={t.aboutPage} />
-          <AboutMe copy={t.aboutPage.aboutMe} opensNewTab={t.contactHome.opensNewTab} />
           <Experience copy={t.aboutPage.experience} />
           <Education copy={t.aboutPage.education} />
           <Skills copy={t.aboutPage.skills} />
