@@ -209,43 +209,6 @@ export function WorkingWithMe({ copy }: { copy: Copy["working"] }) {
   );
 }
 
-function LinkedInGlyph() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="currentColor">
-      <path d="M1 4.8h2.5V13H1zM2.25 1a1.45 1.45 0 110 2.9 1.45 1.45 0 010-2.9zM5.3 4.8h2.4v1.1c.4-.7 1.2-1.3 2.5-1.3 2.4 0 2.8 1.6 2.8 3.6V13h-2.5V8.9c0-1 0-2.1-1.3-2.1s-1.5 1-1.5 2V13H5.3z" />
-    </svg>
-  );
-}
-
-/** Phone only: the longer story under the intro (Figma mobile "About me"). */
-export function AboutMe({ copy, opensNewTab }: { copy: Copy["aboutMe"]; opensNewTab: string }) {
-  return (
-    <section aria-labelledby="about-me-heading" className="flex flex-col gap-5 lg:hidden">
-      <h2 id="about-me-heading" className={h2}>
-        {copy.title}
-      </h2>
-      <div className="flex flex-col gap-5">
-        {copy.paragraphs.map((p) => (
-          <p key={p.slice(0, 24)} className="m-0 text-[16px] leading-[26px] text-body">
-            {p}
-          </p>
-        ))}
-      </div>
-      <a
-        href={site.linkedinUrl}
-        target="_blank"
-        rel="noreferrer"
-        data-sound="social"
-        className="inline-flex min-h-11 items-center gap-2 self-start rounded-pill border-[1.5px] border-rule-strong bg-white px-4 font-display text-[11px] font-bold uppercase tracking-[0.08em] text-ink hover:border-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-      >
-        <LinkedInGlyph />
-        {copy.linkedin}
-        <span className="sr-only">{opensNewTab}</span>
-      </a>
-    </section>
-  );
-}
-
 /** Phone only: the two newest posts as round links (Figma mobile "How I think"). */
 export function HowIThink({ copy, posts, locale }: { copy: Copy["think"]; posts: BlogPost[]; locale: Locale }) {
   return (

@@ -304,16 +304,6 @@ export const fi: Dictionary = {
       toolsLabel: "Työkalut", // TODO(review)
       tools: ["Figma", "Claude Design", "Miro / Mural", "Adobe Illustrator", "VSCode", "Claude Code"],
     },
-    /** Vain puhelimessa: pidempi tarina intron alla. */
-    aboutMe: {
-      title: "Lisää minusta", // TODO(review)
-      paragraphs: [
-        "Tulen alun perin pieneltä paikkakunnalta Satakunnasta enkä koskaan ajatellut päätyväni teknologia-alalle, saati suunnittelijaksi. Opiskelin aikoinaan tietojenkäsittelyä ja sovelluskehitystä, mutta polkuni alalle alkoi lukioaikana, kun eräs kaverini pyysi mukaan hänen startup-yritykseensä. Olin mukana nelisen vuotta, minkä aikana sain vankan kokemuksen sekä koodaus- että suunnittelutyökaluista. Siitä lähtien muotoilu ja koodaus ovat pitäneet otteessaan.",
-        "Olen työskennellyt suunnittelijana kymmenen vuotta, joista yhdeksän konsulttina. Taustani julkisen sektorin alustoista, teollisuuden työkaluista ja ympäristödatasta on opettanut mutkattomaan liikkumiseen eri toimialojen välillä. Yli 25 projektia on opettanut ottamaan työn jäljestä täyden vastuun, tein töitä sitten yksin tai tiimissä.",
-        "Minulle on tärkeää, että töissä on selkeä suunta, tiimissä hyvä henki ja että hommat tehdään kunnolla ja huolella.",
-      ],
-      linkedin: "Ota yhteyttä LinkedInissä", // TODO(review)
-    },
     /** Vain puhelimessa: kaksi uusinta kirjoitusta pyöreinä linkkeinä. */
     think: {
       title: "Näin ajattelen", // TODO(review)
