@@ -261,18 +261,21 @@ export const en = {
         {
           company: "Gofore Oyj",
           years: "2018—2026",
+          context: "Digital consultancy · Public sector, industry, education",
           role: "Senior UX Designer / Product Designer Consultant",
           summary: "I designed interfaces and user experiences across more than 25 digital service projects, scaled design systems and brought AI tools into the design process.",
         },
         {
           company: "Leadin",
           years: "2017",
+          context: "Digital consultancy · Acquired by Gofore in 2017",
           role: "Front-end Developer / UX Designer Consultant",
           summary: "I combined UI design with front-end implementation and learned to work with developers with code in mind.",
         },
         {
           company: "Xoop Oy",
           years: "2012—2016",
+          context: "Digital services startup · Map service for businesses, online car marketplace",
           role: "Design, Marketing & Product Development",
           summary: "UI design, branding and digital marketing in a fast-growing startup. It gave me a foundation in rapid prototyping and in taking products to completion end to end.",
         },
@@ -282,7 +285,7 @@ export const en = {
       title: "Education",
       degrees: [
         { name: "MBA, Digitalisation Management and Development", school: "Vaasa University of Applied Sciences · 2026" },
-        { name: "BBA, Business Information Technology", school: "Vaasa University of Applied Sciences · 2018" },
+        { name: "BBA, Business Information Technology", focus: "Specialisation: web and mobile application development / software development", school: "Vaasa University of Applied Sciences · 2018" },
       ],
       thesisLabel: "Thesis",
       thesisTitle: "Design System Governance, Contribution Model, Migration and Adoption",
