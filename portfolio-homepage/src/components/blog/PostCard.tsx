@@ -47,6 +47,7 @@ export default function PostCard({
           </ul>
           <span className="mt-auto self-start border-b-2 border-accent pb-1.5 font-display text-[14px] font-bold text-ink transition-colors group-hover:border-accent-dark group-focus-visible:border-accent-dark">
             {copy.readPost}
+            <span aria-hidden="true"> →</span>
           </span>
         </Link>
       </article>
@@ -72,6 +73,7 @@ export default function PostCard({
         <TagList tags={post.tags} label={copy.topics} />
         <span className="mt-auto text-nav font-semibold text-ink border-b border-accent pb-2 self-start whitespace-nowrap transition-[border-color] duration-200 ease-linear group-hover:border-accent-dark group-focus-visible:border-accent-dark">
           {copy.readPost}
+          <span aria-hidden="true"> →</span>
         </span>
       </Link>
     </article>

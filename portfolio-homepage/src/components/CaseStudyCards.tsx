@@ -79,6 +79,7 @@ export default function CaseStudyCards({ locale, copy }: { locale: Locale; copy:
                 </div>
                 <span className="text-nav font-semibold text-ink border-b border-accent pb-2 self-start whitespace-nowrap transition-[border-color] duration-200 ease-linear group-hover:border-accent-dark group-focus-visible:border-accent-dark">
                   {study.ctaLabel}
+                  <span aria-hidden="true"> →</span>
                 </span>
               </div>
             </Link>

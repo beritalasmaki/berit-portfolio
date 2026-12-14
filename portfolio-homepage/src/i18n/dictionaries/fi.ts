@@ -260,18 +260,21 @@ export const fi: Dictionary = {
         {
           company: "Gofore Oyj",
           years: "2018–2026",
+          context: "Digikonsultointi · Julkinen sektori, teollisuus, koulutus",
           role: "Senior UX -suunnittelija / tuotesuunnittelija, konsultti", // TODO(review)
           summary: "Suunnittelin käyttöliittymiä ja käyttökokemuksia yli 25 digitaalisessa palveluhankkeessa, laajensin Design Systemejä ja otin tekoälytyökalut osaksi suunnittelutyötä.", // TODO(review)
         },
         {
           company: "Leadin",
           years: "2017",
+          context: "Digikonsultointi · Gofore osti Leadinin 2017",
           role: "Front-end-kehittäjä / UX-suunnittelija, konsultti", // TODO(review)
           summary: "Yhdistin käyttöliittymäsuunnittelun ja front-end-toteutuksen ja opin työskentelemään kehittäjien kanssa koodi mielessä.", // TODO(review)
         },
         {
           company: "Xoop Oy",
           years: "2012–2016",
+          context: "Digipalveluiden startup · Karttapalvelu yrityksille, autojen verkkokauppapaikka",
           role: "Suunnittelu, markkinointi ja tuotekehitys", // TODO(review)
           summary: "Käyttöliittymäsuunnittelua, brändäystä ja digitaalista markkinointia nopeasti kasvavassa startup-yrityksessä. Sain pohjan nopeaan prototypointiin ja tuotteiden viemiseen valmiiksi alusta loppuun.", // TODO(review)
         },
@@ -281,7 +284,7 @@ export const fi: Dictionary = {
       title: "Koulutus", // TODO(review)
       degrees: [
         { name: "Tradenomi (YAMK), digitalisaation johtaminen ja kehittäminen", school: "Vaasan ammattikorkeakoulu · 2026" }, // TODO(review)
-        { name: "Tradenomi (AMK), tietojenkäsittely", school: "Vaasan ammattikorkeakoulu · 2018" }, // TODO(review)
+        { name: "Tradenomi (AMK), tietojenkäsittely", focus: "Suuntautuminen: web- ja mobiilisovellusten kehitys / ohjelmistokehitys", school: "Vaasan ammattikorkeakoulu · 2018" }, // TODO(review)
       ],
       thesisLabel: "Opinnäytetyö", // TODO(review)
       thesisTitle: "Design Systemin tuotteistaminen ja johtaminen: palvelumallin kehittäminen julkisen sektorin digitalisaatiohankkeisiin", // TODO(review)

@@ -124,6 +124,9 @@ export function Experience({ copy }: { copy: Copy["experience"] }) {
               <h3 className={h3}>{job.company}</h3>
               <p className={label}>{job.years}</p>
             </div>
+            {/* What kind of company it was and which industries the work was for,
+                so a reader who doesn't know the company still gets the context. */}
+            <p className={label}>{job.context}</p>
             <p className="m-0 text-[14px] leading-5 font-semibold text-ink">{job.role}</p>
             <p className="m-0 text-[14px] leading-5 font-semibold text-body">{job.summary}</p>
           </li>
@@ -157,6 +160,7 @@ export function Education({ copy }: { copy: Copy["education"] }) {
       </div>
       <div className="flex flex-col gap-2">
         <h3 className={h3}>{bba.name}</h3>
+        {bba.focus && <p className="m-0 text-[14px] leading-5 font-semibold text-ink">{bba.focus}</p>}
         <p className="m-0 text-[14px] leading-5 font-semibold text-muted">{bba.school}</p>
       </div>
     </Split>
