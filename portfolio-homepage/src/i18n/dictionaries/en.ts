@@ -208,7 +208,7 @@ export const en = {
     steps: [
       { title: "Find the core problem", body: "We interview users and stakeholders and look at the data, to find out what causes the problems people report.", outcome: "The core problem behind the symptoms." },
       { title: "Set the vision", body: "The best way to solve the core problem, without today's limits. The long-term direction we move toward in steps.", outcome: "A shared direction." },
-      { title: "Realistic improvement", body: "The part of the vision that fits today's budget and tech, and where a little extra effort adds a lot.", outcome: "A plan we can deliver." },
+      { title: "Realistic improvement", body: "The part of the vision we can build now. We choose what gives the most value for reasonable effort.", outcome: "A plan we can deliver." },
       { title: "Ship the MVP", body: "The smallest version of that plan that already helps users, scoped with developers and the product owner.", outcome: "A working product, measured against the business goal." },
     ],
     loopAlt: "A learning loop with five stages: research, define, ideate, try and learn, around the overlap of user, business and development.",
