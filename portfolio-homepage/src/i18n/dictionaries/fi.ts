@@ -205,7 +205,7 @@ export const fi: Dictionary = {
     steps: [
       { title: "Ydinongelman tunnistaminen", body: "Haastattelemme käyttäjiä ja sidosryhmiä ja tutkimme dataa, jotta selviää, mikä aiheuttaa ihmisten kokemat ongelmat.", outcome: "Ydinongelma oireiden takaa." },
       { title: "Visio", body: "Paras tapa ratkaista ydinongelma ilman nykyisiä rajoitteita. Pitkän aikavälin suunta, jota kohti edetään askel kerrallaan.", outcome: "Yhteinen suunta." },
-      { title: "Realistinen parannus", body: "Se osa visiosta, joka mahtuu nykyiseen budjettiin ja tekniikkaan, sekä kohdat, joissa pieni lisäpanos tuo paljon.", outcome: "Suunnitelma, joka voidaan toteuttaa." },
+      { title: "Realistinen parannus", body: "Se osa visiosta, joka onnistuu nykyisellä budjetilla ja tekniikalla. Etsimme myös kohdat, joissa pienellä lisätyöllä saadaan paljon hyötyä.", outcome: "Toteutuskelpoinen suunnitelma." },
       { title: "MVP:n julkaisu", body: "Suunnitelman pienin versio, joka jo auttaa käyttäjiä. Rajaamme sen yhdessä kehittäjien ja tuoteomistajan kanssa.", outcome: "Toimiva tuote, jota mitataan liiketoiminnan tavoitetta vasten." },
     ],
     loopAlt: "Oppimissykli, jossa on viisi vaihetta: tutkiminen, määrittely, ideointi, kokeilu ja oppiminen. Vaiheet kiertävät käyttäjän, liiketoiminnan ja kehityksen yhteistä aluetta.", // TODO(review)
