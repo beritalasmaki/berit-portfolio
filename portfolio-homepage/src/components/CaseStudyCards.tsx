@@ -118,10 +118,9 @@ export default function CaseStudyCards({ locale, copy }: { locale: Locale; copy:
             </div>
             <div className="flex flex-wrap gap-x-8 gap-y-4">
               {/* The use case is an internal page, so it is a normal link in
-                  the same tab. The page is English only for now, so the Finnish
-                  row points to the English address too. */}
+                  the same tab, in the reader's language. */}
               <Link
-                href={workPath("en", "design-system")}
+                href={workPath(locale, "design-system")}
                 data-sound="open"
                 className="text-nav font-semibold text-ink border-b border-accent pb-2 whitespace-nowrap transition-[border-color] duration-200 ease-linear hover:border-accent-dark focus-visible:border-accent-dark"
               >

@@ -55,8 +55,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  // The design system use case is its own page (English only for now).
-  const designSystem = entry({ en: workPath("en", "design-system") }, { changeFrequency: "yearly", priority: 0.8 });
+  // The design system use case is its own page, outside the case-study registry.
+  const designSystem = entry(
+    { en: workPath("en", "design-system"), fi: workPath("fi", "design-system") },
+    { changeFrequency: "yearly", priority: 0.8 },
+  );
 
   return [...home, ...about, ...blog, ...caseStudies, ...designSystem, ...posts];
 }
