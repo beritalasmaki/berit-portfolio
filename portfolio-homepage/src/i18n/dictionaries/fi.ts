@@ -139,7 +139,7 @@ export const fi: Dictionary = {
       headline: "DS by Berit",
       tags: ["Design System", "DesignOps"],
       description:
-        "Design Systemit kaatuvat harvoin komponentteihin. Ne kaatuvat käyttöönottoon ja johtamiseen. DS by Berit on malli siitä, miten itse rakennan sellaisen: kaksitasoiset tokenit, joiden ansiosta ulkoasua voi muuttaa koskematta komponenttien toimintaan, yhteinen sanasto Figman UI Kitille ja koodille sekä dokumentaatio suunnittelijoille, kehittäjille ja tuoteomistajille. Tämä portfolio toimii sen päällä, ja se pohjautuu YAMK-opinnäytetyöhöni Design Systemin johtamisesta.",
+        "Token-pohjainen Design System, jossa Figman UI Kit ja koodattu komponenttikirjasto jakavat saman rakenteen ja sanaston. Se on toteutettu niin kuin tekisin sen organisaatiossa: tokenien tasoista ja dokumentaatiosta siihen, miten muutokset kulkevat suunnittelusta koodiin. Myös tämä portfolio on tehty sen päälle.",
       logoAlt: "DS by Beritin logo",
       uiKitCaption: "UI Kit Figmassa",
       uiKitAlt: "Figman UI Kitin Button-sivu, jolla kaikki painikkeen tilat näkyvät vaaleassa ja tummassa teemassa.",

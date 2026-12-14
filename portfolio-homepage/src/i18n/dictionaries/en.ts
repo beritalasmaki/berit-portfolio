@@ -138,7 +138,7 @@ export const en = {
       headline: "DS by Berit",
       tags: ["Design System", "DesignOps"],
       description:
-        "Design systems rarely fail on their components. They fail on adoption and governance. DS by Berit is how I set one up: two-layer tokens, so the look can change without touching how components work; one vocabulary shared by the Figma UI kit and the code; and documentation for designers, developers and product owners. This portfolio runs on it, and it builds on my master's thesis on design system governance.",
+        "A token-based design system with a Figma UI kit and a coded component library that share one structure and one vocabulary. I set it up the way I would in an organisation, from token layers and documentation to how changes move from design to code. This portfolio is built on it.",
       logoAlt: "DS by Berit logo",
       uiKitCaption: "UI Kit in Figma",
       uiKitAlt: "The Button page in the Figma UI kit, showing every button state in a light and a dark theme.",
