@@ -200,11 +200,16 @@ export const en = {
   /** Home page, phase 2: organisations, approach, contact. */
   approach: {
     label: "My approach",
-    title: "From vision to MVP",
+    title: "From core problem to MVP",
+    /** Small label before each step's outcome line. */
+    outcomeLabel: "Outcome",
+    // Each step narrows the one before: the problem, the best answer to it,
+    // the part of that we can build now, the smallest version that helps.
     steps: [
-      { title: "Target state (vision)", body: "Explore the problem without today's limits. It shows the direction and gets the team behind it." },
-      { title: "Realistic improvement", body: "Fits today's limits and still works later. Together we look for where a small extra effort adds the most value." },
-      { title: "First release (MVP)", body: "Scoped with developers and the product owner. Solves the core problem." },
+      { title: "Find the core problem", body: "We interview users and stakeholders and look at the data, to find out what causes the problems people report.", outcome: "The core problem behind the symptoms." },
+      { title: "Set the vision", body: "The best way to solve the core problem, without today's limits. The long-term direction we move toward in steps.", outcome: "A shared direction." },
+      { title: "Realistic improvement", body: "The part of the vision we can build now. We choose what gives the most value for reasonable effort.", outcome: "A plan we can deliver." },
+      { title: "Ship the MVP", body: "The smallest version of that plan that already helps users, scoped with developers and the product owner.", outcome: "A working product, measured against the business goal." },
     ],
     loopAlt: "A learning loop with five stages: research, define, ideate, try and learn, around the overlap of user, business and development.",
     loopStages: ["Research", "Define", "Ideate", "Try", "Learn"],

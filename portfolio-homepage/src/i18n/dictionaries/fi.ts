@@ -200,11 +200,13 @@ export const fi: Dictionary = {
 
   approach: {
     label: "Toimintatapani", // TODO(review)
-    title: "Visiosta MVP:hen", // TODO(review)
+    title: "Ydinongelmasta MVP:hen",
+    outcomeLabel: "Tulos",
     steps: [
-      { title: "Tavoitetila (visio)", body: "Tarkastelen ongelmaa aluksi ilman nykyjärjestelmien rajoja. Selkeä visio näyttää pidemmän aikavälin suunnan ja antaa tiimille yhteisen tavoitteen." }, // TODO(review)
-      { title: "Realistinen parannus", body: "Sovitan vision nykyisiin reunaehtoihin niin, että ratkaisu kestää myös tulevaisuudessa. Etsimme yhdessä kohdan, jossa pienimmällä työmäärällä saadaan suurin hyöty." }, // TODO(review)
-      { title: "Ensimmäinen julkaisu (MVP)", body: "Rajaan kokonaisuuden yhdessä kehittäjien ja tuoteomistajan kanssa ensimmäiseksi julkaisuksi, joka ratkaisee käyttäjän ja liiketoiminnan kannalta kriittisimmän ongelman." }, // TODO(review)
+      { title: "Ydinongelman tunnistaminen", body: "Haastattelemme käyttäjiä ja sidosryhmiä ja tutkimme dataa, jotta selviää, mikä aiheuttaa ihmisten kokemat ongelmat.", outcome: "Ydinongelma oireiden takaa." },
+      { title: "Visio", body: "Paras tapa ratkaista ydinongelma ilman nykyisiä rajoitteita. Pitkän aikavälin suunta, jota kohti edetään askel kerrallaan.", outcome: "Yhteinen suunta." },
+      { title: "Realistinen parannus", body: "Se osa visiosta, jonka voimme toteuttaa nyt. Valitsemme ratkaisut, joilla saadaan eniten hyötyä järkevällä työmäärällä.", outcome: "Suunnitelma, joka voidaan toteuttaa." },
+      { title: "MVP:n julkaisu", body: "Suunnitelman pienin versio, joka jo auttaa käyttäjiä. Rajaamme sen yhdessä kehittäjien ja tuoteomistajan kanssa.", outcome: "Toimiva tuote, jota mitataan liiketoiminnan tavoitetta vasten." },
     ],
     loopAlt: "Oppimissykli, jossa on viisi vaihetta: tutkiminen, määrittely, ideointi, kokeilu ja oppiminen. Vaiheet kiertävät käyttäjän, liiketoiminnan ja kehityksen yhteistä aluetta.", // TODO(review)
     loopStages: ["Tutki", "Määrittele", "Ideoi", "Kokeile", "Opi"], // TODO(review)

@@ -19,24 +19,26 @@ export default function Approach({ copy }: { copy: Copy }) {
       </div>
 
       {/* Steps: numbered nodes on a line. Horizontal from lg, vertical below. */}
-      <ol className="relative m-0 flex list-none flex-col gap-7 p-0 lg:grid lg:grid-cols-3 lg:gap-[43px]">
-        <span
-          aria-hidden="true"
-          className="absolute left-[21px] top-[30px] bottom-[60px] w-[2px] bg-accent lg:hidden"
-        />
+      <ol className="relative m-0 flex list-none flex-col gap-7 p-0 lg:grid lg:grid-cols-4 lg:gap-8">
         <svg
           aria-hidden="true"
           viewBox="0 0 808 40"
           preserveAspectRatio="none"
-          className="absolute left-[15.4%] top-2 hidden h-10 w-[69.3%] lg:block"
+          className="absolute left-[12.5%] top-2 hidden h-10 w-[75%] lg:block"
         >
           <path d="M0 20 C90 -2 190 42 404 20 S 720 -2 808 20" fill="none" stroke="#FC890C" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
         </svg>
         {copy.steps.map((step, i) => (
           <li key={step.title} className="relative flex gap-4 lg:flex-col lg:items-center lg:gap-3 lg:text-center">
+            {/* Phone: a line from this node to the next one (gap 28px + half a
+                44px node), so it always ends at the last node however tall
+                the steps are. */}
+            {i < copy.steps.length - 1 && (
+              <span aria-hidden="true" className="absolute left-[21px] top-[22px] -bottom-[50px] w-[2px] bg-accent lg:hidden" />
+            )}
             <span
               aria-hidden="true"
-              className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-mono-label text-[13px] leading-4 lg:h-14 lg:w-14 ${
+              className={`relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-mono-label text-[13px] leading-4 lg:h-14 lg:w-14 ${
                 i === 2 ? "bg-accent text-ink" : "bg-ink text-cream"
               }`}
             >
@@ -48,6 +50,10 @@ export default function Approach({ copy }: { copy: Copy }) {
                 {step.title}
               </h3>
               <p className="m-0 text-[14px] leading-5 font-semibold text-body">{step.body}</p>
+              <p className="m-0 text-[14px] leading-5 font-semibold text-ink">
+                <span className="mr-2 font-mono-label text-[11px] leading-4 tracking-[0.1em] uppercase text-accent-dark">{copy.outcomeLabel}</span>
+                {step.outcome}
+              </p>
             </div>
           </li>
         ))}
