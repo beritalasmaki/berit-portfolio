@@ -139,7 +139,7 @@ export const fi: Dictionary = {
       headline: "DS by Berit",
       tags: ["Design System", "DesignOps"],
       description:
-        "Rakensin tämän Design Systemin osoittaakseni, että osaan luoda, rakentaa, kehittää ja hallinnoida sellaista. Siihen kuuluvat tokenit, saavutettavat komponentit ja dokumentaatio koodina sekä vastaava UI Kit Figmassa. Muutokset suunnitellaan ensin Figmassa, ja koodi päivitetään niiden mukaan.",
+        "Token-pohjainen Design System, jossa Figman UI Kit ja koodattu komponenttikirjasto jakavat saman rakenteen ja sanaston. Se on toteutettu niin kuin tekisin sen organisaatiossa: tokenien tasoista ja dokumentaatiosta siihen, miten muutokset kulkevat suunnittelusta koodiin. Myös tämä portfolio on tehty sen päälle.",
       logoAlt: "DS by Beritin logo",
       uiKitCaption: "UI Kit Figmassa",
       uiKitAlt: "Figman UI Kitin Button-sivu, jolla kaikki painikkeen tilat näkyvät vaaleassa ja tummassa teemassa.",

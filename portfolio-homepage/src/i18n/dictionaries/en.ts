@@ -138,7 +138,7 @@ export const en = {
       headline: "DS by Berit",
       tags: ["Design System", "DesignOps"],
       description:
-        "I built this design system to demonstrate that I can create, build, evolve and govern one. It covers tokens, accessible components and documentation in code, with a matching UI kit in Figma. Changes are designed in Figma first, and the code follows.",
+        "A token-based design system with a Figma UI kit and a coded component library that share one structure and one vocabulary. I set it up the way I would in an organisation, from token layers and documentation to how changes move from design to code. This portfolio is built on it.",
       logoAlt: "DS by Berit logo",
       uiKitCaption: "UI Kit in Figma",
       uiKitAlt: "The Button page in the Figma UI kit, showing every button state in a light and a dark theme.",
