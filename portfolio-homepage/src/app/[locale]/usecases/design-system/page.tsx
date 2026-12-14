@@ -43,7 +43,7 @@ export function generateStaticParams() {
 const slug = "design-system";
 const title = "DS by Berit: a Design System";
 const description =
-  "A token-first design system I built as a work sample: a Figma UI kit and a coded component library that stay in sync, with documentation for designers, developers and product owners.";
+  "A token-first design system: a Figma UI kit and a coded component library that stay in sync, with documentation for designers, developers and product owners. This portfolio is built on it.";
 
 const siteUrlDs = "https://design-system-use-case.vercel.app/";
 const figmaUrl = "https://www.figma.com/design/WlwWrwDWzt5shl0sYocASJ/Design-System-by-Berit?node-id=4-4";
@@ -225,8 +225,8 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
               <Section
                 id="why"
                 title="Why I built it"
-                lead="A work sample that shows how I would build a design system"
-                intro="I wanted to show, with something real, how I would build a design system: what it consists of, how the parts fit together and how it works both in Figma and in code. So instead of describing one, I built it."
+                lead="A working reference for how I set up a design system"
+                intro="A design system is easier to talk about when you can open it. This one shows what the parts are, how they fit together and how the same structure works in Figma and in code. It is in real use: this portfolio runs on it."
               />
             </Reveal>
 
@@ -246,7 +246,7 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
                 id="atomic"
                 title="Why Atomic Design"
                 lead="Small parts make a system flexible"
-                intro="I chose Atomic Design because I had already used it in the Municipal Education System project, and it worked. Components were broken into sensible pieces, so they were easy to change when needs changed. It also gives designers and developers the same words for the same things."
+                intro="I chose Atomic Design because it held up in the Municipal Education System project, where several teams and vendors built on the same components. Breaking components into sensible pieces kept them easy to change when needs changed, and it gives designers and developers the same words for the same things."
               >
                 <LabelExample />
                 <AtomicTiers />
@@ -353,8 +353,8 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
                     examples.
                   </Card>
                   <Card title="Connect Figma and code properly">
-                    Figma Code Connect would show the React components when a component is inspected in Figma. It is not
-                    set up yet because it needs an Organization or Enterprise plan.
+                    Figma Code Connect would show the React component when a component is inspected in Figma. It needs an
+                    Organization or Enterprise plan, so it belongs to the point where the system serves several teams.
                   </Card>
                   <Card title="A system also needs governance">
                     Components are not enough. A design system needs an owner, rules for contributions and a way to adopt
@@ -369,7 +369,7 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
                 id="multi-brand"
                 title="Built for more than one brand"
                 lead="Tokens describe behaviour, not only values"
-                intro="A multi-brand system needs one predictable way to resolve theme, brand and context. Dan Mall's view: start from shared needs, not from the foundations."
+                intro="A multi-brand system needs one predictable way to resolve theme, brand and context. I follow Dan Mall here: start from shared needs, not from the foundations."
               >
                 <CardGrid cols={3}>
                   <Card title="Meaning, not hex codes">
@@ -417,8 +417,7 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
                     Time from feature to team, fewer bugs, and less redundant CSS, followed with a tool such as CSS Stats.
                   </Card>
                   <Card title="Agents change the metrics">
-                    Check if generated code uses tokens and components, and how well an agent reads the token files. Example
-                    and result to be added.
+                    Whether generated code uses the tokens and components, and how well an agent can read the token files.
                   </Card>
                   <Card title="OKRs and people">
                     Grade key results 0 to 10 and aim for 6 to 8. Also follow turnover, satisfaction and engagement of the
