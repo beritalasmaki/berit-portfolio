@@ -84,7 +84,7 @@ export const en = {
   /** The redesigned home page: header, hero, what I do, numbers. */
   hero: {
     greeting: "Moi! I’m Berit.",
-    lead: "I’m a senior designer with 10 years of experience in B2B, industrial and public sector products. I take early ideas to a first release, build design systems that teams actually use, and work side by side with developers so nothing gets lost in handoff.",
+    lead: "Senior UI/UX designer working on apps, web services, and the systems behind them. I turn rough ideas into a first release, build design libraries teams actually use, and work directly with developers until launch. 10 years of experience across B2B, industrial, and public sector work.",
     links: {
       label: "Find me online",
       linkedin: "LinkedIn",
