@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BackToTop from "@/components/BackToTop";
 import CaseStudyCards from "@/components/CaseStudyCards";
-import PartnersSection from "@/components/PartnersSection";
 import Reveal from "@/components/Reveal";
-import Approach from "@/components/home/Approach";
 import Contact from "@/components/home/Contact";
 import Organizations from "@/components/home/Organizations";
 import Hero from "@/components/home/Hero";
@@ -58,12 +56,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </Reveal>
               <Reveal>
                 <Organizations copy={t.clients} />
-              </Reveal>
-              <Reveal>
-                <Approach copy={t.approach} />
-              </Reveal>
-              <Reveal>
-                <PartnersSection copy={t.partners} />
               </Reveal>
               <Reveal>
                 <Contact copy={t.contactHome} name={t.site.name} role={t.header.role} />

@@ -187,41 +187,7 @@ export const en = {
     ] as PartnerGroup[],
   },
 
-  /** Home page, phase 2: organisations, approach, contact. */
-  approach: {
-    label: "My approach",
-    title: "From core problem to MVP",
-    /** Small label before each step's outcome line. */
-    outcomeLabel: "Outcome",
-    // Each step narrows the one before: the problem, the best answer to it,
-    // the part of that we can build now, the smallest version that helps.
-    steps: [
-      { title: "Find the core problem", body: "We interview users and stakeholders and look at the data, to find out what causes the problems people report.", outcome: "The core problem behind the symptoms." },
-      { title: "Set the vision", body: "The best way to solve the core problem, without today's limits. The long-term direction we move toward in steps.", outcome: "A shared direction." },
-      { title: "Realistic improvement", body: "The part of the vision we can build now. We choose what gives the most value for reasonable effort.", outcome: "A plan we can deliver." },
-      { title: "Ship the MVP", body: "The smallest version of that plan that already helps users, scoped with developers and the product owner.", outcome: "A working product, measured against the business goal." },
-    ],
-    loopAlt: "A learning loop with five stages: research, define, ideate, try and learn, around the overlap of user, business and development.",
-    loopStages: ["Research", "Define", "Ideate", "Try", "Learn"],
-    loopCircles: ["User", "Business", "Development"],
-    loopHint: "Select a stage to read more.",
-    loopPause: "Pause animation",
-    loopPlay: "Play animation",
-    loopNotes: [
-      "Talk to users, look at the context and find out what actually needs solving.",
-      "Pick the problem worth solving and agree what success looks like.",
-      "Explore options together with developers and the business before settling on one.",
-      "Build the smallest thing that can be tested, and put it in front of real people.",
-      "See what worked and what did not, and decide what to try next.",
-    ],
-    loopTitle: "Development work is never a straight line with an end, but a learning loop.",
-    loopBody: "Each round teaches the team something new and shows what to try next. A round only counts when it works for the user, the business and development at once.",
-    lenses: [
-      { label: "User", question: "Does it solve a real problem for the people using it?" },
-      { label: "Development", question: "Can it be built, maintained and grown?" },
-      { label: "Business", question: "Does it move the outcomes that matter?" },
-    ],
-  },
+  /** Home page, phase 2: organisations, contact. */
   contactHome: {
     heading: ["Building something new?", "Let's talk."],
     lead: "Starting something new, or growing a design system and the way your team works? Let's talk.",
