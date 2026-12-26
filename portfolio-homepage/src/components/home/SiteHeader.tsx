@@ -114,7 +114,7 @@ export default function SiteHeader({
   ].map((l) => (l.current ? { ...l, href: "", lang: "", aria: "" } : { ...l, href: switchHref, lang: other.lang, aria: other.aria }));
 
   return (
-    <header className="intro-stage relative" style={{ "--stage-delay": ".35s" } as React.CSSProperties}>
+    <header className="relative">
       {bare !== undefined && (
         <div className="flex flex-wrap items-center justify-between gap-x-6">
           {bare}

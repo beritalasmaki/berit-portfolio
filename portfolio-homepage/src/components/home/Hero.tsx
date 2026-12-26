@@ -48,7 +48,7 @@ export default function Hero({ copy }: { copy: Dictionary["hero"] }) {
   const linkSize = `min(11px, calc(100cqi / ${(0.74 * chars + 12.2).toFixed(2)}))`;
   return (
     <section aria-labelledby="hero-heading" className="grid items-center gap-8 lg:grid-cols-[minmax(0,560px)_minmax(0,500px)] lg:gap-[72px]">
-      <div className="intro-stage order-2 flex flex-col gap-6 [container-type:inline-size] lg:order-1" style={{ "--stage-delay": ".45s" } as React.CSSProperties}>
+      <div className="order-2 flex flex-col gap-6 [container-type:inline-size] lg:order-1">
         <p className="m-0 flex items-center gap-2 font-display text-[21px] font-semibold leading-[27px] tracking-[0.02em] text-ink">
           <Image src="/photo.png" alt={copy.photoAlt} width={34} height={34} className="h-[34px] w-[34px] shrink-0 object-contain" />
           {copy.greeting}

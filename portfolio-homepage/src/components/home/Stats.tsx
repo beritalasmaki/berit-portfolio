@@ -25,12 +25,10 @@ export default function Stats({ copy, compact = false }: { copy: Dictionary["her
     const parsed = stats.map((s) => parse(s.value));
     let frame = 0;
     let started = false;
-    const html = document.documentElement;
 
     const run = () => {
       if (started) return;
       started = true;
-      observer.disconnect();
       const start = performance.now() + START_DELAY;
       const tick = (now: number) => {
         const elapsed = now - start;
@@ -44,16 +42,10 @@ export default function Stats({ copy, compact = false }: { copy: Dictionary["her
       frame = requestAnimationFrame(tick);
     };
 
-    // Wait while the first-visit intro plays (it sets data-intro="pending").
-    const observer = new MutationObserver(() => {
-      if (html.dataset.intro !== "pending") run();
-    });
     setValues(parsed.map(() => 0));
     setProgress(parsed.map(() => 0));
-    if (html.dataset.intro === "pending") observer.observe(html, { attributes: true, attributeFilter: ["data-intro"] });
-    else run();
+    run();
     return () => {
-      observer.disconnect();
       cancelAnimationFrame(frame);
     };
   }, [stats]);
@@ -106,7 +98,7 @@ export default function Stats({ copy, compact = false }: { copy: Dictionary["her
   }
 
   return (
-    <section aria-label={copy.statsLabel} className={compact ? undefined : "intro-stage"} style={compact ? undefined : ({ "--stage-delay": ".7s" } as React.CSSProperties)}>
+    <section aria-label={copy.statsLabel} >
       <ul className={`m-0 grid list-none p-0 ${compact ? "grid-cols-3 gap-x-4 border-t border-rule-strong pt-5" : "grid-cols-2 gap-x-4 gap-y-6 pt-6 lg:grid-cols-3 lg:gap-8"}`}>
         {stats.map((stat, i) => {
           const p = parse(stat.value);

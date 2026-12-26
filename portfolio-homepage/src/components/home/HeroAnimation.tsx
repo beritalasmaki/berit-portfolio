@@ -8,11 +8,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
  * The hero's drawing: a seamless 10-second loop of Berit writing, thinking
  * and getting an idea, melted into the page by a soft radial mask.
  *
- * - `#hero-slot` is the box the intro's drawing flies into (Intro.tsx maps
- *   the video's crop square exactly onto it), and `#hero-loop` is the loop
- *   that takes over from the intro video.
  * - Pause / play button for WCAG 2.2.2 (moving content longer than 5 s).
- *   The choice is written to `data-user-paused` so the intro respects it.
  * - prefers-reduced-motion: no video at all, only the still frame.
  */
 export default function HeroAnimation({ copy }: { copy: Dictionary["hero"]["animation"] }) {

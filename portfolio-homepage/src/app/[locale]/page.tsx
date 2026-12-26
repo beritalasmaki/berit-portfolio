@@ -9,8 +9,6 @@ import Contact from "@/components/home/Contact";
 import Organizations from "@/components/home/Organizations";
 import Hero from "@/components/home/Hero";
 import HomeShell from "@/components/home/HomeShell";
-import Intro from "@/components/home/Intro";
-import IntroScript from "@/components/home/IntroScript";
 import Services from "@/components/home/Services";
 import SiteHeader from "@/components/home/SiteHeader";
 import { isLocale, locales, type Locale } from "@/i18n/config";
@@ -45,11 +43,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <>
-      {/* Decides before the first paint whether the intro plays (first visit
-          of a session, no reduced motion); see IntroScript.tsx. */}
-      <IntroScript />
       <JsonLd data={homeJsonLd(locale, t, other)} />
-      <Intro copy={t.intro} />
       <div id="home-content">
         <HomeShell>
           <SiteHeader locale={locale} copy={{ header: t.header, common: t.common }} switchHref={homePath(other)} current="home" />
@@ -58,7 +52,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <Hero copy={t.hero} />
               <Services copy={t.hero} />
             </div>
-            <div className="intro-stage flex flex-col gap-[clamp(72px,6.67vw,96px)]" style={{ "--stage-delay": ".8s" } as React.CSSProperties}>
+            <div className="flex flex-col gap-[clamp(72px,6.67vw,96px)]">
               <Reveal>
                 <CaseStudyCards locale={locale} copy={t.caseStudies} />
               </Reveal>

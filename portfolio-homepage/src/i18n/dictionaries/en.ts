@@ -114,14 +114,6 @@ export const en = {
     ],
   },
 
-  /** The intro that plays on the first visit of a session. */
-  intro: {
-    label: "Intro",
-    videoLabel: "Line drawing of Berit writing, thinking and getting an idea.",
-    line1: "Moi! I’m Berit.",
-    line2: "Let me show you how I work.",
-    skip: "Skip intro",
-  },
 
   clients: {
     heading: "Organizations I have worked with",

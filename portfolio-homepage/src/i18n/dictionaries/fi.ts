@@ -115,14 +115,6 @@ export const fi: Dictionary = {
     ],
   },
 
-  intro: {
-    label: "Intro",
-    videoLabel: "Viivapiirros, jossa Berit kirjoittaa, miettii ja saa idean.",
-    line1: "Moi! Olen Berit.",
-    line2: "Näytän, miten työskentelen.", // TODO(review)
-    // TODO(review): new FI strings
-    skip: "Ohita intro",
-  },
 
   clients: {
     heading: "Organisaatioita, joiden kanssa olen työskennellyt",
