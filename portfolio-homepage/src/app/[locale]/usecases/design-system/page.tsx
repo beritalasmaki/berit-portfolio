@@ -22,8 +22,9 @@ import {
   Section,
 } from "@/components/ds-use-case/parts";
 import { caseStudyPath } from "@/data/case-studies/slugs";
+import { getDsUseCaseCopy } from "@/data/ds-use-case";
 import { siteUrl } from "@/data/site";
-import { isLocale, type Locale } from "@/i18n/config";
+import { isLocale, locales, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { absoluteUrl, homePath, postPath, workPath } from "@/i18n/paths";
 import { JsonLd, breadcrumbJsonLd, personNode } from "@/lib/jsonld";
@@ -32,46 +33,32 @@ import { pageMetadata } from "@/lib/seo";
 /* The design system use case. It is its own route rather than an entry in the
  * case-study registry, so it never appears as a card on the homepage; the
  * "View use case" link on the design system row is how visitors get here.
- * Content is English only for now, so the Finnish address is not generated. */
+ * Its words, in both languages, live in `src/data/ds-use-case.ts`. */
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return [{ locale: "en" }];
+  return locales.map((locale) => ({ locale }));
 }
 
 const slug = "design-system";
-const title = "DS by Berit: a Design System";
-const description =
-  "A token-first design system: a Figma UI kit and a coded component library that stay in sync, with documentation for designers, developers and product owners. This portfolio is built on it.";
 
 const siteUrlDs = "https://design-system-use-case.vercel.app/";
 const figmaUrl = "https://www.figma.com/design/WlwWrwDWzt5shl0sYocASJ/Design-System-by-Berit?node-id=4-4";
 const thesisUrl = "https://www.theseus.fi/items/f6a21835-ccc6-496c-b6a3-341a814a798c";
-const blogSlug = "how-to-start-design-system-work";
 
 const img = (name: string) => `/ds/usecase/${name}`;
-
-const toc = [
-  { id: "why", label: "Why I built it" },
-  { id: "parts", label: "Parts" },
-  { id: "atomic", label: "Atomic Design" },
-  { id: "figma", label: "Figma" },
-  { id: "code", label: "Code" },
-  { id: "sync", label: "Sync" },
-  { id: "multi-brand", label: "Multi-brand" },
-  { id: "success", label: "Measuring success" },
-];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = getDictionary(locale);
+  const c = getDsUseCaseCopy(locale);
   return pageMetadata({
     locale,
-    title: `${title} | ${t.meta.titleSuffix}`,
-    description,
-    paths: { en: workPath("en", slug) },
+    title: `${c.title} | ${t.meta.titleSuffix}`,
+    description: c.description,
+    paths: { en: workPath("en", slug), fi: workPath("fi", slug) },
     siteName: t.site.name,
   });
 }
@@ -92,7 +79,7 @@ function Meta({ label, items }: { label: string; items: string[] }) {
   );
 }
 
-function ExternalCard({ href, title: t, sub }: { href: string; title: string; sub: string }) {
+function ExternalCard({ href, title: t, sub, newTab }: { href: string; title: string; sub: string; newTab: string }) {
   return (
     <a
       href={href}
@@ -102,7 +89,7 @@ function ExternalCard({ href, title: t, sub }: { href: string; title: string; su
     >
       <span className="text-body-em font-bold text-ink decoration-accent underline-offset-4 group-hover:underline">
         {t}
-        <span className="sr-only"> (opens in a new tab)</span>
+        <span className="sr-only"> {newTab}</span>
         <span aria-hidden="true"> ↗</span>
       </span>
       <span className="text-body-sm text-muted [overflow-wrap:anywhere]">{sub}</span>
@@ -112,9 +99,12 @@ function ExternalCard({ href, title: t, sub }: { href: string; title: string; su
 
 export default async function DesignSystemUseCasePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
-  if (!isLocale(rawLocale) || rawLocale !== "en") notFound();
+  if (!isLocale(rawLocale)) notFound();
   const locale: Locale = rawLocale;
+  const other: Locale = locale === "en" ? "fi" : "en";
   const t = getDictionary(locale);
+  const c = getDsUseCaseCopy(locale);
+  const toc = c.toc;
   const cs = t.caseStudy;
   const path = workPath(locale, slug);
 
@@ -126,19 +116,19 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
           "@graph": [
             {
               "@type": "Article",
-              headline: title,
-              description,
-              inLanguage: "en",
+              headline: c.title,
+              description: c.description,
+              inLanguage: locale,
               url: absoluteUrl(siteUrl, path),
               mainEntityOfPage: absoluteUrl(siteUrl, path),
               image: `${siteUrl}${img("hero.png")}`,
               author: { "@id": `${siteUrl}/#person` },
-              about: "Design systems",
+              about: c.about,
             },
             personNode(locale, t),
             breadcrumbJsonLd([
               { name: t.site.name, path: homePath(locale) },
-              { name: title, path },
+              { name: c.title, path },
             ]),
           ],
         }}
@@ -146,8 +136,8 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
       <CaseFrame
         locale={locale}
         t={t}
-        switchHref={homePath("fi")}
-        backLabel="Back to start page"
+        switchHref={workPath(other, slug)}
+        backLabel={c.backLabel}
         bare
         sections={toc}
         sectionsCopy={{ short: cs.fig.sectionsShort, title: cs.fig.pageNav }}
@@ -165,41 +155,37 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
             <Reveal>
               <header className="flex flex-col gap-10 lg:gap-12">
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,560px)_minmax(0,1fr)] lg:gap-14">
-                  <h1 className="m-0 font-display text-[clamp(40px,4.5vw,58px)] font-medium leading-[1.0] tracking-[-0.01em] text-ink text-balance">{title}</h1>
-                  <p className="m-0 font-display text-[18px] font-medium leading-[27px] text-body lg:pt-2 lg:text-[22px] lg:leading-[29px]">{description}</p>
+                  <h1 className="m-0 font-display text-[clamp(40px,4.5vw,58px)] font-medium leading-[1.0] tracking-[-0.01em] text-ink text-balance">{c.title}</h1>
+                  <p className="m-0 font-display text-[18px] font-medium leading-[27px] text-body lg:pt-2 lg:text-[22px] lg:leading-[29px]">{c.description}</p>
                 </div>
                 <dl className="m-0 grid grid-cols-1 gap-6 border-t border-rule-strong pt-6 sm:grid-cols-2 lg:grid-cols-4">
-                  <Meta label="Role" items={["Own project", "Designer and front-end developer"]} />
-                  <Meta
-                    label="My responsibilities"
-                    items={["Design system foundations", "Figma UI kit and components", "Documentation and code"]}
-                  />
-                  <Meta label="Industry" items={["Design systems", "Product design"]} />
-                  <Meta label="Application" items={["Tokens and foundations", "Component library", "Documentation site"]} />
+                  {c.meta.map((m) => (
+                    <Meta key={m.label} label={m.label} items={m.items} />
+                  ))}
                 </dl>
                 <ul className="m-0 flex list-none flex-wrap gap-3 p-0">
                   {[
-                    { href: siteUrlDs, label: "Live site" },
-                    { href: figmaUrl, label: "UI kit in Figma" },
+                    { href: siteUrlDs, label: c.links.site },
+                    { href: figmaUrl, label: c.links.figma },
                   ].map((l) => (
                     <li key={l.href}>
                       <a href={l.href} target="_blank" rel="noopener noreferrer" className={chip}>
                         {l.label}
-                        <span className="sr-only"> (opens in a new tab)</span>
+                        <span className="sr-only"> {c.opensNewTab}</span>
                         <span aria-hidden="true" className="text-accent-dark">↗</span>
                       </a>
                     </li>
                   ))}
                   <li>
-                    <Link href={postPath(locale, blogSlug)} className={chip}>
-                      Blog: How to start design system work
+                    <Link href={postPath(locale, c.blogSlug)} className={chip}>
+                      {c.links.blog}
                       <span aria-hidden="true" className="text-accent-dark">→</span>
                     </Link>
                   </li>
                   <li>
                     <a href={thesisUrl} target="_blank" rel="noopener noreferrer" className={chip}>
-                      Thesis (in Finnish)
-                      <span className="sr-only"> (opens in a new tab)</span>
+                      {c.links.thesis}
+                      <span className="sr-only"> {c.opensNewTab}</span>
                       <span aria-hidden="true" className="text-accent-dark">↗</span>
                     </a>
                   </li>
@@ -207,7 +193,7 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
                 <div className="glass rounded-card p-4 sm:p-8">
                   <Image
                     src={img("hero.png")}
-                    alt="The design system's reference site: the start page with its system map, and the Cards and Colors documentation pages."
+                    alt={c.heroAlt}
                     width={2336}
                     height={1816}
                     priority
@@ -224,66 +210,54 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
             <Reveal>
               <Section
                 id="why"
-                title="Why I built it"
-                lead="A working reference for how I set up a design system"
-                intro="A design system is easier to talk about when you can open it. This one shows what the parts are, how they fit together and how the same structure works in Figma and in code. It is in real use: this portfolio runs on it."
+                {...c.why}
               />
             </Reveal>
 
             <Reveal>
               <Section
                 id="parts"
-                title="What a design system is made of"
-                lead="Five parts that feed each other"
-                intro="Tokens are the foundation. Guidelines and a UI kit build on them, a coded component library makes them usable, and a reference site shows everything in one place. The applications then use the system."
+                title={c.parts.title}
+                lead={c.parts.lead}
+                intro={c.parts.intro}
               >
-                <PartsDiagram />
+                <PartsDiagram copy={c.parts.diagram} />
               </Section>
             </Reveal>
 
             <Reveal>
               <Section
                 id="atomic"
-                title="Why Atomic Design"
-                lead="Small parts make a system flexible"
-                intro="I chose Atomic Design because it held up in the Municipal Education System project, where several teams and vendors built on the same components. Breaking components into sensible pieces kept them easy to change when needs changed, and it gives designers and developers the same words for the same things."
+                title={c.atomic.title}
+                lead={c.atomic.lead}
+                intro={c.atomic.intro}
               >
-                <LabelExample />
-                <AtomicTiers />
-                <p className={PARA}>
-                  This is why I would choose it again: every part is made only once, new views come together quickly from
-                  tested parts, it fits on top of existing work, and the system can grow only when there is a real need.
-                </p>
+                <LabelExample copy={c.atomic.example} />
+                <AtomicTiers tiers={c.atomic.tiers} />
+                <p className={PARA}>{c.atomic.outro}</p>
               </Section>
             </Reveal>
 
             <Reveal>
               <Section
                 id="figma"
-                title="How it works in Figma"
-                lead="The UI kit mirrors the code"
-                intro="The Figma UI kit is the design-side mirror of the coded system. Both use the same token names and the same structure, so designers and developers talk about the same things."
+                title={c.figma.title}
+                lead={c.figma.lead}
+                intro={c.figma.intro}
               >
                 <CardGrid cols={3}>
-                  <Card title="Variables for tokens">
-                    Figma variables use the token names from the code, with slashes instead of dots: color/content/primary,
-                    space/4, radius/md.
-                  </Card>
-                  <Card title="One page per component">
-                    Every mode is labelled, with a Light and a Dark theme. Small shared pieces such as the icon button,
-                    checkboxes and stepper parts live on the Atoms page.
-                  </Card>
-                  <Card title="Organised like the model">
-                    Tokens first, then atoms, molecules, organisms and templates. The file is structured the same way as the
-                    documentation.
-                  </Card>
+                  {c.figma.cards.map((card) => (
+                    <Card key={card.title} title={card.title}>
+                      {card.body}
+                    </Card>
+                  ))}
                 </CardGrid>
                 <Figure
                   src={img("figma-file-organisation.png")}
                   width={751}
                   height={317}
-                  alt="The page list of the Figma file: tokens as their own section, followed by atoms, molecules, organisms and templates."
-                  caption="The structure of my Figma file: tokens as their own section, followed by atoms, molecules, organisms and templates."
+                  alt={c.figma.figureAlt}
+                  caption={c.figma.figureCaption}
                   sizes="(min-width: 1024px) 60vw, 100vw"
                 />
               </Section>
@@ -292,48 +266,42 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
             <Reveal>
               <Section
                 id="code"
-                title="How it works in code"
-                lead="Tokens first, then components, then documentation"
-                intro="The system is a Next.js, React and TypeScript application. Tokens live in two layers, and components use only the semantic ones, so the look can change without breaking how components work."
+                title={c.code.title}
+                lead={c.code.lead}
+                intro={c.code.intro}
               >
                 <CardGrid cols={2}>
-                  <Card title="Primitive tokens">
-                    Raw values: colour, spacing, type, shape, borders, elevation and motion.
+                  <Card title={c.code.primitive.title}>
+                    {c.code.primitive.body}
                     <Code>color.orange.500 · space.4 · radius.md</Code>
                   </Card>
-                  <Card title="Semantic tokens">
-                    Intent: what a value is for. Components consume these.
+                  <Card title={c.code.semantic.title}>
+                    {c.code.semantic.body}
                     <Code>color.action.primary · color.content.muted · color.focus.ring</Code>
                   </Card>
                 </CardGrid>
                 <CardGrid cols={3}>
-                  <Card title="Documented next to a working example">
-                    Every component shows its modes (hover, active, selected, disabled, loading, Light and Dark) and has
-                    View, CSS and JavaScript tabs, so behaviour and implementation sit side by side.
-                  </Card>
-                  <Card title="Accessible by default">
-                    Skip link and visible focus, navigation landmarks, native buttons and links, real table markup with
-                    captions and scoped headers, labelled form controls and support for reduced motion.
-                  </Card>
-                  <Card title="Guides for each role">
-                    Getting started guides for designers, developers and product owners explain how to use the system.
-                  </Card>
+                  {c.code.cards.map((card) => (
+                    <Card key={card.title} title={card.title}>
+                      {card.body}
+                    </Card>
+                  ))}
                 </CardGrid>
                 <div className="grid grid-cols-1 gap-grid-gap sm:grid-cols-2">
                   <Figure
                     src={img("buttons.png")}
                     width={1440}
                     height={900}
-                    alt="The Buttons page of the documentation site, with usage guidance and the View, CSS and JavaScript tabs."
-                    caption="Buttons: usage, variants and modes, with View, CSS and JavaScript tabs"
+                    alt={c.code.buttonsAlt}
+                    caption={c.code.buttonsCaption}
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
                   />
                   <Figure
                     src={img("colors.png")}
                     width={1440}
                     height={900}
-                    alt="The Colors page of the documentation site, explaining the two token layers."
-                    caption="Colours: two layers, semantic roles on top of raw values"
+                    alt={c.code.colorsAlt}
+                    caption={c.code.colorsCaption}
                     sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
                   />
                 </div>
@@ -343,23 +311,16 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
             <Reveal>
               <Section
                 id="sync"
-                title="Keeping Figma and code in sync"
-                lead="Designed in Figma first, then built in code"
-                intro="Changes start in Figma. The tokens and components in code are then updated by hand to match, using the same names. It is simple, and it works for a small system."
+                title={c.sync.title}
+                lead={c.sync.lead}
+                intro={c.sync.intro}
               >
                 <CardGrid cols={3}>
-                  <Card title="What I would improve next">
-                    Refine the component APIs, add interaction tests, improve the mobile navigation and add more realistic
-                    examples.
-                  </Card>
-                  <Card title="Connect Figma and code properly">
-                    Figma Code Connect would show the React component when a component is inspected in Figma. It needs an
-                    Organization or Enterprise plan, so it belongs to the point where the system serves several teams.
-                  </Card>
-                  <Card title="A system also needs governance">
-                    Components are not enough. A design system needs an owner, rules for contributions and a way to adopt
-                    it. My thesis looks at exactly this.
-                  </Card>
+                  {c.sync.cards.map((card) => (
+                    <Card key={card.title} title={card.title}>
+                      {card.body}
+                    </Card>
+                  ))}
                 </CardGrid>
               </Section>
             </Reveal>
@@ -367,62 +328,45 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
             <Reveal>
               <Section
                 id="multi-brand"
-                title="Built for more than one brand"
-                lead="Tokens describe behaviour, not only values"
-                intro="A multi-brand system needs one predictable way to resolve theme, brand and context. I follow Dan Mall here: start from shared needs, not from the foundations."
+                title={c.multiBrand.title}
+                lead={c.multiBrand.lead}
+                intro={c.multiBrand.intro}
               >
                 <CardGrid cols={3}>
-                  <Card title="Meaning, not hex codes">
-                    Components use meaning, such as the action colour. A brand changes how that meaning looks.
-                  </Card>
-                  <Card title="One resolution order">
-                    Each property is looked up in the same order: core, brand, theme, context. A later layer wins only if it
-                    defines the value.
-                  </Card>
-                  <Card title="Brands are not only add-ons">
-                    A brand may not need some variants at all, so the system must allow removing, not just swapping.
-                  </Card>
+                  {c.multiBrand.cards.map((card) => (
+                    <Card key={card.title} title={card.title}>
+                      {card.body}
+                    </Card>
+                  ))}
                 </CardGrid>
                 <p className={PARA}>
-                  <strong className="font-bold text-ink">Why a shared core?</strong> Components and accessibility are built
-                  and tested once, a new brand means new values instead of a new system, and people meet the same logic
-                  everywhere. When brands differ a lot in structure or behaviour, separate systems can be better. I share
-                  what is the same and let each brand decide what looks different.
+                  <strong className="font-bold text-ink">{c.multiBrand.sharedCore.strong}</strong>
+                  {c.multiBrand.sharedCore.text}
                 </p>
                 <p className={PARA}>
-                  <strong className="font-bold text-ink">The core can be an existing library</strong>, such as Chakra UI.
-                  Components and accessibility come ready, and I build the tokens, brand mapping and Figma library on top.
-                  If a brand needs something the library does not allow, I climb a short ladder and stop at the first step
-                  that works:
+                  <strong className="font-bold text-ink">{c.multiBrand.library.strong}</strong>
+                  {c.multiBrand.library.text}
                 </p>
-                <LadderPills steps={["Tokens and theme", "Variants and props", "Wrap library parts", "Build my own"]} />
-                <p className={PARA}>
-                  Needs show up along the way and cannot be predicted. When they do, I still build from the existing parts
-                  if possible.
-                </p>
-                <MultiBrandDiagram />
-                <ResolutionOrder />
+                <LadderPills steps={c.multiBrand.ladder} />
+                <p className={PARA}>{c.multiBrand.outro}</p>
+                <MultiBrandDiagram copy={c.multiBrand.diagram} />
+                <ResolutionOrder copy={c.multiBrand.resolution} />
               </Section>
             </Reveal>
 
             <Reveal>
               <Section
                 id="success"
-                title="How I would measure success"
-                lead="People succeed, not systems"
-                intro="Efficiency and consistency are the usual promises. Adoption is the signal that ties them together."
+                title={c.success.title}
+                lead={c.success.lead}
+                intro={c.success.intro}
               >
                 <CardGrid cols={3}>
-                  <Card title="Efficiency and consistency">
-                    Time from feature to team, fewer bugs, and less redundant CSS, followed with a tool such as CSS Stats.
-                  </Card>
-                  <Card title="Agents change the metrics">
-                    Whether generated code uses the tokens and components, and how well an agent can read the token files.
-                  </Card>
-                  <Card title="OKRs and people">
-                    Grade key results 0 to 10 and aim for 6 to 8. Also follow turnover, satisfaction and engagement of the
-                    people who use the system.
-                  </Card>
+                  {c.success.cards.map((card) => (
+                    <Card key={card.title} title={card.title}>
+                      {card.body}
+                    </Card>
+                  ))}
                 </CardGrid>
               </Section>
             </Reveal>
@@ -430,16 +374,12 @@ export default async function DesignSystemUseCasePage({ params }: { params: Prom
             <Reveal>
               <section id="explore" aria-labelledby="explore-heading" className="flex flex-col gap-6 border-t border-dashed border-rule-strong pt-11">
                 <h2 id="explore-heading" className="m-0 font-display text-[11px] font-bold uppercase leading-[14px] tracking-[0.08em] text-muted">
-                  Explore the design system
+                  {c.explore.heading}
                 </h2>
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-                  <ExternalCard href={siteUrlDs} title="Design system example site" sub="design-system-use-case.vercel.app" />
-                  <ExternalCard href={figmaUrl} title="UI kit in Figma" sub="Design System by Berit" />
-                  <ExternalCard
-                    href={thesisUrl}
-                    title="My thesis on Theseus"
-                    sub="Governance, contribution model, migration and adoption"
-                  />
+                  <ExternalCard href={siteUrlDs} {...c.explore.site} newTab={c.opensNewTab} />
+                  <ExternalCard href={figmaUrl} {...c.explore.figma} newTab={c.opensNewTab} />
+                  <ExternalCard href={thesisUrl} {...c.explore.thesis} newTab={c.opensNewTab} />
                 </div>
               </section>
             </Reveal>

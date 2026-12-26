@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import type { DsUseCaseCopy } from "@/data/ds-use-case";
 
 /* Small building blocks shared by the design system use case page. The page
  * has its own layout (it is not one of the case-study stories), but it keeps
@@ -112,24 +113,24 @@ function PartBox({ title, text, kind }: { title: string; text: string; kind: key
 }
 
 /** Tokens at the top, four parts that build on them, then the applications. */
-export function PartsDiagram() {
+export function PartsDiagram({ copy: d }: { copy: DsUseCaseCopy["parts"]["diagram"] }) {
   return (
     <div className="flex flex-col gap-4 rounded-card border border-accent/40 bg-cream/60 p-pane-pad">
       <ul className="m-0 mx-auto flex w-full max-w-md list-none flex-col p-0">
-        <PartBox kind="blue" title="Design tokens" text="Colours, typography, spacing, radius, shadows and more" />
+        <PartBox kind="blue" {...d.tokens} />
       </ul>
       <Arrow />
       <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
-        <PartBox kind="yellow" title="Guidelines" text="Principles, rules and recommendations" />
-        <PartBox kind="blue" title="UI kit (Figma)" text="Components, templates and resources" />
-        <PartBox kind="blue" title="Reference site" text="Guides, documentation and examples" />
-        <PartBox kind="blue" title="Component library (code)" text="Ready-to-use components in code" />
+        <PartBox kind="yellow" {...d.guidelines} />
+        <PartBox kind="blue" {...d.uiKit} />
+        <PartBox kind="blue" {...d.site} />
+        <PartBox kind="blue" {...d.library} />
       </ul>
       <Arrow />
       <ul className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-3">
-        <PartBox kind="neutral" title="Application 1" text="Mobile, desktop, system and so on" />
-        <PartBox kind="neutral" title="Application 2" text="Mobile, desktop, system and so on" />
-        <PartBox kind="neutral" title="Website" text="Public and internal sites" />
+        <PartBox kind="neutral" {...d.app1} />
+        <PartBox kind="neutral" {...d.app2} />
+        <PartBox kind="neutral" {...d.website} />
       </ul>
     </div>
   );
@@ -151,48 +152,40 @@ function Field({ label, placeholder }: { label: string; placeholder: string }) {
 
 /** "One change, everywhere": the Label atom gains an info icon and every
  * molecule that uses it follows. Drawn, not screenshotted, so it stays crisp. */
-export function LabelExample() {
+export function LabelExample({ copy: c }: { copy: DsUseCaseCopy["atomic"]["example"] }) {
   return (
     <div className="flex flex-col gap-5 rounded-card border border-rule bg-white p-card-pad">
-      <p className="m-0 font-mono-label text-mono-label uppercase text-accent-dark">One change, everywhere</p>
+      <p className="m-0 font-mono-label text-mono-label uppercase text-accent-dark">{c.eyebrow}</p>
       <p className="m-0 text-body-sm text-body text-pretty">
-        A text field label needed an extra element: an info icon. I added it once, to the Label atom. It then appeared in
-        every component that uses a label, text fields and dropdowns included.
+        {c.body}
       </p>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="flex flex-col gap-3 rounded-frame bg-panel p-4">
-          <p className="m-0 font-mono-label text-mono-label uppercase text-muted">Atom · Label</p>
-          <p className="m-0 text-body-sm text-muted">Before</p>
-          <span className="text-body-sm font-semibold text-ink">Full name *</span>
-          <p className="m-0 text-body-sm text-muted">After</p>
+          <p className="m-0 font-mono-label text-mono-label uppercase text-muted">{c.atom}</p>
+          <p className="m-0 text-body-sm text-muted">{c.before}</p>
+          <span className="text-body-sm font-semibold text-ink">{c.fullName}</span>
+          <p className="m-0 text-body-sm text-muted">{c.after}</p>
           <span className="inline-flex items-center gap-1.5 text-body-sm font-semibold text-ink">
-            Full name *
+            {c.fullName}
             <span aria-hidden="true" className="inline-flex h-4 w-4 items-center justify-center rounded-pill border border-accent text-[10px] text-accent-dark">
               i
             </span>
           </span>
         </div>
         <div className="flex flex-col gap-3 rounded-frame bg-panel p-4">
-          <p className="m-0 font-mono-label text-mono-label uppercase text-muted">Molecule · Text field</p>
-          <Field label="Full name *" placeholder="Type here…" />
+          <p className="m-0 font-mono-label text-mono-label uppercase text-muted">{c.textField}</p>
+          <Field label={c.fullName} placeholder={c.typeHere} />
         </div>
         <div className="flex flex-col gap-3 rounded-frame bg-panel p-4">
-          <p className="m-0 font-mono-label text-mono-label uppercase text-muted">Molecule · Dropdown</p>
-          <Field label="Country *" placeholder="Choose…" />
+          <p className="m-0 font-mono-label text-mono-label uppercase text-muted">{c.dropdown}</p>
+          <Field label={c.country} placeholder={c.choose} />
         </div>
       </div>
     </div>
   );
 }
 
-const tiers = [
-  { name: "Atoms", short: "The smallest parts", items: "Icons, buttons, tags, form controls" },
-  { name: "Molecules", short: "Atoms together", items: "Form fields, links, tabs and breadcrumbs, date picker, notifications, form progress" },
-  { name: "Organisms", short: "Larger sections", items: "Navigation, cards, table, forms" },
-  { name: "Templates", short: "Page layouts without content", items: "Dashboard, form page" },
-];
-
-export function AtomicTiers() {
+export function AtomicTiers({ tiers }: { tiers: DsUseCaseCopy["atomic"]["tiers"] }) {
   return (
     <ol className="m-0 grid list-none grid-cols-1 gap-grid-gap p-0 sm:grid-cols-2 lg:grid-cols-4">
       {tiers.map((tier, i) => (
@@ -236,36 +229,36 @@ type Brand = {
   radius: string;
   space: string;
   maps: string;
-  variants: string;
+  variants: "all" | "noDestructive";
   accent: string;
 };
 
 const brands: Brand[] = [
-  { name: "Aurora", color: "coral.600", hex: "#E2603F", radius: "24 px", space: "16 px", maps: "action.primary → coral.600", variants: "All variants", accent: "#E2603F" },
-  { name: "Birch", color: "amber.700", hex: "#B45309", radius: "6 px", space: "12 px", maps: "action.primary → amber.700", variants: "All variants", accent: "#B45309" },
-  { name: "Plum", color: "berry.600", hex: "#9B3A5A", radius: "12 px", space: "16 px", maps: "action.primary → berry.600", variants: "No destructive variant", accent: "#9B3A5A" },
+  { name: "Aurora", color: "coral.600", hex: "#E2603F", radius: "24 px", space: "16 px", maps: "action.primary → coral.600", variants: "all", accent: "#E2603F" },
+  { name: "Birch", color: "amber.700", hex: "#B45309", radius: "6 px", space: "12 px", maps: "action.primary → amber.700", variants: "all", accent: "#B45309" },
+  { name: "Plum", color: "berry.600", hex: "#9B3A5A", radius: "12 px", space: "16 px", maps: "action.primary → berry.600", variants: "noDestructive", accent: "#9B3A5A" },
 ];
 
 /** One shared core (components and semantic tokens), three brands that point
  * the same names at their own raw values. Brands and values are fictional. */
-export function MultiBrandDiagram() {
+export function MultiBrandDiagram({ copy: c }: { copy: DsUseCaseCopy["multiBrand"]["diagram"] }) {
   return (
     <div className="flex flex-col gap-4 rounded-card border border-rule bg-cream/60 p-pane-pad">
       <p className="m-0 font-mono-label text-mono-label uppercase text-accent-dark">
-        Shared by every brand: same names, same components
+        {c.shared}
       </p>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <PartBox kind="blue" title="Components" text="Button, Field, Card" />
-        <PartBox kind="blue" title="Semantic tokens" text="color.action.primary, radius.control" />
+        <PartBox kind="blue" title={c.components} text="Button, Field, Card" />
+        <PartBox kind="blue" title={c.semantic} text="color.action.primary, radius.control" />
       </div>
       <p className="m-0 text-center text-body-sm text-muted">
-        <span aria-hidden="true">↓ </span>each brand points the same names at its own raw values
+        <span aria-hidden="true">↓ </span>{c.pointer}
       </p>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {brands.map((b) => (
           <div key={b.name} className="flex flex-col gap-3 rounded-card border border-rule bg-white p-5">
             <p className="m-0 font-mono-label text-mono-label uppercase text-ink">{b.name}</p>
-            <p className="m-0 text-body-sm text-muted">Own primitives (raw values)</p>
+            <p className="m-0 text-body-sm text-muted">{c.ownPrimitives}</p>
             <dl className="m-0 grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1 font-mono text-[13px] text-ink">
               <dt className="flex items-center gap-2">
                 <span aria-hidden="true" className="h-3 w-3 rounded-pill" style={{ background: b.hex }} />
@@ -283,9 +276,9 @@ export function MultiBrandDiagram() {
                 className="inline-block px-4 py-2 text-body-sm font-semibold text-white"
                 style={{ background: b.accent, borderRadius: b.radius.replace(" px", "px") }}
               >
-                Continue
+                {c.button}
               </span>
-              <span className="text-body-sm text-muted">{b.variants}</span>
+              <span className="text-body-sm text-muted">{b.variants === "all" ? c.allVariants : c.noDestructive}</span>
             </div>
           </div>
         ))}
@@ -294,11 +287,11 @@ export function MultiBrandDiagram() {
   );
 }
 
-export function ResolutionOrder() {
-  const layers = ["Core", "Brand", "Theme", "Context"];
+export function ResolutionOrder({ copy: c }: { copy: DsUseCaseCopy["multiBrand"]["resolution"] }) {
+  const layers = c.layers;
   return (
     <div className="flex flex-col gap-4">
-      <p className="m-0 text-body-sm text-muted">Every property is resolved in this same order, the last layer that defines it wins</p>
+      <p className="m-0 text-body-sm text-muted">{c.note}</p>
       <ol className="m-0 flex list-none flex-col gap-2 p-0 sm:flex-row sm:items-center">
         {layers.map((layer, i) => (
           <li key={layer} className="flex items-center gap-2 sm:flex-1">
@@ -314,9 +307,7 @@ export function ResolutionOrder() {
         ))}
       </ol>
       <p className={PARA}>
-        Example, button colour: Core orange → Brand Birch amber.700 → Theme dark lighter amber → Context high contrast
-        stronger. Theme means light or dark. Context means contrast, zoom, viewport and platform. Brands and values are
-        fictional.
+        {c.example}
       </p>
     </div>
   );
