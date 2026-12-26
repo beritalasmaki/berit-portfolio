@@ -6,7 +6,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
  */
 export default function Services({ copy }: { copy: Dictionary["hero"] }) {
   return (
-    <section aria-label={copy.servicesLabel} className="intro-stage flex flex-col gap-7 lg:gap-0" style={{ "--stage-delay": ".6s" } as React.CSSProperties}>
+    <section aria-label={copy.servicesLabel} className="flex flex-col gap-7 lg:gap-0">
       <p className="m-0 font-display text-[11px] font-bold uppercase leading-[14px] tracking-[0.08em] text-muted lg:hidden" aria-hidden="true">
         {copy.servicesLabel}
       </p>
