@@ -86,7 +86,7 @@ export const fi: Dictionary = {
   hero: {
     // TODO(review): new FI strings
     greeting: "Moi! Olen Berit.",
-    lead: "Suunnittelen sovelluksia, verkkopalveluita ja niiden taustalla olevia järjestelmiä. Vien keskeneräisetkin ideat ensimmäiseen julkaisuun, rakennan design-kirjastoja, joita tiimit oikeasti käyttävät, ja teen töitä suoraan kehittäjien kanssa julkaisuun asti. Kymmenen vuoden kokemus B2B-, teollisuus- ja julkisen sektorin töistä.",
+    lead: "Suunnittelen, miltä sovellukset ja verkkopalvelut näyttävät ja miten ne toimivat. Viimeisen kymmenen vuoden aikana olen auttanut B2B-, teollisuus- ja julkisen sektorin tiimejä viemään varhaiset ideat ensimmäiseen julkaisuun, pitämään visuaalisen ilmeen yhtenäisenä tuotteiden kasvaessa ja työskentelemään tiiviisti kehittäjien kanssa julkaisuun asti.",
     links: {
       label: "Löydät minut verkosta",
       linkedin: "LinkedIn",
