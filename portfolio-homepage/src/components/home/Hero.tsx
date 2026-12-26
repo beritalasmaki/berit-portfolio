@@ -31,7 +31,7 @@ function MailIcon() {
 }
 
 /**
- * Hero: greeting, the promise, who I am, three links, and the drawing.
+ * Hero: greeting (the page's h1), who I am, three links, and the drawing.
  * Figma "Overview row": text column 560px, drawing 500x500, 72px apart.
  * Below `lg` the drawing sits above the text, like the intro prototype.
  */
@@ -49,12 +49,10 @@ export default function Hero({ copy }: { copy: Dictionary["hero"] }) {
   return (
     <section aria-labelledby="hero-heading" className="grid items-center gap-8 lg:grid-cols-[minmax(0,560px)_minmax(0,500px)] lg:gap-[72px]">
       <div className="order-2 flex flex-col gap-6 [container-type:inline-size] lg:order-1">
-        <p className="m-0 flex items-center gap-2 font-display text-[21px] font-semibold leading-[27px] tracking-[0.02em] text-ink">
-          <Image src="/photo.png" alt={copy.photoAlt} width={34} height={34} className="h-[34px] w-[34px] shrink-0 object-contain" />
+        {/* The photo is decorative here: the heading already says who it is. */}
+        <h1 id="hero-heading" className="m-0 flex items-center gap-2 font-display text-[21px] font-semibold leading-[27px] tracking-[0.02em] text-ink">
+          <Image src="/photo.png" alt="" width={34} height={34} className="h-[34px] w-[34px] shrink-0 object-contain" />
           {copy.greeting}
-        </p>
-        <h1 id="hero-heading" className="m-0 [text-wrap:wrap] font-display text-[clamp(27px,2.78vw,40px)] font-bold leading-[1.3] tracking-[-0.01em] text-ink lg:leading-[1.25]">
-          {copy.headline}
         </h1>
         <p className="m-0 text-[16px] leading-[26px] text-body lg:text-[17px] lg:font-semibold lg:leading-[27px]">{copy.lead}</p>
         <Stats copy={copy} compact />
