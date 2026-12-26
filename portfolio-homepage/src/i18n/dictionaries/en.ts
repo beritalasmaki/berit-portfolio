@@ -100,9 +100,9 @@ export const en = {
     },
     servicesLabel: "What I do",
     services: [
-      { eyebrow: "Products from 0 to 1", title: "From idea to first release", body: "An early idea becomes a first release that solves the core problem." },
-      { eyebrow: "Design systems", title: "Built on what works", body: "Created from what the organisation already has, so many teams stay consistent." },
-      { eyebrow: "DesignOps", title: "Design and development in step", body: "Tools, handoff and ways of working that keep a team shipping." },
+      { title: "Products from 0 to 1", body: "An early idea becomes a first release that solves the core problem." },
+      { title: "Design systems", body: "Created from what the organisation already has, so many teams stay consistent." },
+      { title: "DesignOps", body: "Tools, handoff and ways of working that keep a team shipping." },
     ],
     statsLabel: "Experience in numbers",
     stats: [

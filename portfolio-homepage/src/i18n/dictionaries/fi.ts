@@ -101,9 +101,9 @@ export const fi: Dictionary = {
     },
     servicesLabel: "Mitä teen",
     services: [
-      { eyebrow: "", title: "Uudet tuotteet", body: "Kirkastan suunnan ja rajaan kokonaisuuden ensimmäiseksi julkaistavaksi versioksi, joka ratkaisee käyttäjän ja liiketoiminnan kannalta tärkeimmän ongelman." },
-      { eyebrow: "", title: "Design Systemit", body: "Rakennan olemassa olevan pohjan päälle käytännöllisiä Design Systemejä, jotka tuovat yhtenäisyyttä ja nopeutta usean tiimin arkeen." },
-      { eyebrow: "", title: "DesignOps", body: "Yhtenäistän työkalut, työtavat ja suunnittelun ja kehityksen välisen yhteistyön, jotta tiimit pystyvät viemään ratkaisut sujuvasti tuotantoon." },
+      { title: "Uudet tuotteet", body: "Kirkastan suunnan ja rajaan kokonaisuuden ensimmäiseksi julkaistavaksi versioksi, joka ratkaisee käyttäjän ja liiketoiminnan kannalta tärkeimmän ongelman." },
+      { title: "Design Systemit", body: "Rakennan olemassa olevan pohjan päälle käytännöllisiä Design Systemejä, jotka tuovat yhtenäisyyttä ja nopeutta usean tiimin arkeen." },
+      { title: "DesignOps", body: "Yhtenäistän työkalut, työtavat ja suunnittelun ja kehityksen välisen yhteistyön, jotta tiimit pystyvät viemään ratkaisut sujuvasti tuotantoon." },
     ],
     statsLabel: "Kokemus numeroina",
     stats: [
