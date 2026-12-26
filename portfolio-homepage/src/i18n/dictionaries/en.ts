@@ -83,9 +83,7 @@ export const en = {
 
   /** The redesigned home page: header, hero, what I do, numbers. */
   hero: {
-    photoAlt: "Berit Alasmäki",
     greeting: "Moi! I’m Berit.",
-    headline: "Bringing clarity to complex products and ease to everyday teamwork.",
     lead: "I’m a senior designer with 10 years of experience in B2B, industrial and public sector products. I take early ideas to a first release, build design systems that teams actually use, and work side by side with developers so nothing gets lost in handoff.",
     links: {
       label: "Find me online",
