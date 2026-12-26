@@ -188,37 +188,6 @@ export const fi: Dictionary = {
     ] as PartnerGroup[],
   },
 
-  approach: {
-    label: "Toimintatapani", // TODO(review)
-    title: "Ydinongelmasta MVP:hen",
-    outcomeLabel: "Tulos",
-    steps: [
-      { title: "Ydinongelman tunnistaminen", body: "Haastattelemme käyttäjiä ja sidosryhmiä ja tutkimme dataa, jotta selviää, mikä aiheuttaa ihmisten kokemat ongelmat.", outcome: "Ydinongelma oireiden takaa." },
-      { title: "Visio", body: "Paras tapa ratkaista ydinongelma ilman nykyisiä rajoitteita. Pitkän aikavälin suunta, jota kohti edetään askel kerrallaan.", outcome: "Yhteinen suunta." },
-      { title: "Realistinen parannus", body: "Se osa visiosta, jonka voimme toteuttaa nyt. Valitsemme ratkaisut, joilla saadaan eniten hyötyä järkevällä työmäärällä.", outcome: "Suunnitelma, joka voidaan toteuttaa." },
-      { title: "MVP:n julkaisu", body: "Suunnitelman pienin versio, joka jo auttaa käyttäjiä. Rajaamme sen yhdessä kehittäjien ja tuoteomistajan kanssa.", outcome: "Toimiva tuote, jota mitataan liiketoiminnan tavoitetta vasten." },
-    ],
-    loopAlt: "Oppimissykli, jossa on viisi vaihetta: tutkiminen, määrittely, ideointi, kokeilu ja oppiminen. Vaiheet kiertävät käyttäjän, liiketoiminnan ja kehityksen yhteistä aluetta.", // TODO(review)
-    loopStages: ["Tutki", "Määrittele", "Ideoi", "Kokeile", "Opi"], // TODO(review)
-    loopCircles: ["Käyttäjä", "Liiketoiminta", "Kehitys"], // TODO(review)
-    loopHint: "Valitse vaihe ja lue lisää.", // TODO(review)
-    loopPause: "Pysäytä animaatio", // TODO(review)
-    loopPlay: "Käynnistä animaatio", // TODO(review)
-    loopNotes: [
-      "Keskustele käyttäjien kanssa, tutustu toimintaympäristöön ja selvitä, mitä oikeasti pitää ratkaista.", // TODO(review)
-      "Valitse ongelma, jonka ratkaiseminen kannattaa, ja sovi, mistä onnistumisen tunnistaa.", // TODO(review)
-      "Keksi vaihtoehtoja yhdessä kehittäjien ja liiketoiminnan kanssa, ennen kuin valitset yhden.", // TODO(review)
-      "Tee pienin mahdollinen versio, jota voi testata, ja anna se oikeiden ihmisten käyttöön.", // TODO(review)
-      "Katso, mikä toimi ja mikä ei, ja päätä, mitä kokeillaan seuraavaksi.", // TODO(review)
-    ],
-    loopTitle: "Tuotekehitys ei etene suorana viivana, vaan oppimissykleinä.", // TODO(review)
-    loopBody: "Jokainen kierros auttaa tiimiä suuntaamaan seuraavaa askelta – ja ratkaisu toimii vasta, kun kolme näkökulmaa kohtaavat:", // TODO(review)
-    lenses: [
-      { label: "Käyttäjä", question: "Ratkaistaanko todellinen ongelma?" }, // TODO(review)
-      { label: "Kehitys", question: "Voidaanko tuote rakentaa ja ylläpitää kestävästi?" }, // TODO(review)
-      { label: "Liiketoiminta", question: "Tuottaako ratkaisu mitattavaa arvoa?" }, // TODO(review)
-    ],
-  },
   contactHome: {
     heading: ["Rakennatko jotain uutta?", ""], // TODO(review)
     lead: "Olitpa käynnistämässä uutta tuotetta tai kehittämässä Design Systemiä ja tiimisi työtapoja, laita viestiä. Jutellaan.", // TODO(review)

@@ -316,7 +316,7 @@ function Expandable({
 
 export default function PartnersSection({ copy }: { copy: Copy }) {
   return (
-    <section aria-labelledby="partners-heading" className="mt-rhythm">
+    <section aria-labelledby="partners-heading">
       <h2 id="partners-heading" className="m-0 mb-6 text-card-h3 text-ink">
         {copy.heading}
       </h2>

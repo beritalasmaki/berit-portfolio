@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BackToTop from "@/components/BackToTop";
 import { AboutIntro, HowIThink, Education, Experience, Skills, WorkingWithMe } from "@/components/about/AboutSections";
+import PartnersSection from "@/components/PartnersSection";
 import Contact from "@/components/home/Contact";
+import SectionDivider from "@/components/home/SectionDivider";
 import { getPosts } from "@/data/blog";
 import HomeShell from "@/components/home/HomeShell";
 import SiteHeader from "@/components/home/SiteHeader";
@@ -60,6 +62,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <Education copy={t.aboutPage.education} />
           <Skills copy={t.aboutPage.skills} />
           <WorkingWithMe copy={t.aboutPage.working} />
+          <div className="flex flex-col gap-6 lg:gap-10">
+            <SectionDivider />
+            <PartnersSection copy={t.partners} />
+          </div>
           <HowIThink copy={t.aboutPage.think} posts={getPosts(locale).slice(0, 2)} locale={locale} />
           <Contact copy={t.contactHome} name={t.site.name} role={t.header.role} />
         </main>
