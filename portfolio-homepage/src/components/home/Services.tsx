@@ -26,7 +26,7 @@ export default function Services({ copy }: { copy: Dictionary["hero"] }) {
     const observer = new IntersectionObserver(
       (entries) => {
         // On page load the cards wait for the greeting to pop in first.
-        const start = performance.now() < 2000 ? 3200 : 0;
+        const start = performance.now() < 2000 ? 2400 : 0;
         entries
           .filter((entry) => entry.isIntersecting)
           .forEach((entry, i) => {
