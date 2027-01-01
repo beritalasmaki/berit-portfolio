@@ -238,6 +238,13 @@
     animation: bubble-pop 1400ms cubic-bezier(0.33, 1, 0.68, 1) var(--delay, 500ms) both;
   }
 
+  /* The name follows "Moi!" after a pause long enough to read it. Its space
+     is reserved, so nothing moves when it arrives. */
+  .hero-greeting-name {
+    transform-origin: left bottom;
+    animation: bubble-pop 1200ms cubic-bezier(0.33, 1, 0.68, 1) 2500ms both;
+  }
+
   .hero-greeting-float,
   .bubble[data-shown] > .bubble-float {
     animation: balloon-float 7s ease-in-out calc(var(--delay, 500ms) + 1400ms) infinite;

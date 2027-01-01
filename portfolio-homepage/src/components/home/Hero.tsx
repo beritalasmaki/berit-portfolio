@@ -36,6 +36,8 @@ function MailIcon() {
  * Below `lg` the drawing sits above the text, like the intro prototype.
  */
 export default function Hero({ copy }: { copy: Dictionary["hero"] }) {
+  // "Moi!" first, and the name a moment later.
+  const [hello, ...name] = copy.greeting.split(" ");
   const links = [
     { href: site.linkedinUrl, label: copy.links.linkedin, icon: <LinkedInIcon />, external: true },
     { href: site.githubUrl, label: copy.links.github, icon: <GithubIcon />, external: true },
@@ -54,7 +56,9 @@ export default function Hero({ copy }: { copy: Dictionary["hero"] }) {
         <h1 id="hero-heading" className="hero-greeting m-0 w-fit font-display text-[21px] font-semibold leading-[27px] tracking-[0.02em] text-ink">
           <span className="hero-greeting-float flex items-center gap-2">
             <Image src="/photo.png" alt="" width={34} height={34} className="h-[34px] w-[34px] shrink-0 object-contain" />
-            {copy.greeting}
+            <span>
+              {hello} <span className="hero-greeting-name inline-block">{name.join(" ")}</span>
+            </span>
           </span>
         </h1>
         <p className="m-0 text-[16px] leading-[26px] text-body lg:text-[17px] lg:font-semibold lg:leading-[27px]">{copy.lead}</p>
