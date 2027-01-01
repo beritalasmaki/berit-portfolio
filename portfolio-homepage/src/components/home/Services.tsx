@@ -11,14 +11,14 @@ export default function Services({ copy }: { copy: Dictionary["hero"] }) {
         {copy.servicesLabel}
       </p>
       <ul className="m-0 flex list-none flex-col gap-[18px] p-0 lg:grid lg:grid-cols-3 lg:gap-10">
-        {copy.services.map((service) => (
-          <li
-            key={service.title}
-            className="flex flex-col gap-[10px] rounded-[28px] border border-rule-strong bg-white px-[22px] pb-6 pt-[22px] lg:gap-[6px] lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:pt-5"
-          >
-            <span aria-hidden="true" className="mb-[6px] block h-1 w-7 rounded-[2px] bg-accent lg:hidden" />
-            <h2 className="m-0 font-display text-[21px] font-bold leading-[27px] tracking-[-0.01em] text-ink">{service.title}</h2>
-            <p className="m-0 text-[14px] font-semibold leading-5 text-body">{service.body}</p>
+        {copy.services.map((service, i) => (
+          // Pops in, then floats (globals.css): the li pops, the card inside floats.
+          <li key={service.title} className="balloon flex flex-col" style={{ "--i": i } as React.CSSProperties}>
+            <div className="balloon-float flex flex-1 flex-col gap-[10px] rounded-[28px] border border-rule-strong bg-white px-[22px] pb-6 pt-[22px] lg:gap-[6px] lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:pt-5">
+              <span aria-hidden="true" className="mb-[6px] block h-1 w-7 rounded-[2px] bg-accent lg:hidden" />
+              <h2 className="m-0 font-display text-[21px] font-bold leading-[27px] tracking-[-0.01em] text-ink">{service.title}</h2>
+              <p className="m-0 text-[14px] font-semibold leading-5 text-body">{service.body}</p>
+            </div>
           </li>
         ))}
       </ul>
