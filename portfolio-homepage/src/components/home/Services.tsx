@@ -14,6 +14,7 @@ export default function Services({ copy }: { copy: Dictionary["hero"] }) {
   // (the desktop row) follow one another.
   useEffect(() => {
     const cards = Array.from(list.current?.children ?? []) as HTMLElement[];
+    if (list.current) list.current.dataset.ready = "";
     const show = (card: HTMLElement, delay: number) => {
       card.style.setProperty("--delay", `${delay}ms`);
       card.dataset.shown = "";
@@ -25,7 +26,7 @@ export default function Services({ copy }: { copy: Dictionary["hero"] }) {
     const observer = new IntersectionObserver(
       (entries) => {
         // On page load the cards wait for the greeting to pop in first.
-        const start = performance.now() < 2000 ? 1500 : 150;
+        const start = performance.now() < 2000 ? 1500 : 0;
         entries
           .filter((entry) => entry.isIntersecting)
           .forEach((entry, i) => {
@@ -33,7 +34,8 @@ export default function Services({ copy }: { copy: Dictionary["hero"] }) {
             observer.unobserve(entry.target);
           });
       },
-      { threshold: 0.6 }
+      // As soon as a card's top edge is a little way into the screen.
+      { threshold: 0, rootMargin: "0px 0px -32px 0px" }
     );
     cards.forEach((card) => observer.observe(card));
     return () => observer.disconnect();

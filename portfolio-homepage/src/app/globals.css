@@ -244,12 +244,22 @@
   }
 
   /* A card waits, hidden, until it is on screen (data-shown). Without
-     scripting it is never hidden, and if the script fails to arrive it shows
-     itself after 4s. */
+     scripting it is never hidden, and if the script fails to arrive (the list
+     never gets data-ready) it shows itself after 4s. */
   @media (scripting: enabled) {
     .bubble:not([data-shown]) {
       opacity: 0;
+    }
+
+    ul:not([data-ready]) > .bubble {
       animation: bubble-fallback 0s linear 4s forwards;
+    }
+  }
+
+  /* On a phone the cards come in as you scroll, so the entrance is quicker. */
+  @media (max-width: 1023px) {
+    .bubble[data-shown] {
+      animation-duration: 900ms;
     }
   }
 
