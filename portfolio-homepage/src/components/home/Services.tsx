@@ -25,11 +25,11 @@ export default function Services({ copy }: { copy: Dictionary["hero"] }) {
     const observer = new IntersectionObserver(
       (entries) => {
         // On page load the cards wait for the greeting to pop in first.
-        const start = performance.now() < 2000 ? 1300 : 150;
+        const start = performance.now() < 2000 ? 1500 : 150;
         entries
           .filter((entry) => entry.isIntersecting)
           .forEach((entry, i) => {
-            show(entry.target as HTMLElement, start + i * 350);
+            show(entry.target as HTMLElement, start + i * 450);
             observer.unobserve(entry.target);
           });
       },
