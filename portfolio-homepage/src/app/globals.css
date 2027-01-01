@@ -225,6 +225,78 @@
     to { transform: translateY(0); }
   }
 
+  /* Speech-bubble entrance, then a calm balloon float: the hero greeting
+     (Hero.tsx) and the "What I do" cards (Services.tsx). The bubble grows out
+     of its bottom-left corner while it fades in and rises a little, with no
+     bounce. The outer
+     element pops and the inner one floats, so the two transforms don't
+     override each other. Reduced motion leaves both still (the blanket rule
+     above). */
+  .hero-greeting,
+  .bubble[data-shown] {
+    transform-origin: left bottom;
+    animation: bubble-pop 1400ms cubic-bezier(0.33, 1, 0.68, 1) var(--delay, 500ms) both;
+  }
+
+  /* The name follows "Moi!" after a pause long enough to read it. Its space
+     is reserved, so nothing moves when it arrives. */
+  .hero-greeting-name {
+    transform-origin: left bottom;
+    animation: bubble-pop 1200ms cubic-bezier(0.33, 1, 0.68, 1) 1700ms both;
+  }
+
+  .hero-greeting-float,
+  .bubble[data-shown] > .bubble-float {
+    animation: balloon-float 7s ease-in-out calc(var(--delay, 500ms) + 1400ms) infinite;
+  }
+
+  /* A card waits, hidden, until it is on screen (data-shown). Without
+     scripting it is never hidden, and if the script fails to arrive (the list
+     never gets data-ready) it shows itself after 4s. */
+  @media (scripting: enabled) {
+    .bubble:not([data-shown]) {
+      opacity: 0;
+    }
+
+    ul:not([data-ready]) > .bubble {
+      animation: bubble-fallback 0s linear 4s forwards;
+    }
+  }
+
+  /* On a phone the cards come in as you scroll, so the entrance is quicker. */
+  @media (max-width: 1023px) {
+    .bubble[data-shown] {
+      animation-duration: 900ms;
+    }
+  }
+
+  @keyframes bubble-pop {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes bubble-fallback {
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes balloon-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
   /* Opacity-only entrance (Base: linear, 200ms) for a detail panel whose
      content swaps in place (e.g. MindTabs' question/answer panel) — no
      vertical shift. Retriggers on every click, not once on page load. Pair with

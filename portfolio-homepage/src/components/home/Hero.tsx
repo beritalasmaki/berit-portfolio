@@ -36,6 +36,8 @@ function MailIcon() {
  * Below `lg` the drawing sits above the text, like the intro prototype.
  */
 export default function Hero({ copy }: { copy: Dictionary["hero"] }) {
+  // "Moi!" first, and the name a moment later.
+  const [hello, ...name] = copy.greeting.split(" ");
   const links = [
     { href: site.linkedinUrl, label: copy.links.linkedin, icon: <LinkedInIcon />, external: true },
     { href: site.githubUrl, label: copy.links.github, icon: <GithubIcon />, external: true },
@@ -50,9 +52,14 @@ export default function Hero({ copy }: { copy: Dictionary["hero"] }) {
     <section aria-labelledby="hero-heading" className="grid items-center gap-8 lg:grid-cols-[minmax(0,560px)_minmax(0,500px)] lg:gap-[72px]">
       <div className="order-2 flex flex-col gap-6 [container-type:inline-size] lg:order-1">
         {/* The photo is decorative here: the heading already says who it is. */}
-        <h1 id="hero-heading" className="m-0 flex items-center gap-2 font-display text-[21px] font-semibold leading-[27px] tracking-[0.02em] text-ink">
-          <Image src="/photo.png" alt="" width={34} height={34} className="h-[34px] w-[34px] shrink-0 object-contain" />
-          {copy.greeting}
+        {/* Pops in like a speech bubble, then floats like a balloon (globals.css). */}
+        <h1 id="hero-heading" className="hero-greeting m-0 w-fit font-display text-[21px] font-semibold leading-[27px] tracking-[0.02em] text-ink">
+          <span className="hero-greeting-float flex items-center gap-2">
+            <Image src="/photo.png" alt="" width={34} height={34} className="h-[34px] w-[34px] shrink-0 object-contain" />
+            <span>
+              {hello} <span className="hero-greeting-name inline-block">{name.join(" ")}</span>
+            </span>
+          </span>
         </h1>
         <p className="m-0 text-[16px] leading-[26px] text-body lg:text-[17px] lg:font-semibold lg:leading-[27px]">{copy.lead}</p>
         <Stats copy={copy} compact />
